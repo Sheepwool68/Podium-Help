@@ -57,8 +57,22 @@ several reads of the same chip as somebody crosses it.
 **Crossing** — the read that counts. Out of all the reads of one person at one point, one of them is
 their crossing: **the first read for a finish, the last read for a start.**
 
-**Gate** — how long a chip must be away from a point before coming back counts as a fresh crossing
-rather than more of the same one.
+**Gap** (the website control; also called the **gate**, and the **lap gap** in Podium PC) — how long
+a chip must be away from a point before coming back counts as a fresh crossing rather than more of
+the same one. 120 seconds unless somebody changed it. It must be longer than anybody stands near the
+mat and shorter than the quickest genuine return, and when it is not, Podium says so above the
+results with the number to set. See [timing-points.md](timing-points.md).
+
+**Visit** — one approach to a point, however many reads it took. The reads of one visit collapse into
+one crossing; which read is taken depends on the kind of point — a start takes the last, everything
+else the first.
+
+**Unmatched read** — a read at a finish from a chip nobody in the event was given. It is invisible on
+the results, it is counted for you, and it is usually where a wrong result starts: a chip handed over
+at the line without being recorded. See [raw-data.md](raw-data.md).
+
+**Excluded** — a read marked as not counting, with a reason, without being deleted. `put back` undoes
+it. The reads themselves are never rewritten.
 
 **Rewind** — asking a box for reads out of its own log, after the event or after a link dropped.
 See [recover-missed-reads.md](recover-missed-reads.md).
@@ -173,6 +187,11 @@ which is what everybody pays. See [prices-and-payment.md](prices-and-payment.md)
 
 **Adjusted time** — their time less their handicap.
 
+**Handicap** — either kind, and they are not interchangeable. **Released at staggered times**, where
+the winner is first over the line and each group is its own wave; or **taken off afterwards**, where
+everybody starts together and each rider's mark comes off their time. Swapping one for the other
+inverts the result. See [wave-starts.md](wave-starts.md).
+
 ## On a result
 
 **`no chip`** — no chip is against that person, so nothing read can be theirs.
@@ -184,6 +203,13 @@ which is what everybody pays. See [prices-and-payment.md](prices-and-payment.md)
 
 **DNF, DNS, DQ, Query** — did not finish, did not start, disqualified, not sure yet. DQ and Query
 are kept off the public results. See [publish-results.md](publish-results.md).
+
+A status somebody sets outright is a different fact from the times saying the same thing, and the
+result says which it is. A `query` also appears on its own where somebody was seen at the finish only
+by a box that is watching the point rather than at it.
+
+**Not ready** — the website's name for the two ways somebody silently gets no result: no chip, and no
+number. Its card on `Race setup` lists them, and the tab carries a count while any remain.
 
 **`Racing`** — on the course, in a race that is still running. Not a fault: it is the ordinary
 state of everybody in a race that has not finished.

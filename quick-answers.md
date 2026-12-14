@@ -55,7 +55,7 @@ tab and press `Save`. On the website: `Race setup`, the `Timing points` card. Se
 Tick `Advanced settings` on the `Settings` tab. The `Scoring` tab only shows with it ticked. See
 [podium-pc.md](podium-pc.md).
 
-**What should the gate be set to?**
+**What should the gap be set to?**
 Leave it at the two-minute default unless you have a reason. It must be longer than anybody stands
 on or near the mat, and shorter than the fastest lap. A triathlon transition mat that people come
 back over within a minute needs it lower, around thirty seconds. See

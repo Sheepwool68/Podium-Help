@@ -16,7 +16,7 @@ Two things follow from that, and both bite people:
 
 - **Reads taken before the gun are thrown away.** A finish mat parked near the start line will read
   the whole field standing around, and none of it counts.
-- **Do not lengthen the gate on a start point.** A long gate merges a genuine second visit into the
+- **Do not lengthen the `Gap` on a start point.** A long gap merges a genuine second visit into the
   first one, so somebody who steps off and comes back gets the wrong start. See
   [timing-points.md](timing-points.md).
 
@@ -59,3 +59,18 @@ asking about it.
    no number ([entrants-and-numbers.md](entrants-and-numbers.md)).
 
 All three are two minutes of work before the race and an unfixable afternoon afterwards.
+
+## Two more the website checks for you
+
+Above the results, before anybody has crossed anything, Podium already knows two things worth
+hearing:
+
+- **Any box whose clock disagrees with the server by more than two minutes**, named, with the figure.
+  Fix it now and the race is right; fix it afterwards and you are correcting every time it took. See
+  [correct-a-box-clock.md](correct-a-box-clock.md).
+- **Any box whose `Gap` is longer than the quickest return a chip has actually made to it**, named,
+  with the number to set. On a course where people come back over a mat — a transition, a lap — this
+  is the setting that turns a whole race into a field of DNFs. See
+  [timing-points.md](timing-points.md).
+
+Both sit on the `Results` tab, and both are worth a glance while the field is still gathering.

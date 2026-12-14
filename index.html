@@ -82,7 +82,7 @@ amount.
 
 **[quick-answers.md](quick-answers.md) answers the commonest questions in a sentence or two** — do I
 need a start mat, why is somebody who crossed first placed behind, how do I record the gun, what
-should the gate be. Check it before anything else; most questions end there.
+should the gap be. Check it before anything else; most questions end there.
 
 
 ---
@@ -149,7 +149,7 @@ the section on timing-points.
 Tick `Advanced settings` on the `Settings` tab. The `Scoring` tab only shows with it ticked. See
 the section on podium-pc.
 
-**What should the gate be set to?**
+**What should the gap be set to?**
 Leave it at the two-minute default unless you have a reason. It must be longer than anybody stands
 on or near the mat, and shorter than the fastest lap. A triathlon transition mat that people come
 back over within a minute needs it lower, around thirty seconds. See
@@ -386,8 +386,22 @@ several reads of the same chip as somebody crosses it.
 **Crossing** — the read that counts. Out of all the reads of one person at one point, one of them is
 their crossing: **the first read for a finish, the last read for a start.**
 
-**Gate** — how long a chip must be away from a point before coming back counts as a fresh crossing
-rather than more of the same one.
+**Gap** (the website control; also called the **gate**, and the **lap gap** in Podium PC) — how long
+a chip must be away from a point before coming back counts as a fresh crossing rather than more of
+the same one. 120 seconds unless somebody changed it. It must be longer than anybody stands near the
+mat and shorter than the quickest genuine return, and when it is not, Podium says so above the
+results with the number to set. See the section on timing-points.
+
+**Visit** — one approach to a point, however many reads it took. The reads of one visit collapse into
+one crossing; which read is taken depends on the kind of point — a start takes the last, everything
+else the first.
+
+**Unmatched read** — a read at a finish from a chip nobody in the event was given. It is invisible on
+the results, it is counted for you, and it is usually where a wrong result starts: a chip handed over
+at the line without being recorded. See the section on raw-data.
+
+**Excluded** — a read marked as not counting, with a reason, without being deleted. `put back` undoes
+it. The reads themselves are never rewritten.
 
 **Rewind** — asking a box for reads out of its own log, after the event or after a link dropped.
 See the section on recover-missed-reads.
@@ -502,6 +516,11 @@ which is what everybody pays. See the section on prices-and-payment.
 
 **Adjusted time** — their time less their handicap.
 
+**Handicap** — either kind, and they are not interchangeable. **Released at staggered times**, where
+the winner is first over the line and each group is its own wave; or **taken off afterwards**, where
+everybody starts together and each rider's mark comes off their time. Swapping one for the other
+inverts the result. See the section on wave-starts.
+
 ## On a result
 
 **`no chip`** — no chip is against that person, so nothing read can be theirs.
@@ -513,6 +532,13 @@ the section on add-a-time-by-hand.
 
 **DNF, DNS, DQ, Query** — did not finish, did not start, disqualified, not sure yet. DQ and Query
 are kept off the public results. See the section on publish-results.
+
+A status somebody sets outright is a different fact from the times saying the same thing, and the
+result says which it is. A `query` also appears on its own where somebody was seen at the finish only
+by a box that is watching the point rather than at it.
+
+**Not ready** — the website's name for the two ways somebody silently gets no result: no chip, and no
+number. Its card on `Race setup` lists them, and the tab carries a count while any remain.
 
 **`Racing`** — on the course, in a race that is still running. Not a fault: it is the ordinary
 state of everybody in a race that has not finished.
@@ -880,7 +906,7 @@ These are ticked to start with, so a weekly fixture is one press:
 
 - **races and waves** — every race, with its distance, its format, its scoring and its gun times.
 - **categories**
-- **timing points and splits** — the box, the kind, the gate and the distance for every point, the
+- **timing points and splits** — the box, the kind, the gap and the distance for every point, the
   extra boxes standing at any of them, and any split sets with the races they apply to.
 - **prices**
 - **points table**
@@ -1009,7 +1035,7 @@ while looking exactly like a mat that did not work.
 ## Changing a point after it is made
 
 **Click the point's name in the `Timing points` card.** Everything about it opens in one dialog —
-its name, what kind of point it is, the box standing there, the gate, the distance, and which visit
+its name, what kind of point it is, the box standing there, the gap, the distance, and which visit
 it takes where several points share one box. Change what is wrong and press `Save`.
 
 Crossings are worked out from the reads every time results are read, so **a point corrected after
@@ -1031,7 +1057,7 @@ it.
 `Copy`.
 
 **A point already here, by name, is left alone.** Everything else comes across exactly as it was set
-up there — the box, the kind, the gate, the distance. Worth doing before anything else when a club
+up there — the box, the kind, the gap, the distance. Worth doing before anything else when a club
 runs the same course again, because it brings the gates with it and those are the settings most
 often got wrong by hand.
 
@@ -1163,15 +1189,16 @@ ever done where that cell is empty, so it can never sit on top of a real read.
 deduction is from that very split to this mat or it does not happen, so a person who missed the
 near mat loses nothing and gains nothing.
 
-## The gate
+## The gap
 
-Each point has a gate, in seconds. **It is how long a chip must be away before coming back counts as
-a fresh crossing** rather than as more of the same one.
+Each point has a **`Gap`**, in seconds. **It is how long a chip must be away before coming back counts
+as a fresh crossing** rather than as more of the same one. Podium PC calls the same idea the lap gap,
+and older copies of this help called it the gate; the control on the website says `Gap`.
 
 That is what stops somebody standing on the finish mat from collecting a second finish, and what
 lets a lap mat tell one lap from the next.
 
-**Be careful lengthening the gate on a start.** A long gate on a start point merges a genuine second
+**Be careful lengthening the gap on a start.** A long gap on a start point merges a genuine second
 visit into the first one.
 
 ### What to set it to
@@ -1182,7 +1209,7 @@ visit into the first one.
 Two limits decide it, and it must sit between them:
 
 - **Longer than anybody stands on or near the mat.** People wait on a start mat for the gun and stand
-  behind a finish getting their breath back. A gate shorter than that splits one visit into two.
+  behind a finish getting their breath back. A gap shorter than that splits one visit into two.
   Thirty seconds is too short for a start, which is why the default is not thirty.
 - **Shorter than the quickest genuine return.** The fastest lap on a lap mat, or the fastest
   transition on a mat people come back over.
@@ -1194,6 +1221,21 @@ a DNF. Set a mat like that to around thirty seconds.
 
 In Podium PC the same idea is called the **lap gap**, and it also defaults to two minutes. See
 the section on lap-count-is-wrong.
+
+### Podium checks this for you
+
+Above the results, Podium compares every box's gap against the shortest time a chip has actually
+taken to come back to it, and says so where it is too long:
+
+&gt; `0025A1` carries 3 points (Lap, Finish, Split 1) and is set to collapse crossings within 120s —
+&gt; but a chip has come back to it after 74s. Those two crossings count as one, so the later points
+&gt; get nothing and the finish can go missing entirely. Set its gap below 74s.
+
+It names the box, the points on it, and the number to set. Of everything that goes wrong on a timing
+point this is the one that destroys a result rather than skewing it, so it is the first thing to
+read on that line.
+
+**Changing a gap re-scores races already run**, so it can be fixed after the fact.
 
 ## One box doing two jobs
 
@@ -1209,10 +1251,37 @@ say what it is:
 - **`Watching it — never a crossing`** — a box that watches but must never contribute a time. The
   commentator's box up the road is this one.
 
+A chip seen by more than one box that is *at* the point is still one crossing, so a wide line spanned
+by two mats does not double anybody.
+
+**At a finish, somebody seen only by a watching box becomes a `query` rather than a DNF.** Something
+saw them at the line, and calling that a did-not-finish would be a worse answer than saying you are
+not sure. See the section on runner-shows-no-time.
+
 ## The box card says "timing point unassigned"
 
 Nobody has said where that box is standing. It still reads chips, it still looks healthy, and its
 reads score against nothing. Name its point.
+
+## The rest of the point box
+
+A point carries more than a name and a kind, and four of its fields exist for layouts that otherwise
+cannot be timed at all.
+
+- **`Which visit to that box`** — five points on one mat are five visits to it, and this is which one
+  each point takes. Left empty it comes from the course order, which is what a course laid out in
+  order already means. Set it where the order on the screen is not the order on the ground.
+- **`Reader` and `Antenna`** — empty means any. Set them to narrow a point to one reader or one
+  antenna of a box, which is how two lines a few metres apart can be fed by one box: each line is
+  its own antenna, and each point listens to its own.
+- **`At (metres)`** — how far into the course this point is. It is what makes a leg's distance, and
+  therefore a pace, mean anything on the results.
+- **`or the identity on its case`** — type a box's six characters instead of choosing from the list.
+  Useful before a box has ever reported, so a course can be built the night before with boxes still
+  in their cases.
+
+**A time typed by hand finds its point by name.** Renaming a point carries those times with it, so a
+rename is safe; a near-miss when typing is not. See the section on add-a-time-by-hand.
 
 
 ---
@@ -1254,6 +1323,35 @@ alone.
 
 They are timed from the race window opening instead. That is almost never what you want, which is
 why the count of people in no wave is shown rather than left for you to notice.
+
+The count sits on the race in the `Races` card: `12 in no wave`, or `all in a wave` once there are
+none. The same card carries `add wave start` on each race, which opens the box with that race's own
+window already filled in — the quickest way to add one without typing a date.
+
+## Putting people in a wave
+
+A wave is a gun; the entries say which gun is theirs.
+
+- **One at a time:** the `Races` column in the entrants list opens a box with `Race`, `Class` and
+  `Wave` in it.
+- **Changing somebody's race clears their wave**, deliberately: a gun from the old race would time
+  them against a start they were never at. That is why the box offers the wave in the same visit
+  rather than leaving you to notice it afterwards.
+- **A whole group at once:** use the bulk tools under `Import a list, hand out numbers, place by
+  age`.
+
+## Staggered starts and handicaps
+
+Two different things, and they are not interchangeable:
+
+- **Released at staggered times**, where the winner is simply first over the line. Each group is its
+  own wave with its own gun. Nothing comes off afterwards.
+- **A handicap taken off afterwards**, where everybody starts together and each rider's own mark
+  comes off their time. Tick `handicap` beside the results and the race is ranked on time less
+  handicap, with the handicap layout chosen for the public page. Each entrant's mark is typed on
+  their row — `h:mm:ss`, `m:ss` or plain seconds.
+
+Swapping one for the other inverts the result, so decide which kind of race it is before the day.
 
 ## Recording the gun on the day
 
@@ -1297,15 +1395,24 @@ On the website: `Race setup`, the `Categories` card.
 - **Assigned** — somebody puts people in it. Use this for anything that is not age: grades,
   divisions, members and visitors.
 
+The category box asks for a name, which of those two it is, and — for an age band — the youngest and
+oldest age. It also shows how many entries are in it as it stands, which is the quickest check that
+a band's ages are what you meant.
+
 ## Age is measured on the day the event says
 
 That was set when the event was created: `age on race day` or `age at 31 December`. It is a property
 of the event, so all its races agree.
 
+A band is inclusive at both ends: `40` to `49` holds everybody who is 40 and everybody who is 49.
+
 ## Gender sits inside a category, not beside it
 
 Results within a category are split by gender. **A category is not a gender** — do not make
 "Male 40-49" and "Female 40-49" as two categories. Make the age band, and the split happens.
+
+A category with nobody's gender recorded keeps the band on its own rather than inventing one, so a
+race where the field came in without genders still has its bands and simply does not split them.
 
 ## Assign
 
@@ -1328,6 +1435,27 @@ category instead.
 
 Open the entrant. A name, date of birth or gender can move which category they are scored in, and
 the results are worked out again next time they are read.
+
+An entry's category can also be set directly from the entrants list: the `Races` column opens a box
+with `Race`, `Class` and `Wave` in it, so the desk can answer all three in one visit.
+
+## What a category also does
+
+A category is not only a heading on the results. Three other things read it:
+
+- **Prices.** A price belongs to a race and may narrow to one category — juniors at half price,
+  members cheaper than visitors. A row with no category is the price for everybody else, and a
+  category price beats it. See the section on prices-and-payment.
+- **Places within the class.** Every finisher gets a place in their class as well as overall, worked
+  out from the overall order, so a class winner is simply the first of their class to cross.
+- **The published layout.** Several of the result layouts group by category, so the bands you set
+  here are what a spectator sees on the public page. See the section on your-public-pages.
+
+## Copying an event
+
+Copying an event can bring its categories or leave them. If you leave them behind, **prices set for a
+particular category stay behind too** — there is nothing left for them to narrow to — and Podium says
+so before it copies rather than afterwards. See the section on set-up-an-event.
 
 
 ---
@@ -1673,6 +1801,26 @@ The obvious — name, date of birth, gender, emergency contact — and then what
 turned on: a medical question, a post code, the gender options you listed, and a waiver to agree
 to. All of those live on the `Club` tab and belong to the club rather than to this event. See
 the section on your-club.
+
+Those three questions are worth knowing exactly, because two of them change what an entry is allowed
+to leave blank:
+
+- **`Ask about medical conditions`** is off until a club turns it on. On, the form carries a yes/no
+  and a box for the detail, under the emergency contact — and **asking it makes it compulsory**: an
+  entry that leaves it blank is refused. A list where some rows mean "nothing to know" and others
+  mean "never answered" is no use at all, which is why there is no middle setting.
+- **`Gender options on the entry form`** is a comma-separated list, shown in the order you type it,
+  and those are the only answers the form will take. Narrowing it to `male, female` is how a club
+  says its races only have those categories. **Leaving it empty brings back the usual male, female,
+  other** rather than removing the question — a gender question with no answers is a form nobody can
+  submit. Changing the list never alters a gender already recorded against somebody: their answer
+  stays as they gave it, on the entry list and in the results.
+- **`Ask for a post code`** is off until a club turns it on, and stays **optional for the entrant
+  even when asked**, so a blank one still enters. It lands on the entry list beside their other
+  details, and imports from a file the same way.
+
+Every club on this server shares one entry form, so these are the club's own decisions rather than
+something that can appear on it overnight.
 
 ## A discount code, and things to buy
 
@@ -2380,7 +2528,7 @@ show `nobody` in the `Who` column.
 
 The columns are `Time`, `Point`, `Box`, `Chip`, `Who` and `State`.
 
-**A burst of reads at one mat is shown as one crossing**, using that point's own gate, so this view
+**A burst of reads at one mat is shown as one crossing**, using that point's own gap, so this view
 cannot disagree with the result it explains. Tick `every read of a burst` and press `Show` to see
 every single read.
 
@@ -2400,7 +2548,7 @@ the reads actually are usually answers it in seconds. See the section on settlin
   — they came back over the mat.
 - **A start is the last read of that visit.**
 - **Reads before the gun are thrown away.**
-- **A gap longer than the point's gate starts a fresh crossing.** A time that looks fast is often
+- **A gap longer than the point's `Gap` starts a fresh crossing.** A time that looks fast is often
   another point also named as the finish.
 
 ### Overruling one read
@@ -2531,6 +2679,49 @@ characters and tells you nothing about which mat it is.
 **The name is not the timing point.** Naming a box calls it something; a timing point says where it
 is standing and what it is for. See the section on timing-points.
 
+## What the box card tells you
+
+Click a box in `RFID Boxes` and the card is a full account of what that box is doing. It is worth
+knowing what each line means, because between them they answer most "is it working?" questions
+without anybody walking out to the mat:
+
+- **Last heard** — how long since the box said anything at all. This is the link.
+- **Last read** — when it last saw a chip, or `never`. A box heard from recently with no reads for
+  an hour is connected and not seeing anybody.
+- **Position** — where it says it is.
+- **IP address** — on a box with an Ethernet side. A 4G-only box has none and never will.
+- **Battery** — a percentage where the box reports one, otherwise the raw figure.
+- **Reading** — yes or no. This is the reader, and it is not the same question as Last heard.
+- **Forwarding** — whether it is sending its reads on. A box that is reading and not forwarding is
+  filling its own log and telling nobody.
+- **Beeper** — off, soft or loud.
+- **Channel / timer id** and **Ultra id** — UHF fleet settings. Not shown for hardware that has no
+  UHF side.
+- **Clock** — see below. This is the line to read before a race.
+- **Time zone** — what the box was told it is on. It is not checked against anything, and across the
+  fleet boxes have been seen reporting 8 while sitting on European time. Believe the Clock line
+  instead.
+- **Gating** — the box's own mode and interval.
+- **Reader power and antennas** — what the reader is set to, labelled for the hardware it is.
+
+## The Clock line, and why it is the one to read
+
+Podium measures each box's clock against the time where that box is, rather than trusting what the
+box says about itself. The line says one of:
+
+- **"agrees with the time where it is"** — nothing to do.
+- **"4s behind the time where it is, which is well inside anything that could affect a result"** — a
+  small difference, named so you are not left wondering.
+- **"5m 12s ahead of the time where it is — every time it records is out by that much"** — a wrong
+  clock. See the section on correct-a-box-clock.
+- **"changed by 1h since it last read a chip — read one through it and check before it works a
+  race"** — the clock moved between races. Worth the thirty seconds it takes to check.
+- **"not measured yet — nothing has been heard from this box"**.
+- **"not checked — this account has no time zone set, so there is nothing to measure it against"**.
+  Set the club's `Time zone` on the `Club` tab and every box you own is checked from then on. It is
+  one setting and it is worth doing today: it is also what `local` means for every race window, gun
+  and typed crossing.
+
 ## What kind of box it is
 
 The box card says so, once the box has reported it: `Ultra/Joey` or `EchoBase`. An older Ultra and a
@@ -2547,6 +2738,12 @@ the section on command-a-box.
 
 Firmware newer than the page has met shows as itself rather than being hidden, so an unfamiliar
 description there means "something newer is out in the field", not a fault.
+
+## Boxes that reach the server by themselves
+
+A 4G box is claimed exactly like any other, and once claimed it appears and reports with no app
+anywhere near it. Those are the boxes the website can command directly; everything else is commanded
+from the machine holding the link. See the section on command-a-box.
 
 
 ---
@@ -2567,22 +2764,56 @@ event is commanded from that machine — Podium PC or Podium Mobile — not from
   `not forwarding` is reading and keeping them to itself.
 - **`Resend`** — ask the box to send a range of its stored records again.
 
+Those four are the ones current firmware acts on. Everything under `Reader configuration` is a
+different matter — see below.
+
 ## A command is a request, not a result
 
-It is queued and the box acts on it when it next talks to the server. **Watch the command list to
-see whether it was confirmed.** Not every box acts on every setting, and the list is how you tell
-the difference between a command that was ignored and one that has not arrived yet.
+It is queued and the box acts on it when it next talks to the server. **Watch the command list on
+the card to see whether it was confirmed.** Each row carries a state:
+
+- **`queued`** — waiting for the box to make contact.
+- **`sent`** — written to the box, not yet confirmed back.
+- **`confirmed`** — the box has reported a state that matches. This is the one you want.
+- **`superseded`** — a later command replaced it before the box acted.
+
+The list also says who asked and when, so a box doing something unexpected can be traced to the
+person who asked for it rather than guessed at.
+
+## The Commands page
+
+`Commands` in the navigation is the same thing across your whole fleet: every command that was sent
+and never confirmed, longest waiting first, with a count in the heading.
+
+Its own note says what an unconfirmed command means, and it is worth reading once: the command was
+encoded correctly and written to the box, and the box has since reported a state that does not
+match it. **On a legacy Ultra that is a fault worth chasing. On a current ActiveRFID box it is
+expected for everything except the beeper, forwarding, start and stop** — that firmware parses the
+rest and discards it.
+
+So a long list of unconfirmed antenna and power commands is not a broken fleet. It is newer firmware
+being asked for things only the older generation ever did.
 
 ## Advanced reader settings
 
-There are further settings behind `Reader configuration`. They are for specific hardware and some
-boxes parse them and do nothing. Do not change these during a race, and check the command list
-afterwards to see whether the box acted.
+Behind `Reader configuration` there are eight more: the antenna state per reader and antenna, reader
+power, reader mode, the gating mode and interval, the channel, and antenna 4 backup.
 
-## A reader stops itself
+**They are applied by a legacy Ultra and discarded by current ActiveRFID firmware**, which parses
+them and throws them away. Podium sends them either way rather than deciding for you, and the page
+says so where you are standing.
 
-A box left reading stops on its own after two and a half minutes. That is deliberate and not a
-fault. If you need it running for a race, it has to be started for the race.
+Do not change these during a race, and check the command list afterwards to see whether the box
+acted.
+
+## A reader runs until it is told to stop
+
+There is no timer and nothing stops a reader part way through a race. An older copy of this help
+said a box stops itself after two and a half minutes; that was taken out of Podium Mobile in
+September 2026 and Podium PC never had it.
+
+The useful half of that rule still stands: **a UHF reader transmits the whole time it is on**, so
+stop a box when the racing through it is finished rather than leaving it running all afternoon.
 
 ## Boxes over 4G
 
@@ -2595,6 +2826,13 @@ they cannot start or stop it. See the section on limits.
 
 The command still waits for the box's next report, so a box out of signal acts on it when the signal
 comes back, not before.
+
+## What the box tells you back
+
+The same card carries what the box says about itself — whether it is reading, whether it is
+forwarding, its battery, its clock, how many reads it has taken since power-up, and the last record
+number the server acknowledged. Read that rather than assuming a command worked. See
+the section on claim-a-box.
 
 
 ---
@@ -3496,7 +3734,7 @@ Two things follow from that, and both bite people:
 
 - **Reads taken before the gun are thrown away.** A finish mat parked near the start line will read
   the whole field standing around, and none of it counts.
-- **Do not lengthen the gate on a start point.** A long gate merges a genuine second visit into the
+- **Do not lengthen the `Gap` on a start point.** A long gap merges a genuine second visit into the
   first one, so somebody who steps off and comes back gets the wrong start. See
   the section on timing-points.
 
@@ -3540,6 +3778,21 @@ asking about it.
 
 All three are two minutes of work before the race and an unfixable afternoon afterwards.
 
+## Two more the website checks for you
+
+Above the results, before anybody has crossed anything, Podium already knows two things worth
+hearing:
+
+- **Any box whose clock disagrees with the server by more than two minutes**, named, with the figure.
+  Fix it now and the race is right; fix it afterwards and you are correcting every time it took. See
+  the section on correct-a-box-clock.
+- **Any box whose `Gap` is longer than the quickest return a chip has actually made to it**, named,
+  with the number to set. On a course where people come back over a mat — a transition, a lap — this
+  is the setting that turns a whole race into a field of DNFs. See
+  the section on timing-points.
+
+Both sit on the `Results` tab, and both are worth a glance while the field is still gathering.
+
 
 ---
 
@@ -3554,8 +3807,14 @@ A mat reads a chip several times as somebody runs across it, and then keeps read
 stand behind the line getting their breath back. **The moment they crossed is the first of those
 reads**, so that is the one Podium takes.
 
-The gate is what stops the standing-about reads becoming a second finish. See
+The point's `Gap` is what stops the standing-about reads becoming a second finish. See
 the section on timing-points.
+
+**And the same setting is the one way to lose a finish entirely.** If people come back over this mat
+— a transition, a lap, a two-lap course sharing one line — and the gap is longer than their quickest
+return, the two crossings merge into one. The later points get nothing, the finish never appears, and
+everybody scores as a DNF. Podium names the box and the number to set, above the results. Read that
+line before the gun rather than after the race.
 
 ## Give them somewhere to go
 
@@ -3601,6 +3860,13 @@ So keep the results screen in front of somebody, and treat a gap as a fault unti
 
 If you are taking tags back, **the collection point goes after the funnel, not on the line.** People
 stopping to unfasten an ankle strap in the read zone is the thing you were trying to avoid.
+
+## Telling people their time as they leave
+
+A box on an `entry scan` point does two jobs in a day: before the gun a chip over it enters that
+person, and after the gun the same chip over the same box answers them with their own place and
+time. Put one at the end of the funnel and the queue at the results board thins out by itself. See
+the section on entrants-and-numbers.
 
 ## Before you take the line down
 
@@ -3859,7 +4125,7 @@ these:
   past the start mat on a lap.
 - **Reads before the gun are thrown away.** So a mat near the start line contributes nothing from
   the milling about beforehand.
-- **A gap longer than the point's gate begins a fresh crossing.** A time that looks *fast* is often
+- **A gap longer than the point's `Gap` begins a fresh crossing.** A time that looks *fast* is often
   another point that is also named as the finish.
 
 **If the protest is "I crossed the line before them and I'm placed behind"**, check what the race is
@@ -3876,7 +4142,7 @@ account of it.
 reads — the times and the points are hard to argue with, and that is why the raw data exists.
 
 **The reads are right and the setup was wrong.** A box clock out, two points both named as the
-finish, a gate too long. Fix the setup and score again; every result recalculates from the same
+finish, a gap too long. Fix the setup and score again; every result recalculates from the same
 untouched reads.
 
 - A clock correction **belongs to the box, not the timing point.** Two boxes can cover one line and
@@ -4840,8 +5106,13 @@ the section on ask-for-help.
 Two different jobs share this page. **Backup timing during a race** is a screen of its own on the
 phone. **One time read off a watch afterwards** is a single entry, from the results screen.
 
-**It fills a gap and nothing more.** Where the chip was read, the chip's time stands. The box
-stamped that to the millisecond and a person did not, so a typed time never displaces one.
+**In the apps it fills a gap and nothing more.** Where the chip was read, the chip's time stands. The
+box stamped that to the millisecond and a person did not, so a typed time never displaces one. It is
+still kept and still visible — nothing you type is thrown away — it is simply not used while a read
+exists at that point.
+
+**On the website you can overrule a read.** That is a different job, done afterwards rather than at
+the line, and it has its own section below.
 
 ## Backup timing, in Podium Mobile
 
@@ -4882,7 +5153,10 @@ and the time.
 
 - **A race chosen first.** A number is only unique inside one race. An event hands 101 to somebody
   in every race it runs.
-- **The point name spelled as it is on the box card.** A name that does not match scores nobody.
+- **The point name as it is on the point.** Case and spaces at either end do not matter — `FINISH`
+  and `Finish` are one point — but the spelling does: `Finish line` is a different point and a time
+  typed against it scores nobody. Renaming a point carries its typed times with it, so a rename is
+  safe; a near-miss is not.
 - **A time after the gun.** Anything before it is ignored.
 
 ## Getting one wrong
@@ -4896,6 +5170,37 @@ person goes back to whatever their chip said, which may be nothing.
 Onto the results, marked `by hand` on the line, and up to the timing server with everything else.
 For somebody who ran without a chip it is the only record that they finished, so let it send before
 you pack up.
+
+## On the website, afterwards
+
+The apps are for the line. The website is for the evening, and it can do one thing they cannot: say
+that a read is wrong.
+
+`Events &gt; your event &gt; Raw data &gt; Splits`, then click the cell for that person at that point.
+
+- **`Use this time`** means exactly that: this is the time at this point, whatever was read there and
+  whether or not anything was. One verb, rather than making you work out whether the mats saw them.
+- **`No crossing here`** says they were never at that point at all. That is how a wrong read comes
+  off without touching the read itself.
+- **`Undo`** puts it back.
+
+The time is typed to the millisecond — the dialog has its own seconds and milliseconds boxes, because
+a mat read is stamped that finely and this is the one place it can be corrected by hand.
+
+A crossing that was typed shows a `hand` chip on the splits screen, and who did it and when is kept
+with it.
+
+**Why it lives on `Splits` rather than under `Results`:** chip times are cleared after a window — 30
+days on the server RFID Timing runs — and from that day the splits are all there is. A correction
+that named a read by its record number would have nothing left to name; these name the crossing. See
+the section on raw-data.
+
+## Which one to reach for
+
+- **During the race, at a line** — the phone's `By hand` screen. It is built for a stylus and a
+  stranger.
+- **Right after a race, from a watch** — `Hand times` on the phone, or the scoring box in Podium PC.
+- **Afterwards, when a read is wrong rather than missing** — the website's `Splits`.
 
 
 ---
@@ -5209,7 +5514,9 @@ days. See the section on raw-data.
 
 ## Boxes
 
-- **A reader stops itself after two and a half minutes.** A UHF reader transmits while it is on.
+- **A reader runs until it is told to stop.** There is no time limit on one. A UHF reader transmits
+  the whole time it is on, so stop a box when the racing through it is over — but nothing will stop it
+  for you, and a box that stopped by itself is a fault rather than a limit.
 - **Three connections at once over the network, one over Bluetooth.**
 - **Podium PC and Podium Mobile cannot start or stop a box that reports over 4G.** Those boxes hold
   no link to the machine at the event, so there is nothing there to start or stop them with. The

@@ -82,7 +82,7 @@ amount.
 
 **[quick-answers.md](quick-answers.md) answers the commonest questions in a sentence or two** — do I
 need a start mat, why is somebody who crossed first placed behind, how do I record the gun, what
-should the gate be. Check it before anything else; most questions end there.
+should the gap be. Check it before anything else; most questions end there.
 
 ## Something is wrong, with a race running
 
@@ -111,7 +111,7 @@ list of things Podium deliberately will not do, and most "can it..." questions a
 
 | They want to | Read |
 |---|---|
-| Ask what a word means — chip code, crossing, gate, wave, gun time | [what-the-words-mean.md](what-the-words-mean.md) |
+| Ask what a word means — chip code, crossing, gap, wave, gun time | [what-the-words-mean.md](what-the-words-mean.md) |
 | Know which of the three apps does a thing | [the-three-apps.md](the-three-apps.md) |
 | Set what belongs to the club — members, waiver, discount codes, kit, the entry form's questions | [your-club.md](your-club.md) |
 | Find their way round Podium PC | [podium-pc.md](podium-pc.md) |

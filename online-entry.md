@@ -39,6 +39,26 @@ turned on: a medical question, a post code, the gender options you listed, and a
 to. All of those live on the `Club` tab and belong to the club rather than to this event. See
 [your-club.md](your-club.md).
 
+Those three questions are worth knowing exactly, because two of them change what an entry is allowed
+to leave blank:
+
+- **`Ask about medical conditions`** is off until a club turns it on. On, the form carries a yes/no
+  and a box for the detail, under the emergency contact — and **asking it makes it compulsory**: an
+  entry that leaves it blank is refused. A list where some rows mean "nothing to know" and others
+  mean "never answered" is no use at all, which is why there is no middle setting.
+- **`Gender options on the entry form`** is a comma-separated list, shown in the order you type it,
+  and those are the only answers the form will take. Narrowing it to `male, female` is how a club
+  says its races only have those categories. **Leaving it empty brings back the usual male, female,
+  other** rather than removing the question — a gender question with no answers is a form nobody can
+  submit. Changing the list never alters a gender already recorded against somebody: their answer
+  stays as they gave it, on the entry list and in the results.
+- **`Ask for a post code`** is off until a club turns it on, and stays **optional for the entrant
+  even when asked**, so a blank one still enters. It lands on the entry list beside their other
+  details, and imports from a file the same way.
+
+Every club on this server shares one entry form, so these are the club's own decisions rather than
+something that can appear on it overnight.
+
 ## A discount code, and things to buy
 
 **The discount box only appears once you have a code that could apply to this event**, so a club

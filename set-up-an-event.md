@@ -93,7 +93,7 @@ These are ticked to start with, so a weekly fixture is one press:
 
 - **races and waves** — every race, with its distance, its format, its scoring and its gun times.
 - **categories**
-- **timing points and splits** — the box, the kind, the gate and the distance for every point, the
+- **timing points and splits** — the box, the kind, the gap and the distance for every point, the
   extra boxes standing at any of them, and any split sets with the races they apply to.
 - **prices**
 - **points table**

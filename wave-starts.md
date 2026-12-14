@@ -36,6 +36,35 @@ alone.
 They are timed from the race window opening instead. That is almost never what you want, which is
 why the count of people in no wave is shown rather than left for you to notice.
 
+The count sits on the race in the `Races` card: `12 in no wave`, or `all in a wave` once there are
+none. The same card carries `add wave start` on each race, which opens the box with that race's own
+window already filled in — the quickest way to add one without typing a date.
+
+## Putting people in a wave
+
+A wave is a gun; the entries say which gun is theirs.
+
+- **One at a time:** the `Races` column in the entrants list opens a box with `Race`, `Class` and
+  `Wave` in it.
+- **Changing somebody's race clears their wave**, deliberately: a gun from the old race would time
+  them against a start they were never at. That is why the box offers the wave in the same visit
+  rather than leaving you to notice it afterwards.
+- **A whole group at once:** use the bulk tools under `Import a list, hand out numbers, place by
+  age`.
+
+## Staggered starts and handicaps
+
+Two different things, and they are not interchangeable:
+
+- **Released at staggered times**, where the winner is simply first over the line. Each group is its
+  own wave with its own gun. Nothing comes off afterwards.
+- **A handicap taken off afterwards**, where everybody starts together and each rider's own mark
+  comes off their time. Tick `handicap` beside the results and the race is ranked on time less
+  handicap, with the handicap layout chosen for the public page. Each entrant's mark is typed on
+  their row — `h:mm:ss`, `m:ss` or plain seconds.
+
+Swapping one for the other inverts the result, so decide which kind of race it is before the day.
+
 ## Recording the gun on the day
 
 At the event, Podium PC and Podium Mobile can stamp the gun as it happens rather than typing it in

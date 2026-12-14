@@ -9,8 +9,14 @@ A mat reads a chip several times as somebody runs across it, and then keeps read
 stand behind the line getting their breath back. **The moment they crossed is the first of those
 reads**, so that is the one Podium takes.
 
-The gate is what stops the standing-about reads becoming a second finish. See
+The point's `Gap` is what stops the standing-about reads becoming a second finish. See
 [timing-points.md](timing-points.md).
+
+**And the same setting is the one way to lose a finish entirely.** If people come back over this mat
+— a transition, a lap, a two-lap course sharing one line — and the gap is longer than their quickest
+return, the two crossings merge into one. The later points get nothing, the finish never appears, and
+everybody scores as a DNF. Podium names the box and the number to set, above the results. Read that
+line before the gun rather than after the race.
 
 ## Give them somewhere to go
 
@@ -56,6 +62,13 @@ So keep the results screen in front of somebody, and treat a gap as a fault unti
 
 If you are taking tags back, **the collection point goes after the funnel, not on the line.** People
 stopping to unfasten an ankle strap in the read zone is the thing you were trying to avoid.
+
+## Telling people their time as they leave
+
+A box on an `entry scan` point does two jobs in a day: before the gun a chip over it enters that
+person, and after the gun the same chip over the same box answers them with their own place and
+time. Put one at the end of the funnel and the queue at the results board thins out by itself. See
+[entrants-and-numbers.md](entrants-and-numbers.md).
 
 ## Before you take the line down
 

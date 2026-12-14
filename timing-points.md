@@ -22,7 +22,7 @@ while looking exactly like a mat that did not work.
 ## Changing a point after it is made
 
 **Click the point's name in the `Timing points` card.** Everything about it opens in one dialog —
-its name, what kind of point it is, the box standing there, the gate, the distance, and which visit
+its name, what kind of point it is, the box standing there, the gap, the distance, and which visit
 it takes where several points share one box. Change what is wrong and press `Save`.
 
 Crossings are worked out from the reads every time results are read, so **a point corrected after
@@ -44,7 +44,7 @@ it.
 `Copy`.
 
 **A point already here, by name, is left alone.** Everything else comes across exactly as it was set
-up there — the box, the kind, the gate, the distance. Worth doing before anything else when a club
+up there — the box, the kind, the gap, the distance. Worth doing before anything else when a club
 runs the same course again, because it brings the gates with it and those are the settings most
 often got wrong by hand.
 
@@ -176,15 +176,16 @@ ever done where that cell is empty, so it can never sit on top of a real read.
 deduction is from that very split to this mat or it does not happen, so a person who missed the
 near mat loses nothing and gains nothing.
 
-## The gate
+## The gap
 
-Each point has a gate, in seconds. **It is how long a chip must be away before coming back counts as
-a fresh crossing** rather than as more of the same one.
+Each point has a **`Gap`**, in seconds. **It is how long a chip must be away before coming back counts
+as a fresh crossing** rather than as more of the same one. Podium PC calls the same idea the lap gap,
+and older copies of this help called it the gate; the control on the website says `Gap`.
 
 That is what stops somebody standing on the finish mat from collecting a second finish, and what
 lets a lap mat tell one lap from the next.
 
-**Be careful lengthening the gate on a start.** A long gate on a start point merges a genuine second
+**Be careful lengthening the gap on a start.** A long gap on a start point merges a genuine second
 visit into the first one.
 
 ### What to set it to
@@ -195,7 +196,7 @@ visit into the first one.
 Two limits decide it, and it must sit between them:
 
 - **Longer than anybody stands on or near the mat.** People wait on a start mat for the gun and stand
-  behind a finish getting their breath back. A gate shorter than that splits one visit into two.
+  behind a finish getting their breath back. A gap shorter than that splits one visit into two.
   Thirty seconds is too short for a start, which is why the default is not thirty.
 - **Shorter than the quickest genuine return.** The fastest lap on a lap mat, or the fastest
   transition on a mat people come back over.
@@ -207,6 +208,21 @@ a DNF. Set a mat like that to around thirty seconds.
 
 In Podium PC the same idea is called the **lap gap**, and it also defaults to two minutes. See
 [lap-count-is-wrong.md](lap-count-is-wrong.md).
+
+### Podium checks this for you
+
+Above the results, Podium compares every box's gap against the shortest time a chip has actually
+taken to come back to it, and says so where it is too long:
+
+> `0025A1` carries 3 points (Lap, Finish, Split 1) and is set to collapse crossings within 120s —
+> but a chip has come back to it after 74s. Those two crossings count as one, so the later points
+> get nothing and the finish can go missing entirely. Set its gap below 74s.
+
+It names the box, the points on it, and the number to set. Of everything that goes wrong on a timing
+point this is the one that destroys a result rather than skewing it, so it is the first thing to
+read on that line.
+
+**Changing a gap re-scores races already run**, so it can be fixed after the fact.
 
 ## One box doing two jobs
 
@@ -222,7 +238,34 @@ say what it is:
 - **`Watching it — never a crossing`** — a box that watches but must never contribute a time. The
   commentator's box up the road is this one.
 
+A chip seen by more than one box that is *at* the point is still one crossing, so a wide line spanned
+by two mats does not double anybody.
+
+**At a finish, somebody seen only by a watching box becomes a `query` rather than a DNF.** Something
+saw them at the line, and calling that a did-not-finish would be a worse answer than saying you are
+not sure. See [runner-shows-no-time.md](runner-shows-no-time.md).
+
 ## The box card says "timing point unassigned"
 
 Nobody has said where that box is standing. It still reads chips, it still looks healthy, and its
 reads score against nothing. Name its point.
+
+## The rest of the point box
+
+A point carries more than a name and a kind, and four of its fields exist for layouts that otherwise
+cannot be timed at all.
+
+- **`Which visit to that box`** — five points on one mat are five visits to it, and this is which one
+  each point takes. Left empty it comes from the course order, which is what a course laid out in
+  order already means. Set it where the order on the screen is not the order on the ground.
+- **`Reader` and `Antenna`** — empty means any. Set them to narrow a point to one reader or one
+  antenna of a box, which is how two lines a few metres apart can be fed by one box: each line is
+  its own antenna, and each point listens to its own.
+- **`At (metres)`** — how far into the course this point is. It is what makes a leg's distance, and
+  therefore a pace, mean anything on the results.
+- **`or the identity on its case`** — type a box's six characters instead of choosing from the list.
+  Useful before a box has ever reported, so a course can be built the night before with boxes still
+  in their cases.
+
+**A time typed by hand finds its point by name.** Renaming a point carries those times with it, so a
+rename is safe; a near-miss when typing is not. See [add-a-time-by-hand.md](add-a-time-by-hand.md).

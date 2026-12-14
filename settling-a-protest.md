@@ -24,7 +24,7 @@ these:
   past the start mat on a lap.
 - **Reads before the gun are thrown away.** So a mat near the start line contributes nothing from
   the milling about beforehand.
-- **A gap longer than the point's gate begins a fresh crossing.** A time that looks *fast* is often
+- **A gap longer than the point's `Gap` begins a fresh crossing.** A time that looks *fast* is often
   another point that is also named as the finish.
 
 **If the protest is "I crossed the line before them and I'm placed behind"**, check what the race is
@@ -41,7 +41,7 @@ account of it.
 reads — the times and the points are hard to argue with, and that is why the raw data exists.
 
 **The reads are right and the setup was wrong.** A box clock out, two points both named as the
-finish, a gate too long. Fix the setup and score again; every result recalculates from the same
+finish, a gap too long. Fix the setup and score again; every result recalculates from the same
 untouched reads.
 
 - A clock correction **belongs to the box, not the timing point.** Two boxes can cover one line and

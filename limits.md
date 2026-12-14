@@ -63,7 +63,9 @@ days. See [raw-data.md](raw-data.md).
 
 ## Boxes
 
-- **A reader stops itself after two and a half minutes.** A UHF reader transmits while it is on.
+- **A reader runs until it is told to stop.** There is no time limit on one. A UHF reader transmits
+  the whole time it is on, so stop a box when the racing through it is over — but nothing will stop it
+  for you, and a box that stopped by itself is a fault rather than a limit.
 - **Three connections at once over the network, one over Bluetooth.**
 - **Podium PC and Podium Mobile cannot start or stop a box that reports over 4G.** Those boxes hold
   no link to the machine at the event, so there is nothing there to start or stop them with. The

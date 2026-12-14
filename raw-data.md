@@ -14,7 +14,7 @@ show `nobody` in the `Who` column.
 
 The columns are `Time`, `Point`, `Box`, `Chip`, `Who` and `State`.
 
-**A burst of reads at one mat is shown as one crossing**, using that point's own gate, so this view
+**A burst of reads at one mat is shown as one crossing**, using that point's own gap, so this view
 cannot disagree with the result it explains. Tick `every read of a burst` and press `Show` to see
 every single read.
 
@@ -34,7 +34,7 @@ the reads actually are usually answers it in seconds. See [settling-a-protest.md
   — they came back over the mat.
 - **A start is the last read of that visit.**
 - **Reads before the gun are thrown away.**
-- **A gap longer than the point's gate starts a fresh crossing.** A time that looks fast is often
+- **A gap longer than the point's `Gap` starts a fresh crossing.** A time that looks fast is often
   another point also named as the finish.
 
 ### Overruling one read
