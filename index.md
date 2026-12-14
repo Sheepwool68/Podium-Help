@@ -25,7 +25,7 @@ is in front of them.** Ask, in one short question, unless they have already said
 
 - **Podium PC** — a Windows machine at the event. Holds the links to the boxes.
 - **Podium Mobile** — an Android phone or tablet. 
-- **Podium** — the website, in a browser, at the club's own address.
+- **Podium** — the website, in a browser, at the club's own address. Also called Podium cloud.
 
 "Press `Scan`" to somebody looking at a browser is a control they will hunt for and never find. One
 short question beats four wrong steps.
@@ -113,6 +113,7 @@ list of things Podium deliberately will not do, and most "can it..." questions a
 |---|---|
 | Ask what a word means — chip code, crossing, gate, wave, gun time | [what-the-words-mean.md](what-the-words-mean.md) |
 | Know which of the three apps does a thing | [the-three-apps.md](the-three-apps.md) |
+| Set what belongs to the club — members, waiver, discount codes, kit, the entry form's questions | [your-club.md](your-club.md) |
 | Find their way round Podium PC | [podium-pc.md](podium-pc.md) |
 | Find their way round Podium Mobile | [podium-mobile.md](podium-mobile.md) |
 | Set up an event from scratch | [set-up-an-event.md](set-up-an-event.md) |
@@ -124,6 +125,8 @@ list of things Podium deliberately will not do, and most "can it..." questions a
 | Open entries to the public | [online-entry.md](online-entry.md) |
 | Set entry fees, or get paid | [prices-and-payment.md](prices-and-payment.md) |
 | Publish results, set a status, award series points | [publish-results.md](publish-results.md) |
+| Run a tour, or a weekend of stages that add up to one result | [stage-racing.md](stage-racing.md) |
+| Hand out a season page, or take an event off the public site | [your-public-pages.md](your-public-pages.md) |
 | Claim, release or name a box | [claim-a-box.md](claim-a-box.md) |
 | Start, stop or configure a box from the website | [command-a-box.md](command-a-box.md) |
 | Go back to the reads themselves, or settle a protest | [raw-data.md](raw-data.md) |

@@ -88,6 +88,37 @@ the word itself on hover, because colour alone is no use to every reader and a s
 black and white would otherwise say only a letter. Anything else the entry says keeps its own first
 letter in ordinary ink.
 
+**Where to find a race on the public site**, what the badge on each race means, and how the list is
+searched: [your-public-pages.md](your-public-pages.md).
+
+## The live order, while a race is running
+
+While a race is inside its window the page can show **who is where on the road**: the point each
+competitor was last seen at, the gap to the leader and the interval to the person in front.
+
+**Your own pages always show it.** Whether the public sees it is one tick for the whole club —
+`Show the live order on public results`, on the `Club` tab — and not a question asked again on
+every race.
+
+**It is provisional.** A mat that misses somebody moves them until you close the gap. A club that
+would rather the public waited for finishers turns the tick off.
+
+## An event's overall, where the stages add up
+
+A stage race carries an extra sheet beside its races: **`Overall`**, every stage's time added
+together, lowest total first. The heading says how many stages it is of, and a name on it opens
+the stages behind that total.
+
+See [stage-racing.md](stage-racing.md).
+
+## A dead zone has no column
+
+Where the course holds a dead zone — a stretch that was not raced — **that point gets no column in
+the table**, because it is not a leg of the race. The split at the near end keeps its own column,
+leg and placing, and the waiting appears in full on the entrant's own card, opened by their name.
+
+See [timing-points.md](timing-points.md).
+
 ## Publishing — making results public
 
 **A race's results are public from the start.** On the `Results` tab, pick the race: the `public`
@@ -99,6 +130,11 @@ tick does nothing until `Save` is pressed.
 **An event with no public race is deliberately absent from the public site** rather than listed and
 empty. So an event that "is not showing" has had every race unticked, or has no races, or nobody has
 finished yet.
+
+**To take the whole event off the public site** — a rehearsal, a test event — there is one tick for
+that instead: `Show this event on the public site`, on the `Online entry` tab. It takes the page,
+the results, the entry form and the logo down together. See
+[your-public-pages.md](your-public-pages.md).
 
 ## The order of the placings — chip time, gun time, or across the line
 

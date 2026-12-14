@@ -25,7 +25,7 @@ is in front of them.** Ask, in one short question, unless they have already said
 
 - **Podium PC** — a Windows machine at the event. Holds the links to the boxes.
 - **Podium Mobile** — an Android phone or tablet. 
-- **Podium** — the website, in a browser, at the club's own address.
+- **Podium** — the website, in a browser, at the club's own address. Also called Podium cloud.
 
 "Press `Scan`" to somebody looking at a browser is a control they will hunt for and never find. One
 short question beats four wrong steps.
@@ -118,8 +118,8 @@ No. `Copy this event` on `Race setup`: a name, a date, press `Copy it`. The new 
 races, waves, categories, timing points, splits, prices, points table, the whole entrant list and
 their chip numbers, and every start keeps its time of day. Nobody is put in a race unless you tick
 `who is in which race and wave` — without it, use `Enter everybody who is in no race` on each race
-once you have sorted them. Tick boxes let you leave any of it behind. See the section on
-set-up-an-event.
+once you have sorted them. Tick boxes let you leave any of it behind.
+See the section on set-up-an-event.
 
 **When I copy an event, the race and wave each entrant is in does not come. Can it?**
 Yes. Tick `who is in which race and wave` before pressing `Copy it`, and everybody lands in the same
@@ -252,6 +252,71 @@ Open the box on `RFID Boxes` and filter its own read list by `Chip`. The `Read a
 box's own clock, not yours. This answers it before anything about entries or timing points comes
 into it. See the section on raw-data.
 
+**Can I run a tour, where a weekend of races adds up to one result?**
+Yes. One event, a race per stage, and `Add this event's stages up to one result` on the
+`Stage race` card. **First tick `Run stage races` on the `Club` tab** — until somebody does,
+nothing about stages appears anywhere. The added-up result is published as `Overall`. See
+the section on stage-racing.
+
+**There is a level crossing / a ferry / a marshal holding the field. Can that time come off?**
+Yes. Put an ordinary `split` where they stop and a **`dead zone`** point on the mat where the clock
+starts again. The time between the two comes off every elapsed time below it, each person getting
+their own wait back. It does not come off the clock at the line, so it cannot be used with
+`Order across the line`. See the section on timing-points.
+
+**What link do I put on our website?**
+`/c/your-club-name` — your season page. It lists what is coming up and what has been, and stays
+right all year without anybody editing it. The bare address without `/c/` works too. See
+the section on your-public-pages.
+
+**We timed a test event and it is on the public results. How do I get rid of it?**
+Do not delete it — untick `Show this event on the public site` on its `Online entry` tab. The page,
+the results, the entry form and the logo go together, nothing is deleted, and your own screens are
+unchanged. See the section on your-public-pages.
+
+**Can entrants be made to agree to a waiver?**
+Yes. `Club` tab, `Entry waiver`: a heading and the wording, or `Standard wording` as a starting
+point. The form then refuses an entry from anybody who has not ticked the box, and each entrant is
+recorded against the version they were shown. It is a starting point, not legal advice. See
+the section on your-club.
+
+**Can I give somebody a free entry, or a discount code?**
+Yes. `Club` tab, `Discount codes`. 100% off is a free entry, which is one way to handle life
+members, and `one each` holds somebody to a single use across the whole season. **For a price that
+changes on a date you want a price row, not a code.** See the section on prices-and-payment.
+
+**Can we sell memberships, or club kit, on the entry form?**
+Yes to both. A membership is a race with `Entries to this are membership sales` ticked — paying
+puts the buyer on your members list. Kit is `Merchandise` on the `Club` tab, and it goes into the
+same total as the entry. A discount code never comes off kit. See
+the section on prices-and-payment.
+
+**Our entry form asks for a gender we do not use.**
+`Gender options on the entry form`, on the `Club` tab: type the ones you want, separated by commas.
+Emptying the box puts the usual three back rather than removing the question. It never changes a
+gender already recorded against somebody. See the section on your-club.
+
+**Can people sign themselves in at the desk with their chips?**
+Yes, where they are on your members list: a timing point of the kind `entry scan` enters whoever is
+read at it. After the race the same box answers them with their own place and time. See
+the section on entrants-and-numbers.
+
+**Why does our triathlon say `Cycle` on the results list?**
+It should not any more. The badge is read off the race's name, then its course, then the event's
+name, and a name that spells its legs out — "250m Swim - 7km Bike - 2km Run" — is now read as the
+multi-sport those legs add up to rather than the first sport mentioned. Nobody can set a badge by
+hand; a race it cannot read carries none. See the section on your-public-pages.
+
+**Our results list used to stop after a hundred events. Where is the rest?**
+It is all there now, fifty to a page, with a search over the event, venue, club, series and race
+names and a year to pick. Every page costs the same, so the hundredth answers as fast as the first.
+See the section on your-public-pages.
+
+**Can RFID Timing change a setting for us?**
+Two of them, yes: the entry form's questions and your discount codes. Ask on the `Support` tab. We
+will never ask for your password, and nothing we can save there is anything the club could not have
+saved itself. See the section on ask-for-help.
+
 
 ---
 
@@ -281,8 +346,7 @@ Chip codes can be written in decimal or in **HEX**, which is the same code writt
 `27522009` and `1A3F3D9` are one tag. It changes the writing, not the chip, and it applies to UHF
 codes only: an active code like `RFI015` is unaffected. There is a setting for it in Podium PC, for
 every box or for one, and in Podium Mobile. **It matters because a results file keeps the writing**,
-so the box and the package at the other end have to agree. See
-the section on decimal-and-hex.
+so the box and the package at the other end have to agree. See **Decimal and hex** below.
 
 **Podium will not guess a chip's format.** A code whose format was never recorded is refused rather
 than read the wrong way, because guessing puts somebody else's time on the line.
@@ -296,7 +360,7 @@ mat, it reads chips, it stamps each one with its own clock, and it keeps its own
   toggle on their own screen, and the ones that do not have no toggle at all.
 - **EchoActive Nano** — a small active-only box with no screen and no sockets but a USB-C lead and
   a mobile connection. It reads from the tags' own broadcasts, keeps everything in its own memory,
-  and sends over 4G. See the section on the-nano.
+  and sends over 4G. See **The Nano** in the section on podium-pc.
 - **Ultra** and **Joey** — older boxes, UHF only, with no touchscreen. Their settings are set from
   Podium PC rather than on the box.
 
@@ -374,12 +438,54 @@ See the section on wave-starts.
 **Category** — any class an entry is scored in: an age band, a grade, a division. Results within a
 category are split by gender. See the section on categories.
 
-**Timing point** — a box and what it is for. `start`, `finish`, `split`, `lap` or `spotter`. Until a
+**Timing point** — a box and what it is for. `start`, `finish`, `split`, `lap`, `spotter`, `entry scan` or `dead zone`. Until a
 box is standing somewhere, its reads are just chips that went past something. See
 the section on timing-points.
 
 **Split** — a time on the way round. **Lap** — counts laps. **Spotter** — out on the course for the
 commentator, and it never gives anybody a time.
+
+**Entry scan** — a point at the registration desk. The chip going over it enters that person
+rather than timing them, and afterwards answers them with their own result. See
+the section on entrants-and-numbers.
+
+**Dead zone** — a stretch that was not raced: a level crossing, a ferry, a marshal holding the
+field. It is **one point**, standing where the clock starts again, and the waiting comes off every
+elapsed time below it. See the section on timing-points.
+
+**Stage** — one race of an event whose races add up to a single result. **Tour** is the event
+those stages belong to, and the added-up result is the **classification**, shown as **Overall**.
+See the section on stage-racing.
+
+**Multi-sport** — a triathlon, duathlon or aquathlon. Podium has no field for the sport: it is read
+off the race's name, then its course, then the event's name. See
+the section on your-public-pages.
+
+## Your club, and the people in it
+
+**Podium cloud** — the website: events, entries, scoring and results. The name matters mostly where
+a licence does not include it.
+
+**Club** (the `Club` tab) — the account that owns the events and the boxes. What is set there
+applies to every event it runs. See the section on your-club.
+
+**Client** — somebody a timing business scores **for**. A club timing its own races has no clients;
+it is not its own customer. An event attached to a client appears on that client's season page
+instead of the timer's own.
+
+**Season page** — the club's or client's own public page of what is coming up and what has been, at
+`/c/their-name`. **Not** the results list, which is what has already been published. See
+the section on your-public-pages.
+
+**Member** — somebody on the club's own membership list, which outlives every event. A
+**membership** has a joined date and an expiry, and both are judged as at the race date wherever
+membership matters.
+
+**Waiver** — the wording an entrant must agree to before the form will take their entry. Every
+save is a new version, and each entrant stays recorded against the one they were shown.
+
+**Discount code** — what one person types on the entry form to pay less, as against a **price**,
+which is what everybody pays. See the section on prices-and-payment.
 
 ## Kinds of time
 
@@ -400,6 +506,13 @@ the section on add-a-time-by-hand.
 
 **DNF, DNS, DQ, Query** — did not finish, did not start, disqualified, not sure yet. DQ and Query
 are kept off the public results. See the section on publish-results.
+
+**`Racing`** — on the course, in a race that is still running. Not a fault: it is the ordinary
+state of everybody in a race that has not finished.
+
+**`Out`** and **`Awaiting`** — on a tour's overall only. `Out` means a stage is missing from their
+total, so there is no total to show; `Awaiting` means a stage they were in has not been settled
+yet. Neither is a verdict on any race they rode. See the section on stage-racing.
 
 
 ---
@@ -436,10 +549,23 @@ timing server rather than being built here.
 **Where an event is built and where results are published.** It does not hold a link to a box at
 the venue, so it cannot start a mat that a machine at the event is holding.
 
-Top tabs: `RFID Boxes`, `Events` and `Club`. Inside an event: `Race setup`, `Online entry`,
-`Results` and `Raw data`.
+**It is also called Podium cloud**, and that is the name you will see where a licence does not
+include it: a relay licence carries boxes and their reads, and "events, entries, scoring and
+results are Podium cloud" is how the app says what is not part of it.
 
-This is the only place that does entries, prices, online entry, categories and publishing.
+Top tabs: `RFID Boxes`, `Events`, `Web Results`, `Club` and `Support`. Inside an event:
+`Race setup`, `Online entry`, `Results` and `Raw data`.
+
+- `Web Results` is not a tab but a link — it opens the public site in another browser tab, so the
+  desk can see what everybody else is seeing without losing what it had open.
+- `Club` is everything that belongs to the club rather than to one event: its public name and
+  address, its members, its waiver, its discount codes and its kit.
+  See the section on your-club.
+- `Support` is how to reach RFID Timing. See the section on ask-for-help.
+
+This is the only place that does entries, prices, online entry, categories and publishing. It is
+also the only place that holds **your public pages** — your season page, each event's own page and
+the results. See the section on your-public-pages.
 
 ## Which one do I need?
 
@@ -467,6 +593,187 @@ see the section on command-a-box and the section on limits.
 rewinding, by going through the timing server rather than through a link of its own. It is queued
 rather than instant — see the section on recover-missed-reads. Podium Mobile cannot:
 it does not talk to the server about boxes.
+
+
+---
+
+# Your club's own settings
+
+The **`Club`** tab on the website. Everything here belongs to the club rather than to one event:
+set it once and every event you run afterwards starts from it.
+
+The tabs across the top are `RFID Boxes`, `Events`, `Web Results`, `Club` and `Support`. A
+club login sees those; the rest belong to RFID Timing.
+
+## This club
+
+**`Name the public sees`** — what goes at the top of your results and on your own pages. Setting
+it is also what mints your public addresses, so a club with no name has no season page.
+
+**Your two public addresses** are shown under the name, and both are worth knowing because they
+are different things to hand out:
+
+- **`/c/your-club-name`** — your **season page**: the races ahead and the races behind. This is
+  the link for your own website, a poster or a race number. the section on your-public-pages
+  is what it looks like.
+- **`/results?timer=your-club-name`** — the older address, from before the season page existed.
+  Links already sent and finish-time texts still carry it, and it now opens the season page
+  anyway. There is no reason to give it to anybody new.
+
+**Both were set when the club was first named, and neither changes when the name does.** So
+renaming the club does not break a printed address — and does not tidy one up either.
+
+**`Contact email`** and **`Address`** — where entrants write to, and what goes on a tax invoice.
+
+**`Time zone`** — what "local" means for this club. Every race window, gun and typed crossing is
+local wall time, so this is what all of those are read against. A new event starts with this, and
+an event somewhere else says so on itself.
+
+**`Run stage races`** — see the section on stage-racing. Off until a club ticks it, and
+with it off nothing anywhere mentions stages.
+
+**`Show the live order on public results`** — while a race is still inside its window, the public
+page shows who is where on the road: the point each competitor was last seen at, the gap to the
+leader, the interval to the person in front. **It is provisional** — a mat that misses somebody
+moves them until you close the gap. Turn it off and the public page waits for finishers; **your
+own pages show the live order either way**, because the timer needs it most of all.
+
+### What the entry form asks
+
+Three of the entry form's questions are the club's to turn on, and all of them start off.
+
+**`Ask about medical conditions`** — a yes/no and a box for the detail, under the emergency
+contact. **Asking it makes it compulsory**: an entry that leaves it blank is refused, because a
+list where some rows mean "nothing to know" and others mean "never answered" is no use to anybody
+reading it at a first aid point. What they write is **never published, never texted and never in
+a result**, and it is cleared with the rest of their contact details once this server's retention
+window has passed.
+
+**`Gender options on the entry form`** — a list you type, separated by commas, shown in the order
+you type them. **Leave it empty for the usual male, female, other.** These are the only answers the
+form will take, so narrowing it to `male, female` is how you say your races only have those
+categories. **Emptying the box brings the default back rather than taking the question away** — a
+gender question with no answers is a form nobody can submit. Changing it never alters a gender
+already recorded against somebody.
+
+**`Ask for a post code`** — optional for the entrant even when you ask, so a blank one still
+enters. It lands on the entry list beside their other details, imports from a file the same way,
+and comes out in the results download.
+
+## Entry waiver
+
+**What somebody has to agree to before your entry form will take their entry.** Leave it off and
+the form asks for nothing.
+
+- `Heading` and `Wording`, and then `Save`.
+- `Upload a file…` takes a `.txt` or `.md` file instead of typing it.
+- `Standard wording` fills the box with a starting point so nobody faces an empty one. **It is
+  live only once you have saved it.**
+- `Take off the form` stops entrants being asked.
+
+**Shown to entrants exactly as written.** Blank lines between paragraphs and your own numbering
+both survive. Plain text only — no formatting, no images, and no links somebody has to open to
+find out what they agreed to.
+
+**Every save is a new version, and each entrant stays recorded against the wording they were
+actually shown.** That is the whole reason the feature is worth having: a waiver somebody agreed
+to in March is not quietly replaced by the one you saved in June.
+
+**The words are the club's and the record is ours.** The standard wording is a starting point,
+**not legal advice** — have whoever advises your club read it, and use your governing body's
+wording where they have one.
+
+## Members
+
+**The club's own membership list.** It outlives every event. Members are **marked as left, never
+deleted**, so last season's results still name them.
+
+One search box over four things, which is what somebody at a desk has in front of them: a name, a
+race number, a chip code, or the club's own membership number. `Show members who have left` brings
+back anybody marked as gone.
+
+What the list is for:
+
+- **An `entry scan` timing point enters these people in a race** when their chip goes over the box.
+  See the section on timing-points.
+- **`copy your members list`** on an event's `Entrants` card puts them into a race in one press.
+  This is the one to use for a weekly club series — see the section on entrants-and-numbers.
+- **A race scored for members only** judges membership as at the race date, which is what the
+  joined and expiry dates are for.
+- **Championship points** use the same test.
+
+**A membership that starts after the event, or expired before it, is left out** of those. A blank
+joined or expiry date is no limit at that end, so a club that does not keep those dates loses
+nobody.
+
+A member carries a name, a date of birth, a gender, a membership number, a race number and a chip,
+and all of them are edited from the one row of fields under the list. Rows are matched on the
+membership number first, then on name and date of birth. **A member with
+no date of birth cannot be entered in anything**, because an entrant cannot be made without one.
+
+A membership can also be **sold through your entry form** — see
+the section on prices-and-payment.
+
+## Discount codes
+
+**Something an entrant types on the entry form to pay less.** The box only appears on your form
+once you have a code that could apply, so a club with none never shows one.
+
+**For a price that changes on a date — half price from Boxing Day — you do not need a code at
+all.** Add a second price to the race with a start date and it takes over on the day. Nothing to
+type and nothing to send out.
+
+A code is: what they type (no spaces, case does not matter), what it is called where the entrant
+sees the money coming off, `% off` or `$ off` and the amount, optional dates it works between, how
+many uses in all, and `one each`.
+
+- **`one each`** limits somebody to a single use **across every event the code applies to**,
+  matched on their name and date of birth. That is what a "first one free" promotion needs.
+- **100% off is a free entry**, which is one way to handle life members.
+- **To keep a code off something** — the season memberships, say — leave `any of my events` chosen
+  and pick that event in the tall box beside it. **One code with events left out holds `one each`
+  across the whole season; a copy of the code on each race does not**, because every copy counts
+  its own uses.
+- **A code never comes off merchandise.** It works on the entry or the membership only.
+
+## Merchandise
+
+**Things an entrant can add to their order on the entry form** — club kit, a race shirt, a spare
+number belt. The price goes into the same total they pay for their entry, so there is nothing to
+collect separately.
+
+An item has a name, a price, options the buyer must choose from (`S, M, L` — leave it empty if
+there is nothing to choose), one event or all of them, dates it is on sale between, and the order
+it is shown in. A description is optional. **Photos are added with the `Photos` button once the
+item exists, and the first one is the one the form shows.**
+
+**Discount codes do not come off merchandise.** A life member with a 100% code who adds a cap pays
+for the cap.
+
+## Clients
+
+**The people and organisations whose events you score.** Most events have no client at all — that
+is a club timing its own races.
+
+Entry fees are still charged on your own account; this is the record of whose money is whose.
+
+**A client gets a season page of their own**, and an event attached to a client appears on that
+client's page instead of yours. A timing business scoring for three clubs hands each of them their
+own address; see the section on your-public-pages.
+
+## Taking payment
+
+Whether this club can be paid, and the connection to the Stripe account the money lands in. See
+the section on prices-and-payment.
+
+## Things only RFID Timing can set
+
+Some cards on this tab are ours rather than a club's: this server's own payment keys, how long
+things are kept before they are deleted, the mail and text gateways. A club does not see them.
+
+**We can now set two of a club's own settings for them** — the entry form's questions, and
+discount codes — so "can you set that up for us" no longer needs your password or a hand-typed
+change to the database. Ask on the `Support` tab; see the section on ask-for-help.
 
 
 ---
@@ -522,6 +829,18 @@ something specific.
 **A criterium is Standard.** Laps there are counted so you can see who was lapped, but the placings
 are still finish times.
 
+**Deleting a race.** `Delete race` is in the race's own dialog, and it is only there **while nobody
+is entered in it** — an entry has no race to go to. Where somebody is entered the dialog says so
+rather than showing no button, which was previously indistinguishable from the product having no
+delete at all. Deleting takes the race off your entry form, with any price set on it.
+
+Two ticks on a race are about what the race **is** rather than how it is scored, and they sit above
+the scoring heading for that reason:
+
+- **`Entries to this are membership sales`** — see the section on prices-and-payment.
+- **`This race is one of the stages`** — only where the club runs stage races; see
+  the section on stage-racing.
+
 ## 3. Wave starts
 
 See the section on wave-starts. **Nothing is timed until a race has a gun.**
@@ -569,8 +888,8 @@ And one that starts **unticked**:
 **Nobody is put in a race unless you tick that last box.** Leaving it off is deliberate, and it is
 what the club the copy was built for asked for: their roster is the same people every round, and who
 is in which race is this round's business. Without it, sort them and then use
-`Enter everybody who is in no race` on each race — one press per race. See the section on
-entrants-and-numbers.
+`Enter everybody who is in no race` on each race — one press per race.
+See the section on entrants-and-numbers.
 
 **Tick it when one roster feeds several races.** `Enter everybody who is in no race` puts everybody
 into ONE race, so a meeting with six races cannot be sorted by it: that is a hundred people
@@ -651,6 +970,11 @@ means it has races but every one has had `public` unticked — races are public 
 that was done on purpose. An event with no public race is deliberately absent from the public
 results rather than listed and empty. See the section on publish-results.
 
+**It may simply be switched off.** `Online entry` tab, the `Public site` card: with
+`Show this event on the public site` unticked, the public gets the same answer they would for an
+event that does not exist — and nothing on your own screens changes to tell you. See
+the section on your-public-pages.
+
 
 ---
 
@@ -666,7 +990,7 @@ Until a box is standing somewhere, every read it takes is just a chip that went 
 On the website: `Race setup`, the `Timing points` card. Give it a name, say what kind of point it
 is, and choose the box standing there.
 
-The kinds are `finish`, `start`, `split`, `lap` and `spotter`.
+The kinds are `finish`, `start`, `split`, `lap`, `spotter`, `entry scan` and `dead zone`.
 
 At the event you can name a point on the box itself — in Podium PC on the reader grid, in Podium
 Mobile on the box card.
@@ -765,8 +1089,72 @@ Nothing changes until you make a set. An event with no sets behaves exactly as i
 - **lap** — counts laps.
 - **spotter** — out on the course for the commentator. **It never gives anybody a time.** Put it
   before another point in the running order and it can back that point up.
+- **entry scan** — the registration desk. The chip going over it enters that person in a race
+  rather than timing them, and after the gun the same chip over the same box answers them with
+  their own place and time. See the section on entrants-and-numbers.
+- **dead zone** — **where the clock starts again** after a stretch that was not raced. One point,
+  not two, and it is the far side. There is a section on it below.
 
 Reads before the gun are thrown away.
+
+## A dead zone — the stretch that is not raced
+
+A level crossing, a ferry, a marshal holding the field at a main road, a neutralised section
+through a town. The field stops racing and then goes again, and the waiting must not count
+against the people who did the most waiting.
+
+**A dead zone is one point, and it is the far side of the stretch** — where the marshal lets them
+go and the clock starts again. It is not a pair of points and there is no second half to set.
+
+So the course reads:
+
+- an ordinary **split** where they stop. That is a point like any other: it keeps its own column,
+  its own leg and its own placing, and in the results it is where somebody got to.
+- a **dead zone** below it in the course order, standing on the mat at the other end.
+
+**What comes off is the time since the point above it in the course order.** Nothing else decides
+it — not a distance, not a setting. The row says which point that is: the `Kind` cell on a dead
+zone reads `not raced from Swim exit`, naming the point above. Press an arrow and move the rows
+about and that sentence changes with them, which is the point of its being written there.
+
+**A dead zone with nothing above it opens on nothing**, and its row says exactly that. It takes
+nothing off anybody. The course is built one point at a time, so this is said rather than refused
+— add the split above it and the row starts naming it.
+
+### What it does to the times
+
+The waiting comes off **every elapsed time below it**. Somebody held four minutes and somebody
+held forty both get their own wait back, which is the whole reason for the feature.
+
+**It does not come off the clock at the finish line.** The time of day they crossed is what the
+mat saw. So a **dead zone and a race ranked on `Order across the line` do not mix** — the order
+across the line is not the order on elapsed time once the field has been held in batches, and
+Podium will not pretend otherwise.
+
+### On the results
+
+The dead zone does not get a column in the results table. It is not a leg of the race — nothing
+between the two mats was raced — and a column of nothing is worse than no column.
+
+Where it does appear in full is **the entrant's own card**, opened by their name on the public
+results. Its row there carries:
+
+- **two times of day in the one cell** — when the wait began and when the mat read them out of it.
+- the same **elapsed** figure as the split above it, printed again, because nothing was added.
+- `dead zone` in place of a leg, with how long they waited beside it.
+
+Under the table the page says what a dead zone is, in those words, so a spectator reading a
+finish time lower than the clock they saw at the line has it explained on the page rather than
+having to ask.
+
+**Somebody the near split missed** still has that leg counted. Their time is their whole time,
+waiting included, and the leg they really rode to get there is put in the split's own cell — the
+two points stand at the same distance, which is what "not raced between them" means. It is only
+ever done where that cell is empty, so it can never sit on top of a real read.
+
+**Nothing is deducted from anybody whose crossing before the zone was somewhere else.** The
+deduction is from that very split to this mat or it does not happen, so a person who missed the
+near mat loses nothing and gains nothing.
 
 ## The gate
 
@@ -1047,6 +1435,41 @@ sold through the entry form. This copy only reads it.
 It is an import like any other, so it can be undone the same way, under `Import a list, hand out
 numbers, place by age`.
 
+## Entering people at the desk, with their chips
+
+A timing point of the kind **`entry scan`** is a registration table. **A member holding their chip
+over that box is entered in a race** — no typing, no list to find them on.
+
+Set the point up like any other: `Race setup`, `Timing points`, kind `entry scan`, and the box on
+the table. Where the event has races the desk could enter people into more than one of, the split
+set on the point is what says which. See the section on timing-points.
+
+**A point that times can register members as well.** Its row carries a `timing only` /
+`registers members` switch: with it on, members scanning there before the gun are entered in the
+race, and after the gun it is the point it always was.
+
+### The `Entry scans` card
+
+It appears on `Race setup` once the event has a desk, and it is the record of every chip seen
+there — **one row per chip**, because a mat at a registration table reads the same chip over and
+over while somebody fills in a form, and that is one person signing in.
+
+The big panel at the top is the answer to read standing up. **It clears after two minutes** so the
+next person does not read the last one's name as their own.
+
+`Only the ones that did not go through` leaves the queue for somebody at the desk:
+
+- a chip nobody on your members list holds
+- a member with no date of birth, who cannot be made an entrant
+- nothing for them to enter, or more than one race and no way to choose
+- entries closed
+
+### The same box, afterwards
+
+**After the race the same chip over the same box comes back as `already`, carrying their place and
+their time.** So a club can leave the desk box on the table and let people check their own result
+on the way out, with nothing to set up for it.
+
 ## Race numbers
 
 `Allocate numbers` hands them out from a starting number. Tick `in category order` to group them.
@@ -1215,15 +1638,64 @@ in.
 The `Public entry` card. Set when entry opens and when it closes, optionally a cap on how many the
 form will take, then `Save`.
 
-There is a box for terms, shown on the form. Optional.
+There is a box for a note, shown on the form **between the races and the name fields** — where
+somebody has chosen what they are entering and has not yet started typing. Optional.
 
 ## What an entrant can see
 
 This event, its races and its categories. **Never who else is entered.**
 
+**The price is shown under the selection**, including where the event has only one priced race — the
+itemised list used to appear only where there were several, which is exactly when it was least
+needed.
+
+## One entry, or more than one race
+
+**`Let one entry name more than one race`**, on the same card. Off on every event until you tick
+it.
+
+Off, the races are a one-of choice: picking a second replaces the first, and an entrant who wants
+both enters twice. Tick it where one person really does do two of the races — and they are then
+priced a line each.
+
+**Changing this takes nobody out of a race they are already in.**
+
+## What the form asks for
+
+The obvious — name, date of birth, gender, emergency contact — and then whatever the club has
+turned on: a medical question, a post code, the gender options you listed, and a waiver to agree
+to. All of those live on the `Club` tab and belong to the club rather than to this event. See
+the section on your-club.
+
+## A discount code, and things to buy
+
+**The discount box only appears once you have a code that could apply to this event**, so a club
+with none never shows one. The entrant types it and sees what comes off, under the name you gave
+the code.
+
+**Merchandise is added to the same order** as the entry, so there is nothing to collect
+separately. A code never comes off it.
+
+Both are set up on the `Club` tab — see the section on your-club — because club kit is club
+kit and a code is a promise across a season rather than a property of one race.
+
+## Selling a membership on the form
+
+A race can be a membership rather than a race: tick **`Entries to this are membership sales`** on
+it. Whoever pays joins your members list, matched on name and date of birth, with their membership
+running to the end of that event. See the section on prices-and-payment.
+
+## A finish time by text
+
+An entrant can tick a box on the form to be **texted their finish time once, when it settles**.
+It comes out of the platform fee, so neither the club nor the entrant pays for it.
+
+**A free entry is not texted** — there is no fee to take it from — and nor is anybody who did not
+tick the box.
+
 ## Your club's logo on the form
 
-The logo you upload on the `Event` tab, in the `Logo` box, sits at the top of the entry form as
+The logo you upload on the `Race setup` tab, in the `Logo` box, sits at the top of the entry form as
 well as at the top of the results, the event's own page and your season page.
 
 **Upload it once, not to every race.** Where the event somebody is entering has no logo of its own,
@@ -1259,6 +1731,10 @@ nobody can pay for**, and finds out from an entrant. Check both before you publi
 Entrants can look their own entry up and correct their details without signing in. They need their
 surname and the reference they were given when they entered.
 
+**Where what they bought was a membership or kit rather than a race, the link says so** — it offers
+to find their purchase, not their entry. It is the same page either way, looked up by the email the
+order went to.
+
 ## Entries taken at the desk
 
 Online entry and desk entry are not exclusive. Add people directly on `Race setup` at any time. See
@@ -1291,6 +1767,50 @@ They are settled in this order, so an entrant never loses a coin toss:
 1. The row naming a category wins over the row that names none.
 2. Then the lowest order.
 3. Then the cheaper of the two.
+
+## A discount code, where a price cannot do it
+
+A price is what everybody pays and lives on the race. **A discount code is what one person types to
+pay less**, and it lives on the `Club` tab because it is a promise across a season rather than a
+property of one race.
+
+**For half price from Boxing Day you want a price, not a code** — a second price row with a start
+date, which takes over on the day with nothing to type and nothing to send out.
+
+Reach for a code for: a first-one-free promotion (`one each`, matched on name and date of birth),
+a life member (100% off is a free entry), or anything you hand to one person. The full set of
+settings is in the section on your-club.
+
+**A code never comes off merchandise** — the entry or the membership only.
+
+## Selling a membership
+
+**Tick `Entries to this are membership sales` on a race.** It is then a membership rather than a
+race: whoever pays joins your members list, matched on their name and date of birth, with their
+membership running to the end of that event.
+
+- Somebody already on the list **keeps their joined date and has their expiry moved on**.
+- **Nobody's chip or race number is touched.**
+- It is per race and not per event, so the same event carries the membership tiers, the day passes
+  and the merchandise sold alongside them.
+
+**Leave the tick off for an actual race.**
+
+Where a club sells tiers as the races of one event, `Let one entry name more than one race` on the
+`Online entry` tab is what lets somebody buy two at once. See the section on online-entry.
+
+## Selling club kit
+
+`Merchandise`, on the `Club` tab. **The price goes into the same total as the entry**, so there is
+nothing to collect separately. See the section on your-club.
+
+## What a whole tour costs
+
+Where an event's stages add up to one result, the tour is entered once and priced once: **one price
+in place of the stages' own**, set under `What the tour costs` on the `Stage race` card.
+
+**An entry covering anything less than every stage is still priced stage by stage**, which is how
+you sell a single Saturday beside the tour. See the section on stage-racing.
 
 ## Taking the money
 
@@ -1329,6 +1849,148 @@ Money has to stay answerable to something, so Podium refuses to delete anything 
 **Withdraw them instead.** It records that they are not racing and keeps the entry, the number and
 the payment together, so the club can still answer what it took the money for. See
 the section on entrants-and-numbers.
+
+
+---
+
+# Stage races and tours
+
+A tour, a weekend of stages, two races on one afternoon whose times add up to one result. Podium
+calls the added-up result the **overall**, or the **classification**.
+
+**It is one event, however many days it runs.** Each stage is an ordinary race of that event with
+its own window. Put the stages of a multi-day tour on their own days and set the event's own
+window to cover the lot.
+
+## You will not see any of this until the club turns it on
+
+The `Club` tab, the `This club` card, `Run stage races`. **Off for every club until somebody ticks
+it**, and with it off nothing anywhere mentions stages: no event offers a classification, no race
+offers a stage box, and the public results say nothing about them.
+
+Ticking it reveals the controls and **changes no result by itself** — an event still has to say it
+is a stage race.
+
+Turning it off again only hides the controls. It does not undo a classification: an event that is
+a stage race stays one.
+
+**So if somebody cannot find any of what follows, that tick is the first thing to check.**
+
+## Setting one up
+
+1. The `Club` tab, `This club` card, tick `Run stage races`.
+2. Make the event, with a window covering every day of it.
+3. Add the stages as races, each with its own window on its own day.
+4. On the event's `Race setup`, the `Stage race` card, tick **`Add this event's stages up to one
+   result`**.
+5. Say what happens to somebody who misses a stage, and press `Save`.
+6. Press **`Enter everybody in every stage`**.
+
+### Which races count as stages
+
+Ticked on the race itself: open the race and tick **`This race is one of the stages`**.
+
+**Tick none and every timed race of the event counts**, which is usually what you want. Tick the
+stages only where something is running alongside the tour that has to stay out of it — a kids'
+dash, a come-and-try race.
+
+**A race scored on laps or points is never a stage.** Neither produces a time that can be added
+up, so it is left out whatever is ticked.
+
+### A stage somebody did not finish
+
+You cannot add up a time somebody did not ride, so one of two things has to happen, and the event
+says which:
+
+- **`Takes them out of the overall result`** — the road-racing convention. It invents no time.
+- **`Gives them a set time in its place`** — then fill in `Time for a missed stage`, as
+  `hours:minutes:seconds` or as plain seconds. Keeps people in a weekend they have paid for; use
+  it where finishing the tour matters more than the margins.
+
+**Make that time longer than the slowest finisher of the hardest stage.** A short one rewards
+missing the stage, and whoever skipped it leads the tour.
+
+**A disqualification takes somebody out either way.** A set time is for a mechanical, not for a
+decision.
+
+### Enter everybody in every stage
+
+**A rider is in the tour, not in one Saturday of it.** Somebody entered only in stage 1 counts as
+having missed the rest, which — under the first rule above — takes them out of the overall result
+altogether.
+
+`Enter everybody in every stage` puts everybody racing into every stage they are not already in,
+with the class they already hold. **Safe to press again after late entries**, and worth pressing
+again on the morning of each day.
+
+**Waves belong to a stage**, so set the gun on each stage as usual. This button does not do that.
+
+### What the tour costs
+
+`What the tour costs`, at the foot of the `Stage race` card. **One price for entering every stage,
+which takes over from the stages' own prices** — because a tour is entered once: "$120 for the
+weekend", not "$40 a stage, tick four boxes".
+
+**An entry covering anything less than every stage is still priced stage by stage.** That is how
+you sell a single Saturday beside the tour.
+
+Where two rows could both apply: a category beats a price for everybody, then the lowest order,
+then the cheaper of the two. See the section on prices-and-payment.
+
+## What the public sees
+
+The classification is **`Overall`**, beside the stages on the event's results.
+
+Its heading says what the total is of — **`Overall · 2 of 4 stages added up`** mid-tour, and
+`all 4 stages added up` at the end — and then the missed-stage rule in words, either "a missed
+stage leaves somebody out of the classification" or "a missed stage carries 1:30:00". Under it
+are the stages counted so far by name, and the ones still to come.
+
+The columns are place, race number, name, club, category, gender, **`Stages`**, **`Total`** and
+**`Gap`**. A category or a gender column is dropped where the event does not use one, and both can
+be followed on their own from the pickers above the table.
+
+**Read the `Stages` column before the `Total`.** It is how many stages that person has ridden, and
+the heading above the table says how many have been counted so far. **Two stages at a lower total
+is not ahead of three** — a table read on the total alone says the opposite.
+
+**The name opens the stages behind the total.** It folds out under the row: the stage number, the
+stage's name, their place in it and their time. The numbers come from the event's stage order and
+the names from the races, which is why both are shown.
+
+### Two words that are not verdicts
+
+- **`Out`** — there is a stage missing from their total, so there is no total to show. It is
+  arithmetic, not a judgement on any race.
+- **`Awaiting`** — a stage they were in has not been settled yet by whoever is timing it.
+
+Neither is `DNF`, which would name a race they may well have finished. Everybody who started the
+tour is on the table, including these two and anybody disqualified, because "am I still in it" is
+exactly what a rider looks for.
+
+**This is the one public table that shows a disqualification.** On a race's own results a DQ or a
+query never reaches the public page at all; on a tour's overall, "am I still in it" cannot be
+answered by leaving somebody out.
+
+**Before the first stage finishes** the page says so: nobody has a classification yet, and it
+fills in as each stage finishes.
+
+## Questions this raises
+
+**Can I run a tour whose stages are on different days?** Yes, and that is the ordinary case. One
+event, one race per day, each with its own window, and the event's window covering all of them.
+
+**Can one afternoon's two races add up?** Yes. Two races, both ticked as stages, and nothing else
+is different.
+
+**Somebody is leading the tour on two stages of three.** Look at the `Stages` column: they are
+`2 of 3`, and with the "takes them out" rule they will be `Out` once the third is counted.
+
+**A rider missed a stage and we want them to stay in.** Change the rule to a set time and press
+`Save`. The classification is worked out again when it is next read; there is nothing to re-run.
+
+**Nothing on the public page mentions stages.** Either the club has not ticked `Run stage races`,
+or the event has not ticked `Add this event's stages up to one result`.
 
 
 ---
@@ -1423,6 +2085,37 @@ the word itself on hover, because colour alone is no use to every reader and a s
 black and white would otherwise say only a letter. Anything else the entry says keeps its own first
 letter in ordinary ink.
 
+**Where to find a race on the public site**, what the badge on each race means, and how the list is
+searched: the section on your-public-pages.
+
+## The live order, while a race is running
+
+While a race is inside its window the page can show **who is where on the road**: the point each
+competitor was last seen at, the gap to the leader and the interval to the person in front.
+
+**Your own pages always show it.** Whether the public sees it is one tick for the whole club —
+`Show the live order on public results`, on the `Club` tab — and not a question asked again on
+every race.
+
+**It is provisional.** A mat that misses somebody moves them until you close the gap. A club that
+would rather the public waited for finishers turns the tick off.
+
+## An event's overall, where the stages add up
+
+A stage race carries an extra sheet beside its races: **`Overall`**, every stage's time added
+together, lowest total first. The heading says how many stages it is of, and a name on it opens
+the stages behind that total.
+
+See the section on stage-racing.
+
+## A dead zone has no column
+
+Where the course holds a dead zone — a stretch that was not raced — **that point gets no column in
+the table**, because it is not a leg of the race. The split at the near end keeps its own column,
+leg and placing, and the waiting appears in full on the entrant's own card, opened by their name.
+
+See the section on timing-points.
+
 ## Publishing — making results public
 
 **A race's results are public from the start.** On the `Results` tab, pick the race: the `public`
@@ -1434,6 +2127,11 @@ tick does nothing until `Save` is pressed.
 **An event with no public race is deliberately absent from the public site** rather than listed and
 empty. So an event that "is not showing" has had every race unticked, or has no races, or nobody has
 finished yet.
+
+**To take the whole event off the public site** — a rehearsal, a test event — there is one tick for
+that instead: `Show this event on the public site`, on the `Online entry` tab. It takes the page,
+the results, the entry form and the logo down together. See
+the section on your-public-pages.
 
 ## The order of the placings — chip time, gun time, or across the line
 
@@ -1507,6 +2205,154 @@ Put the event in a series on the event header.
 
 Go to the raw reads rather than arguing about the sheet. See the section on raw-data. Every read
 the box took is kept exactly as it recorded it, and that is what settles it.
+
+
+---
+
+# Your pages on the public site
+
+Five addresses, and it is worth knowing which is which before handing one out.
+
+| Address | What it is |
+|---|---|
+| `/c/your-club-name` | **Your season page** — the races ahead and the races behind |
+| `/event/123` | **One event's own page** — its programme, its entry form, its results |
+| `/results` | Every published result on the server, narrowed by searching |
+| `/enter` | Everything open for entry on the server, every club's |
+| `/my-entry` | Where an entrant finds their own entry back |
+
+**`/c/` is the one to print.** It goes on a website, a poster or a race number and stays right all
+year without anybody editing it. `/event/123` is the one to send about one race.
+
+**The bare address works too.** `podium.rfidtiming.com/your-club-name`, with no `/c/`, opens the
+same season page — because that is what people type, and what somebody reading a club name off a
+poster will try.
+
+`/event` and `/results` and `/c/` are meant to be found by a search engine; a club putting an
+address on a poster wants it findable by the name of the race. `/enter` and `/my-entry` are not
+indexed, because they handle somebody's own details.
+
+## Your season page
+
+Coming up first, soonest at the top, then backwards through the past. **Those are two different
+orders in one list and it is not an accident** — the next race is the thing somebody came for, and
+last year's is the thing they look up.
+
+**It links, it does not duplicate.** Each row goes to that event's own page, where the programme,
+the entry form and the results already live. **A finished race goes straight to its results.**
+
+Four kinds of thing are on it — a race happening now, one still to come, a shop that is open, and
+the archive — and they are told apart by the edge of the tile **and by the one word on the right**,
+never by colour alone.
+
+**A timing business and a club get this differently.** Where an event is scored for a client, it is
+on **that client's** page and not on yours. A timer scoring for three clubs hands each of them
+their own address, and their own page lists only the events with no client on them. So **this link
+thins out as events are attached to clients** — worth knowing before putting it on a website rather
+than after.
+
+Your address is minted when the club is first named, and **it does not change when the name does**.
+Where a name is already taken, the new one is numbered from where that name has got to.
+
+**A race moves out of `Coming up` when it ends**, not at midnight — the bands are worked out on the
+clock, not on the date, so a race that finished at 11:00 is not still at the top of the page at
+11:28.
+
+**A membership or a shop is not an occasion**, and the page stops pretending it is: a season
+membership whose "races" are its tiers keeps only the dates that are true of it. No date column on
+the calendar, no start time beside each tier, and the card on the event's page is called
+`What is on offer` rather than `The programme`.
+
+## An event's own page
+
+**The address a club gives entrants**, and it has to work in all three seasons of its life: before
+entries open, while they are open, and for the years afterwards when the only thing anybody wants
+is the results. A printed address cannot be changed after the fact, so the page is built around
+whichever of those it is in.
+
+**Each race takes a line of its own**, the full width, with its format readable, its distance where
+the name has not already said it, and its finisher count at the end. Every race, however many
+there are.
+
+**`See the results` appears once the first gun has gone**, and not before. It used to appear on an
+event set up ahead of time with its boxes already pointed at it, which was a button to an empty
+sheet. **The first gun, not the event's own start** — a club setting Saturday 00:00 to 23:59
+around a 10:00 race does not get the link at midnight.
+
+## The results list
+
+**The whole history is reachable.** It is paged, fifty events to a page, and every page costs the
+same — the hundredth answers as fast as the first.
+
+**The search covers the event's name, its venue, the club, the series and the names of its races.**
+Every word has to match, so two words narrows rather than widens. Wildcards are escaped, so a race
+called `100%` is found by typing the sign. There is a year to pick as well.
+
+### The badge on each race
+
+A race is badged `Triathlon`, `Duathlon`, `Aquathlon`, `Cycle`, `Run` or `Swim`, and nothing says
+what it is directly — **it is read off what you typed**, in this order:
+
+1. **The race's own name**, where it says a sport outright, and **a name that spells its legs out
+   is the multi-sport they add up to**: "Enticer : 250m Swim - 7km Bike - 2km Run" is a triathlon,
+   not a cycle race.
+2. **The course** — its timing points. Swim, Bike and Run points make a triathlon however the race
+   is named.
+3. **The event's name**, last, because a typed name is weaker evidence than a course. A day called
+   "Swim Bike Run" is a triathlon day.
+
+**Whole words only.** "Industrial" is not a triathlon and "Runway Dash" is not a run.
+
+**A race that matches none of it carries no badge at all**, and that is deliberate: "10k" is a run
+nine times in ten and a time trial the tenth. **Nobody can correct a badge** — there is no field
+for it — so a wrong one in public would be worse than none.
+
+Only the words a **leg** is called count towards a multi-sport. A crit, a kermesse and a time
+trial are whole races rather than legs, so "Crit and Kids Run" is a `Cycle` and not a duathlon.
+
+## Your club's mark on all of it
+
+Upload the logo on the event's `Race setup` tab, in the `Logo` box. It then sits at the top of:
+
+- the entry form
+- the event's own page
+- your season page
+- the results, both a race's own sheet and the list in the middle
+
+**Upload it once, not to every race.** Where the event has no logo of its own, the page uses the
+most recent of your events that has one. **So putting a new logo on the event you are working on
+changes what every later page shows.**
+
+**An event taken off the public site is not borrowed from.** Its logo comes off the public site
+with it, so if the only event you uploaded to is hidden, there is no mark until you upload to one
+that is on the site.
+
+**The list at `/enter` carries no logo**, because it lists every club's open events at once and
+there is no one club to put a mark on. Send entrants to your own event instead — from your season
+page, or the link on `Public entry`.
+
+## Taking an event off the public site
+
+`Online entry` tab, the `Public site` card, **`Show this event on the public site`**. On by
+default; untick it for a rehearsal or a test.
+
+**One tick, one meaning.** Off, and the public gets the same answer they would for an event that
+does not exist: no page at `/event`, nothing in the results or in the list of what is open, no
+entry form even on a link somebody kept, and no logo.
+
+**Nothing is deleted and nothing changes for you.** Scoring, the results editor and your own
+screens carry on exactly as they are. **You cannot see it working from this screen** — nothing on
+it changes either way. Open the public site to check.
+
+This is the answer to a test event sitting in your public results for ever. Deleting it is not:
+it is the club's own dry run, and the reads belong to it.
+
+## Moving about the public pages
+
+A race's results, a season's points table and a tour's overall are each **an address of their
+own**. So the browser's Back button closes the one you opened and puts you back on the list, which
+is what it looks as though it should do. A link to any of them can be sent to somebody and it
+opens on the thing itself.
 
 
 ---
@@ -2240,7 +3086,7 @@ about connecting, commanding and recovering from boxes works exactly as it does 
   copy of Podium PC, or the vendor tool for a dongle. Close whatever else is talking to the port and
   press `Discover` again. Boxes on the network find themselves regardless, so this only ever costs
   you the dongle.
-- **"Reader not responding"** — see the section on that; it has its own answer, and it is about a box
+- **"Reader not responding"** — it has its own answer under **Readers** above, and it is about a box
   that has stopped answering rather than about the link.
 
 
@@ -3763,6 +4609,19 @@ need to sit on the page. Set that address under `Club` if it is not right.
 You can add to a thread at any time — the reply box is at the bottom of it. Anything added lands on
 the same conversation rather than starting a new one.
 
+## Asking us to set something up for you
+
+Two of a club's own settings can be set by RFID Timing on request: **the questions the entry form
+asks** — the gender options, the medical question, the post code — and **your discount codes**,
+including adding one, changing it and turning it off.
+
+- **We will never ask for your password**, and we do not hold one.
+- **Nothing we can save is anything the club could not have saved itself.** The same rules, the
+  same refusals.
+- The change is recorded against the administrator who made it, because the club did not do it.
+
+Everything else on the `Club` tab is the club's own to set. See the section on your-club.
+
 ## During a race
 
 **Do not wait on this if a race is running.** A request is read by a person, not answered by a
@@ -3820,6 +4679,24 @@ Podium PC, Podium Mobile and the website never delete a read.
 times are kept for ever. If it is set, chip times are cleared that many days after the read, the race
 is scored from its stored splits from then on, and those splits are the only thing left to correct.
 The `Raw data` tab says which applies. See the section on raw-data.
+
+## Some things are deliberately not offered
+
+- **It will not guess what sport a race is.** The badge on the public results list is read off the
+  race's name, then its course, then the event's name, and a race it cannot read from those carries
+  no badge. **There is no field for it and nobody can set one** — a wrong badge in public would be
+  worse than none. See the section on your-public-pages.
+- **A dead zone cannot be used with `Order across the line`.** The waiting comes off every elapsed
+  time, and it does not come off the clock at the line, so the two orders are not the same once the
+  field has been held in batches. See the section on timing-points.
+- **Stage racing is not on anybody's screen until the club turns it on**, and turning it off again
+  does not undo a classification. See the section on stage-racing.
+- **A discount code never comes off merchandise** — the entry or the membership only. See
+  the section on prices-and-payment.
+- **A waiver takes plain text and nothing else.** No formatting, no images, and no links somebody
+  would have to open to find out what they agreed to. See the section on your-club.
+- **Taking an event off the public site cannot be seen from the club's own screens.** Nothing there
+  changes either way — open the public site to check. See the section on your-public-pages.
 
 ## Boxes
 

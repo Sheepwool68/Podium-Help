@@ -24,8 +24,8 @@ No. `Copy this event` on `Race setup`: a name, a date, press `Copy it`. The new 
 races, waves, categories, timing points, splits, prices, points table, the whole entrant list and
 their chip numbers, and every start keeps its time of day. Nobody is put in a race unless you tick
 `who is in which race and wave` — without it, use `Enter everybody who is in no race` on each race
-once you have sorted them. Tick boxes let you leave any of it behind. See the section on
-set-up-an-event.
+once you have sorted them. Tick boxes let you leave any of it behind.
+See [set-up-an-event.md](set-up-an-event.md).
 
 **When I copy an event, the race and wave each entrant is in does not come. Can it?**
 Yes. Tick `who is in which race and wave` before pressing `Copy it`, and everybody lands in the same
@@ -157,3 +157,68 @@ the club's email. See [ask-for-help.md](ask-for-help.md).
 Open the box on `RFID Boxes` and filter its own read list by `Chip`. The `Read at` window is on the
 box's own clock, not yours. This answers it before anything about entries or timing points comes
 into it. See [raw-data.md](raw-data.md).
+
+**Can I run a tour, where a weekend of races adds up to one result?**
+Yes. One event, a race per stage, and `Add this event's stages up to one result` on the
+`Stage race` card. **First tick `Run stage races` on the `Club` tab** — until somebody does,
+nothing about stages appears anywhere. The added-up result is published as `Overall`. See
+[stage-racing.md](stage-racing.md).
+
+**There is a level crossing / a ferry / a marshal holding the field. Can that time come off?**
+Yes. Put an ordinary `split` where they stop and a **`dead zone`** point on the mat where the clock
+starts again. The time between the two comes off every elapsed time below it, each person getting
+their own wait back. It does not come off the clock at the line, so it cannot be used with
+`Order across the line`. See [timing-points.md](timing-points.md).
+
+**What link do I put on our website?**
+`/c/your-club-name` — your season page. It lists what is coming up and what has been, and stays
+right all year without anybody editing it. The bare address without `/c/` works too. See
+[your-public-pages.md](your-public-pages.md).
+
+**We timed a test event and it is on the public results. How do I get rid of it?**
+Do not delete it — untick `Show this event on the public site` on its `Online entry` tab. The page,
+the results, the entry form and the logo go together, nothing is deleted, and your own screens are
+unchanged. See [your-public-pages.md](your-public-pages.md).
+
+**Can entrants be made to agree to a waiver?**
+Yes. `Club` tab, `Entry waiver`: a heading and the wording, or `Standard wording` as a starting
+point. The form then refuses an entry from anybody who has not ticked the box, and each entrant is
+recorded against the version they were shown. It is a starting point, not legal advice. See
+[your-club.md](your-club.md).
+
+**Can I give somebody a free entry, or a discount code?**
+Yes. `Club` tab, `Discount codes`. 100% off is a free entry, which is one way to handle life
+members, and `one each` holds somebody to a single use across the whole season. **For a price that
+changes on a date you want a price row, not a code.** See [prices-and-payment.md](prices-and-payment.md).
+
+**Can we sell memberships, or club kit, on the entry form?**
+Yes to both. A membership is a race with `Entries to this are membership sales` ticked — paying
+puts the buyer on your members list. Kit is `Merchandise` on the `Club` tab, and it goes into the
+same total as the entry. A discount code never comes off kit. See
+[prices-and-payment.md](prices-and-payment.md).
+
+**Our entry form asks for a gender we do not use.**
+`Gender options on the entry form`, on the `Club` tab: type the ones you want, separated by commas.
+Emptying the box puts the usual three back rather than removing the question. It never changes a
+gender already recorded against somebody. See [your-club.md](your-club.md).
+
+**Can people sign themselves in at the desk with their chips?**
+Yes, where they are on your members list: a timing point of the kind `entry scan` enters whoever is
+read at it. After the race the same box answers them with their own place and time. See
+[entrants-and-numbers.md](entrants-and-numbers.md).
+
+**Why does our triathlon say `Cycle` on the results list?**
+It should not any more. The badge is read off the race's name, then its course, then the event's
+name, and a name that spells its legs out — "250m Swim - 7km Bike - 2km Run" — is now read as the
+multi-sport those legs add up to rather than the first sport mentioned. Nobody can set a badge by
+hand; a race it cannot read carries none. See [your-public-pages.md](your-public-pages.md).
+
+**Our results list used to stop after a hundred events. Where is the rest?**
+It is all there now, fifty to a page, with a search over the event, venue, club, series and race
+names and a year to pick. Every page costs the same, so the hundredth answers as fast as the first.
+See [your-public-pages.md](your-public-pages.md).
+
+**Can RFID Timing change a setting for us?**
+Two of them, yes: the entry form's questions and your discount codes. Ask on the `Support` tab. We
+will never ask for your password, and nothing we can save there is anything the club could not have
+saved itself. See [ask-for-help.md](ask-for-help.md).

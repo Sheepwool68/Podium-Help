@@ -10,7 +10,7 @@ Until a box is standing somewhere, every read it takes is just a chip that went 
 On the website: `Race setup`, the `Timing points` card. Give it a name, say what kind of point it
 is, and choose the box standing there.
 
-The kinds are `finish`, `start`, `split`, `lap` and `spotter`.
+The kinds are `finish`, `start`, `split`, `lap`, `spotter`, `entry scan` and `dead zone`.
 
 At the event you can name a point on the box itself — in Podium PC on the reader grid, in Podium
 Mobile on the box card.
@@ -109,8 +109,72 @@ Nothing changes until you make a set. An event with no sets behaves exactly as i
 - **lap** — counts laps.
 - **spotter** — out on the course for the commentator. **It never gives anybody a time.** Put it
   before another point in the running order and it can back that point up.
+- **entry scan** — the registration desk. The chip going over it enters that person in a race
+  rather than timing them, and after the gun the same chip over the same box answers them with
+  their own place and time. See [entrants-and-numbers.md](entrants-and-numbers.md).
+- **dead zone** — **where the clock starts again** after a stretch that was not raced. One point,
+  not two, and it is the far side. There is a section on it below.
 
 Reads before the gun are thrown away.
+
+## A dead zone — the stretch that is not raced
+
+A level crossing, a ferry, a marshal holding the field at a main road, a neutralised section
+through a town. The field stops racing and then goes again, and the waiting must not count
+against the people who did the most waiting.
+
+**A dead zone is one point, and it is the far side of the stretch** — where the marshal lets them
+go and the clock starts again. It is not a pair of points and there is no second half to set.
+
+So the course reads:
+
+- an ordinary **split** where they stop. That is a point like any other: it keeps its own column,
+  its own leg and its own placing, and in the results it is where somebody got to.
+- a **dead zone** below it in the course order, standing on the mat at the other end.
+
+**What comes off is the time since the point above it in the course order.** Nothing else decides
+it — not a distance, not a setting. The row says which point that is: the `Kind` cell on a dead
+zone reads `not raced from Swim exit`, naming the point above. Press an arrow and move the rows
+about and that sentence changes with them, which is the point of its being written there.
+
+**A dead zone with nothing above it opens on nothing**, and its row says exactly that. It takes
+nothing off anybody. The course is built one point at a time, so this is said rather than refused
+— add the split above it and the row starts naming it.
+
+### What it does to the times
+
+The waiting comes off **every elapsed time below it**. Somebody held four minutes and somebody
+held forty both get their own wait back, which is the whole reason for the feature.
+
+**It does not come off the clock at the finish line.** The time of day they crossed is what the
+mat saw. So a **dead zone and a race ranked on `Order across the line` do not mix** — the order
+across the line is not the order on elapsed time once the field has been held in batches, and
+Podium will not pretend otherwise.
+
+### On the results
+
+The dead zone does not get a column in the results table. It is not a leg of the race — nothing
+between the two mats was raced — and a column of nothing is worse than no column.
+
+Where it does appear in full is **the entrant's own card**, opened by their name on the public
+results. Its row there carries:
+
+- **two times of day in the one cell** — when the wait began and when the mat read them out of it.
+- the same **elapsed** figure as the split above it, printed again, because nothing was added.
+- `dead zone` in place of a leg, with how long they waited beside it.
+
+Under the table the page says what a dead zone is, in those words, so a spectator reading a
+finish time lower than the clock they saw at the line has it explained on the page rather than
+having to ask.
+
+**Somebody the near split missed** still has that leg counted. Their time is their whole time,
+waiting included, and the leg they really rode to get there is put in the split's own cell — the
+two points stand at the same distance, which is what "not raced between them" means. It is only
+ever done where that cell is empty, so it can never sit on top of a real read.
+
+**Nothing is deducted from anybody whose crossing before the zone was somewhere else.** The
+deduction is from that very split to this mat or it does not happen, so a person who missed the
+near mat loses nothing and gains nothing.
 
 ## The gate
 

@@ -36,6 +36,24 @@ times are kept for ever. If it is set, chip times are cleared that many days aft
 is scored from its stored splits from then on, and those splits are the only thing left to correct.
 The `Raw data` tab says which applies. See [raw-data.md](raw-data.md).
 
+## Some things are deliberately not offered
+
+- **It will not guess what sport a race is.** The badge on the public results list is read off the
+  race's name, then its course, then the event's name, and a race it cannot read from those carries
+  no badge. **There is no field for it and nobody can set one** — a wrong badge in public would be
+  worse than none. See [your-public-pages.md](your-public-pages.md).
+- **A dead zone cannot be used with `Order across the line`.** The waiting comes off every elapsed
+  time, and it does not come off the clock at the line, so the two orders are not the same once the
+  field has been held in batches. See [timing-points.md](timing-points.md).
+- **Stage racing is not on anybody's screen until the club turns it on**, and turning it off again
+  does not undo a classification. See [stage-racing.md](stage-racing.md).
+- **A discount code never comes off merchandise** — the entry or the membership only. See
+  [prices-and-payment.md](prices-and-payment.md).
+- **A waiver takes plain text and nothing else.** No formatting, no images, and no links somebody
+  would have to open to find out what they agreed to. See [your-club.md](your-club.md).
+- **Taking an event off the public site cannot be seen from the club's own screens.** Nothing there
+  changes either way — open the public site to check. See [your-public-pages.md](your-public-pages.md).
+
 ## Boxes
 
 - **A reader stops itself after two and a half minutes.** A UHF reader transmits while it is on.

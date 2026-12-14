@@ -30,10 +30,23 @@ timing server rather than being built here.
 **Where an event is built and where results are published.** It does not hold a link to a box at
 the venue, so it cannot start a mat that a machine at the event is holding.
 
-Top tabs: `RFID Boxes`, `Events` and `Club`. Inside an event: `Race setup`, `Online entry`,
-`Results` and `Raw data`.
+**It is also called Podium cloud**, and that is the name you will see where a licence does not
+include it: a relay licence carries boxes and their reads, and "events, entries, scoring and
+results are Podium cloud" is how the app says what is not part of it.
 
-This is the only place that does entries, prices, online entry, categories and publishing.
+Top tabs: `RFID Boxes`, `Events`, `Web Results`, `Club` and `Support`. Inside an event:
+`Race setup`, `Online entry`, `Results` and `Raw data`.
+
+- `Web Results` is not a tab but a link — it opens the public site in another browser tab, so the
+  desk can see what everybody else is seeing without losing what it had open.
+- `Club` is everything that belongs to the club rather than to one event: its public name and
+  address, its members, its waiver, its discount codes and its kit.
+  See [your-club.md](your-club.md).
+- `Support` is how to reach RFID Timing. See [ask-for-help.md](ask-for-help.md).
+
+This is the only place that does entries, prices, online entry, categories and publishing. It is
+also the only place that holds **your public pages** — your season page, each event's own page and
+the results. See [your-public-pages.md](your-public-pages.md).
 
 ## Which one do I need?
 

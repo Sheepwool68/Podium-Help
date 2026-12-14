@@ -49,6 +49,18 @@ something specific.
 **A criterium is Standard.** Laps there are counted so you can see who was lapped, but the placings
 are still finish times.
 
+**Deleting a race.** `Delete race` is in the race's own dialog, and it is only there **while nobody
+is entered in it** — an entry has no race to go to. Where somebody is entered the dialog says so
+rather than showing no button, which was previously indistinguishable from the product having no
+delete at all. Deleting takes the race off your entry form, with any price set on it.
+
+Two ticks on a race are about what the race **is** rather than how it is scored, and they sit above
+the scoring heading for that reason:
+
+- **`Entries to this are membership sales`** — see [prices-and-payment.md](prices-and-payment.md).
+- **`This race is one of the stages`** — only where the club runs stage races; see
+  [stage-racing.md](stage-racing.md).
+
 ## 3. Wave starts
 
 See [wave-starts.md](wave-starts.md). **Nothing is timed until a race has a gun.**
@@ -96,8 +108,8 @@ And one that starts **unticked**:
 **Nobody is put in a race unless you tick that last box.** Leaving it off is deliberate, and it is
 what the club the copy was built for asked for: their roster is the same people every round, and who
 is in which race is this round's business. Without it, sort them and then use
-`Enter everybody who is in no race` on each race — one press per race. See the section on
-entrants-and-numbers.
+`Enter everybody who is in no race` on each race — one press per race.
+See [entrants-and-numbers.md](entrants-and-numbers.md).
 
 **Tick it when one roster feeds several races.** `Enter everybody who is in no race` puts everybody
 into ONE race, so a meeting with six races cannot be sorted by it: that is a hundred people
@@ -177,3 +189,8 @@ Look at the state beside it in the event list. `no races` means there is nothing
 means it has races but every one has had `public` unticked — races are public from the start, so
 that was done on purpose. An event with no public race is deliberately absent from the public
 results rather than listed and empty. See [publish-results.md](publish-results.md).
+
+**It may simply be switched off.** `Online entry` tab, the `Public site` card: with
+`Show this event on the public site` unticked, the public gets the same answer they would for an
+event that does not exist — and nothing on your own screens changes to tell you. See
+[your-public-pages.md](your-public-pages.md).

@@ -30,6 +30,19 @@ need to sit on the page. Set that address under `Club` if it is not right.
 You can add to a thread at any time — the reply box is at the bottom of it. Anything added lands on
 the same conversation rather than starting a new one.
 
+## Asking us to set something up for you
+
+Two of a club's own settings can be set by RFID Timing on request: **the questions the entry form
+asks** — the gender options, the medical question, the post code — and **your discount codes**,
+including adding one, changing it and turning it off.
+
+- **We will never ask for your password**, and we do not hold one.
+- **Nothing we can save is anything the club could not have saved itself.** The same rules, the
+  same refusals.
+- The change is recorded against the administrator who made it, because the club did not do it.
+
+Everything else on the `Club` tab is the club's own to set. See [your-club.md](your-club.md).
+
 ## During a race
 
 **Do not wait on this if a race is running.** A request is read by a person, not answered by a

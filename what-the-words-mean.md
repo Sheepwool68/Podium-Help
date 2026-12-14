@@ -24,8 +24,7 @@ Chip codes can be written in decimal or in **HEX**, which is the same code writt
 `27522009` and `1A3F3D9` are one tag. It changes the writing, not the chip, and it applies to UHF
 codes only: an active code like `RFI015` is unaffected. There is a setting for it in Podium PC, for
 every box or for one, and in Podium Mobile. **It matters because a results file keeps the writing**,
-so the box and the package at the other end have to agree. See
-[decimal-and-hex.md](decimal-and-hex.md).
+so the box and the package at the other end have to agree. See **Decimal and hex** below.
 
 **Podium will not guess a chip's format.** A code whose format was never recorded is refused rather
 than read the wrong way, because guessing puts somebody else's time on the line.
@@ -39,7 +38,7 @@ mat, it reads chips, it stamps each one with its own clock, and it keeps its own
   toggle on their own screen, and the ones that do not have no toggle at all.
 - **EchoActive Nano** — a small active-only box with no screen and no sockets but a USB-C lead and
   a mobile connection. It reads from the tags' own broadcasts, keeps everything in its own memory,
-  and sends over 4G. See [the-nano.md](the-nano.md).
+  and sends over 4G. See **The Nano** in [podium-pc.md](podium-pc.md).
 - **Ultra** and **Joey** — older boxes, UHF only, with no touchscreen. Their settings are set from
   Podium PC rather than on the box.
 
@@ -117,12 +116,54 @@ See [wave-starts.md](wave-starts.md).
 **Category** — any class an entry is scored in: an age band, a grade, a division. Results within a
 category are split by gender. See [categories.md](categories.md).
 
-**Timing point** — a box and what it is for. `start`, `finish`, `split`, `lap` or `spotter`. Until a
+**Timing point** — a box and what it is for. `start`, `finish`, `split`, `lap`, `spotter`, `entry scan` or `dead zone`. Until a
 box is standing somewhere, its reads are just chips that went past something. See
 [timing-points.md](timing-points.md).
 
 **Split** — a time on the way round. **Lap** — counts laps. **Spotter** — out on the course for the
 commentator, and it never gives anybody a time.
+
+**Entry scan** — a point at the registration desk. The chip going over it enters that person
+rather than timing them, and afterwards answers them with their own result. See
+[entrants-and-numbers.md](entrants-and-numbers.md).
+
+**Dead zone** — a stretch that was not raced: a level crossing, a ferry, a marshal holding the
+field. It is **one point**, standing where the clock starts again, and the waiting comes off every
+elapsed time below it. See [timing-points.md](timing-points.md).
+
+**Stage** — one race of an event whose races add up to a single result. **Tour** is the event
+those stages belong to, and the added-up result is the **classification**, shown as **Overall**.
+See [stage-racing.md](stage-racing.md).
+
+**Multi-sport** — a triathlon, duathlon or aquathlon. Podium has no field for the sport: it is read
+off the race's name, then its course, then the event's name. See
+[your-public-pages.md](your-public-pages.md).
+
+## Your club, and the people in it
+
+**Podium cloud** — the website: events, entries, scoring and results. The name matters mostly where
+a licence does not include it.
+
+**Club** (the `Club` tab) — the account that owns the events and the boxes. What is set there
+applies to every event it runs. See [your-club.md](your-club.md).
+
+**Client** — somebody a timing business scores **for**. A club timing its own races has no clients;
+it is not its own customer. An event attached to a client appears on that client's season page
+instead of the timer's own.
+
+**Season page** — the club's or client's own public page of what is coming up and what has been, at
+`/c/their-name`. **Not** the results list, which is what has already been published. See
+[your-public-pages.md](your-public-pages.md).
+
+**Member** — somebody on the club's own membership list, which outlives every event. A
+**membership** has a joined date and an expiry, and both are judged as at the race date wherever
+membership matters.
+
+**Waiver** — the wording an entrant must agree to before the form will take their entry. Every
+save is a new version, and each entrant stays recorded against the one they were shown.
+
+**Discount code** — what one person types on the entry form to pay less, as against a **price**,
+which is what everybody pays. See [prices-and-payment.md](prices-and-payment.md).
 
 ## Kinds of time
 
@@ -143,3 +184,10 @@ commentator, and it never gives anybody a time.
 
 **DNF, DNS, DQ, Query** — did not finish, did not start, disqualified, not sure yet. DQ and Query
 are kept off the public results. See [publish-results.md](publish-results.md).
+
+**`Racing`** — on the course, in a race that is still running. Not a fault: it is the ordinary
+state of everybody in a race that has not finished.
+
+**`Out`** and **`Awaiting`** — on a tour's overall only. `Out` means a stage is missing from their
+total, so there is no total to show; `Awaiting` means a stage they were in has not been settled
+yet. Neither is a verdict on any race they rode. See [stage-racing.md](stage-racing.md).

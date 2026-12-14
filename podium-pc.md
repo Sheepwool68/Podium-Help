@@ -496,5 +496,5 @@ about connecting, commanding and recovering from boxes works exactly as it does 
   copy of Podium PC, or the vendor tool for a dongle. Close whatever else is talking to the port and
   press `Discover` again. Boxes on the network find themselves regardless, so this only ever costs
   you the dongle.
-- **"Reader not responding"** — see [that.md](that.md); it has its own answer, and it is about a box
+- **"Reader not responding"** — it has its own answer under **Readers** above, and it is about a box
   that has stopped answering rather than about the link.

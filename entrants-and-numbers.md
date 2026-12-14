@@ -108,6 +108,41 @@ sold through the entry form. This copy only reads it.
 It is an import like any other, so it can be undone the same way, under `Import a list, hand out
 numbers, place by age`.
 
+## Entering people at the desk, with their chips
+
+A timing point of the kind **`entry scan`** is a registration table. **A member holding their chip
+over that box is entered in a race** — no typing, no list to find them on.
+
+Set the point up like any other: `Race setup`, `Timing points`, kind `entry scan`, and the box on
+the table. Where the event has races the desk could enter people into more than one of, the split
+set on the point is what says which. See [timing-points.md](timing-points.md).
+
+**A point that times can register members as well.** Its row carries a `timing only` /
+`registers members` switch: with it on, members scanning there before the gun are entered in the
+race, and after the gun it is the point it always was.
+
+### The `Entry scans` card
+
+It appears on `Race setup` once the event has a desk, and it is the record of every chip seen
+there — **one row per chip**, because a mat at a registration table reads the same chip over and
+over while somebody fills in a form, and that is one person signing in.
+
+The big panel at the top is the answer to read standing up. **It clears after two minutes** so the
+next person does not read the last one's name as their own.
+
+`Only the ones that did not go through` leaves the queue for somebody at the desk:
+
+- a chip nobody on your members list holds
+- a member with no date of birth, who cannot be made an entrant
+- nothing for them to enter, or more than one race and no way to choose
+- entries closed
+
+### The same box, afterwards
+
+**After the race the same chip over the same box comes back as `already`, carrying their place and
+their time.** So a club can leave the desk box on the table and let people check their own result
+on the way out, with nothing to set up for it.
+
 ## Race numbers
 
 `Allocate numbers` hands them out from a starting number. Tick `in category order` to group them.

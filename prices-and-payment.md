@@ -23,6 +23,50 @@ They are settled in this order, so an entrant never loses a coin toss:
 2. Then the lowest order.
 3. Then the cheaper of the two.
 
+## A discount code, where a price cannot do it
+
+A price is what everybody pays and lives on the race. **A discount code is what one person types to
+pay less**, and it lives on the `Club` tab because it is a promise across a season rather than a
+property of one race.
+
+**For half price from Boxing Day you want a price, not a code** — a second price row with a start
+date, which takes over on the day with nothing to type and nothing to send out.
+
+Reach for a code for: a first-one-free promotion (`one each`, matched on name and date of birth),
+a life member (100% off is a free entry), or anything you hand to one person. The full set of
+settings is in [your-club.md](your-club.md).
+
+**A code never comes off merchandise** — the entry or the membership only.
+
+## Selling a membership
+
+**Tick `Entries to this are membership sales` on a race.** It is then a membership rather than a
+race: whoever pays joins your members list, matched on their name and date of birth, with their
+membership running to the end of that event.
+
+- Somebody already on the list **keeps their joined date and has their expiry moved on**.
+- **Nobody's chip or race number is touched.**
+- It is per race and not per event, so the same event carries the membership tiers, the day passes
+  and the merchandise sold alongside them.
+
+**Leave the tick off for an actual race.**
+
+Where a club sells tiers as the races of one event, `Let one entry name more than one race` on the
+`Online entry` tab is what lets somebody buy two at once. See [online-entry.md](online-entry.md).
+
+## Selling club kit
+
+`Merchandise`, on the `Club` tab. **The price goes into the same total as the entry**, so there is
+nothing to collect separately. See [your-club.md](your-club.md).
+
+## What a whole tour costs
+
+Where an event's stages add up to one result, the tour is entered once and priced once: **one price
+in place of the stages' own**, set under `What the tour costs` on the `Stage race` card.
+
+**An entry covering anything less than every stage is still priced stage by stage**, which is how
+you sell a single Saturday beside the tour. See [stage-racing.md](stage-racing.md).
+
 ## Taking the money
 
 Fees are collected through **the club's own payment account**. Nothing touching a card number passes
