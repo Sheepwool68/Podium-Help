@@ -600,7 +600,8 @@ the results. See the section on your-public-pages.
 | Set the gun, score the race on the day | Podium PC or Podium Mobile |
 | Type in a time that was missed | Any of the three |
 | Pull a box's own log back (rewind) | Podium PC or Podium Mobile |
-| Correct a box's clock | Any of the three |
+| Correct a box's clock | Podium PC or Podium Mobile |
+| See which box's clock is wrong | Podium — above the results |
 
 ## Boxes that report over 4G are different
 
@@ -614,6 +615,18 @@ see the section on command-a-box and the section on limits.
 rewinding, by going through the timing server rather than through a link of its own. It is queued
 rather than instant — see the section on recover-missed-reads. Podium Mobile cannot:
 it does not talk to the server about boxes.
+
+## One thing each of them alone can do
+
+Worth knowing, because it decides which screen somebody should be sitting at:
+
+- **Only the website can overrule a chip read.** `Raw data` can exclude a read, correct one, or put a
+  crossing where the mats saw nothing — the apps' typed times only ever fill a gap. See
+  the section on raw-data.
+- **Only the apps can correct a box's clock.** The website measures the drift and names the box, and
+  the correction itself is entered at the event. See the section on correct-a-box-clock.
+- **Only the apps hold a box.** Starting, stopping and rewinding a box on a link belongs to the
+  machine holding it — except for 4G boxes, which belong to the website.
 
 
 ---
@@ -1016,9 +1029,13 @@ The kinds are `finish`, `start`, `split`, `lap`, `spotter`, `entry scan` and `de
 At the event you can name a point on the box itself — in Podium PC on the reader grid, in Podium
 Mobile on the box card.
 
-**The name has to match exactly.** `Finish` and `finish line` are different points. There is no
-fuzzy matching, and a finish typed slightly differently from the name on the reads scores nobody
-while looking exactly like a mat that did not work.
+**The spelling has to match.** `Finish` and `Finish line` are different points, and a finish typed
+slightly differently from the name on the reads scores nobody while looking exactly like a mat that
+did not work.
+
+**Case and stray spaces do not matter.** `FINISH`, `finish` and `Finish ` are one point, in the apps
+and on the server alike — names are compared the way a person reads them. What is not forgiven is a
+different word.
 
 ## Changing a point after it is made
 
@@ -2566,8 +2583,11 @@ every timing point in course order and a `Result` at the end.
 - **Press any time to change it.** `Use this time` puts that time at that point.
 - **Press a blank one to put a time where nothing was recorded** — at any point, including one the
   person has no crossing at all.
-- **Press `Result`** to record them as `DQ` or `Query`. Both come off the public results and stay in
-  full view here.
+- **Press `Result`** to say what the result is, rather than leaving it to the times: `Finished`,
+  `DNF`, `DNS`, `DQ` or `Query`, with an optional note shown beside it. `What the times say` is the
+  default and hands it back to Podium. **`DQ` and `Query` both come off the public results** and stay
+  in full view here, which is what you want while something is being decided. A status somebody set
+  outright is recorded as a different fact from the times saying the same thing.
 
 **A time put here stands whatever the mats read.** That is the difference from a time typed in at the
 event with `By hand`, which only ever fills a gap. So use this deliberately. The read is still kept
@@ -2862,8 +2882,8 @@ box reports.
 
 - **`Address/Port`** takes either a network address or a dongle's port — one field for both.
 - **`Timing point`** is required. A box without one asks for it before it connects: *"needs a timing
-  point name before it can connect."* The name has to match the point exactly. See
-  the section on timing-points.
+  point name before it can connect."* It has to be the same point name the event uses — case and
+  stray spaces are forgiven, a different word is not. See the section on timing-points.
 - **`Link`** shows how the box is reached. A relay box shows two: the network to its master, then
   Bluetooth.
 - **`Type`** says what kind of box it is: `Ultra`, `Joey` or `Echo`. Hover it for the box's firmware
@@ -2878,8 +2898,9 @@ box reports.
 Click a row, then:
 
 - **`Start`** and **`Stop`** — the reader, not the link. A connected box is not necessarily a reading
-  box, and **a reader stops itself after two and a half minutes**, so start it for the race, not when
-  you set it up.
+  box. **Nothing stops a reader for you**: it runs until it is told to, so a box that went quiet has a
+  reason. Stop one when the racing through it is over, because a UHF reader transmits the whole time
+  it is on.
 - **`Beeper`**.
 - **`Query state`** — asks the box what it is doing now.
 - **`Query RTC`** — asks for the box's clock. The line beside it says **reads are timestamped from GPS,
@@ -3374,8 +3395,10 @@ into a free slot. There is nothing to press per box.
   move the box to another mat and its clock is still wrong by the same amount. See
   the section on correct-a-box-clock.
 
-- **`START` and `STOP`** run the reader on the selected box. Connected is not the same as reading, and
-  **a reader stops itself after two and a half minutes**, so start it for the race.
+- **`START` and `STOP`** run the reader on the selected box. Connected is not the same as reading.
+  **A reader runs until it is told to stop** — the two and a half minute timer this app once had was
+  taken out in September 2026, because a race is longer than that — so stop one when its racing is
+  over, and treat a box that stopped by itself as a fault.
 - **`Add`** puts in a box by its network address, for one that will not turn up by itself — usually
   because the wifi is not passing the search between devices.
 - **`Rewind`** on a box gets its reads back. See below.
@@ -3545,18 +3568,30 @@ whole chain at once — tag, antenna, box, clock, link and app.
 
 See the section on where-to-put-the-mat.
 
-**A reader stops itself after two and a half minutes.** So a mat you tested at nine o'clock is not
-still reading at ten. Start it when the race is about to go, not when you set it up.
+**Stop the readers again after you have tested them.** Nothing stops one for you — a reader runs until
+it is told to stop — and a UHF reader transmits the whole time it is on, which is battery you want at
+four o'clock. Start them again when the racing is about to begin.
+
+An older copy of this help said a reader stops itself after two and a half minutes. It does not, and
+has not since September 2026, so a box that goes quiet between the test and the gun has a reason.
 
 ## The last ten minutes
 
 Four things, and a race that has all four cannot silently score nothing:
 
 1. **The gun is set** for the wave that is about to go.
-2. **The finish is named**, and named *exactly* as the point on the box is named. No fuzzy matching.
+2. **The finish is named**, and named as the point is named. Case and stray spaces do not matter;
+   the spelling does. `Finish line` is a different point from `Finish`, and a race whose finish does
+   not match any point scores nobody at all.
 3. **The "Not ready" list is clear.**
 4. **The box clocks are right**, or their corrections are entered. Read the box's clock against a
    clock you trust — see the section on correct-a-box-clock.
+
+**Podium does the last one for you, and one more besides.** Above the results it names any box whose
+clock is more than two minutes off the server, and any box whose `Gap` is longer than the quickest
+return a chip has made to it — which on a course where people come back over a mat is the setting
+that turns a whole field into DNFs. Both lines carry the number to set. Glance at them while the
+field is gathering.
 
 ## And know your link's limits
 
@@ -3903,6 +3938,29 @@ it, and Podium collapses reads arriving close together into one visit. The lap g
 Set it off the **fastest** lap anybody will ride, not the average. The leaders are the ones it
 breaks on.
 
+**Podium checks it against the race itself.** Above the results it compares each box's `Gap` with the
+quickest return a chip has actually made to that box, and if the gap is too long it names the box and
+the number to set. A criterium whose leaders lap in 70 seconds will be told to set its gap below 70.
+
+**Changing a gap re-scores races already run**, so a count found wrong afterwards is still fixable.
+
+## How the counting actually works
+
+Four rules, and between them they explain every lap count that looks odd:
+
+- **The gap is measured against the previous read, not the previous counted lap.** A steady trickle
+  of reads arriving just inside the gap is one long visit rather than every other read becoming a
+  lap.
+- **A lap point takes the first read of each visit.** A finish and a split take the first read too; a
+  start takes the last.
+- **In a race run for a set time, reads after the gun plus that time do not count.** The last lap is
+  the last one completed inside the hour, not the one somebody was riding when it ended.
+- **In a race run to a lap count, counting stops at the target.** A rider who kept riding past it did
+  not finish twice, and their time is the lap that got them there.
+
+**One mat can be both the lap and the finish**, which is how most criteriums are laid out. The point
+does both jobs rather than needing two.
+
 ## Lapping, and being lapped
 
 **A lapped rider is not a scoring problem, it is a display one.** The mat reads everybody the same
@@ -3912,7 +3970,9 @@ What it does mean:
 
 - **In a crit, the placings are finish times**, so lapped riders come out where they crossed.
 - **In a lap-counted race, count and time both matter.** Whoever completes the set laps first wins,
-  and a rider lapped out has fewer.
+  and a rider lapped out has fewer. That is the `Laps, then the last one completed` ranking, which is
+  the default for both lap formats; `Ranked on` on the race can override it if a club wants something
+  else. See the section on publish-results.
 - **Watch the leaders for a lap count that stops climbing.** A leader stuck on the same count while
   everybody else advances is nearly always a read being missed on one particular pass, not a rider
   who has stopped.
@@ -4103,6 +4163,12 @@ the section on publish-results.
 
 **2. Filter to the one person** — their chip or their number — and look at **every point they were
 seen at**, not just the finish. Where the reads actually are answers most protests in seconds.
+
+There is a quicker way in for one crossing: **on the results table, every time is underlined with a
+dotted line — click it.** You get the raw reads behind that crossing alone, each marked `used` or
+`pre-gun`, with the visit number beside it. That is the whole argument in one box: which read the
+time came from, and why the others were not it. Use `Raw data` when the question is wider than one
+crossing.
 
 **3. Read the reads against the four rules.** Nearly every "my time is wrong" resolves to one of
 these:
@@ -4868,6 +4934,11 @@ apart rather than guessing.
 dials them, so none of the steps above apply. A quiet one is out of signal, out of battery or
 switched off. To start, stop or command one, use the website — see
 the section on command-a-box.
+
+**They may not appear in a sweep at all, and that is not a fault.** A box built to report over 4G
+need not advertise itself over Bluetooth or answer on the network, so an empty sweep says nothing
+about it. Look for it where it actually reports: `RFID Boxes` on the website, where its card says
+when it was last heard from and when it last read a chip. See the section on claim-a-box.
 
 ## Nothing above works
 

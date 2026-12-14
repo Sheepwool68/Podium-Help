@@ -43,8 +43,10 @@ into a free slot. There is nothing to press per box.
   move the box to another mat and its clock is still wrong by the same amount. See
   [correct-a-box-clock.md](correct-a-box-clock.md).
 
-- **`START` and `STOP`** run the reader on the selected box. Connected is not the same as reading, and
-  **a reader stops itself after two and a half minutes**, so start it for the race.
+- **`START` and `STOP`** run the reader on the selected box. Connected is not the same as reading.
+  **A reader runs until it is told to stop** — the two and a half minute timer this app once had was
+  taken out in September 2026, because a race is longer than that — so stop one when its racing is
+  over, and treat a box that stopped by itself as a fault.
 - **`Add`** puts in a box by its network address, for one that will not turn up by itself — usually
   because the wifi is not passing the search between devices.
 - **`Rewind`** on a box gets its reads back. See below.

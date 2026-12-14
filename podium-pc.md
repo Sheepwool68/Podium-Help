@@ -35,8 +35,8 @@ box reports.
 
 - **`Address/Port`** takes either a network address or a dongle's port — one field for both.
 - **`Timing point`** is required. A box without one asks for it before it connects: *"needs a timing
-  point name before it can connect."* The name has to match the point exactly. See
-  [timing-points.md](timing-points.md).
+  point name before it can connect."* It has to be the same point name the event uses — case and
+  stray spaces are forgiven, a different word is not. See [timing-points.md](timing-points.md).
 - **`Link`** shows how the box is reached. A relay box shows two: the network to its master, then
   Bluetooth.
 - **`Type`** says what kind of box it is: `Ultra`, `Joey` or `Echo`. Hover it for the box's firmware
@@ -51,8 +51,9 @@ box reports.
 Click a row, then:
 
 - **`Start`** and **`Stop`** — the reader, not the link. A connected box is not necessarily a reading
-  box, and **a reader stops itself after two and a half minutes**, so start it for the race, not when
-  you set it up.
+  box. **Nothing stops a reader for you**: it runs until it is told to, so a box that went quiet has a
+  reason. Stop one when the racing through it is over, because a UHF reader transmits the whole time
+  it is on.
 - **`Beeper`**.
 - **`Query state`** — asks the box what it is doing now.
 - **`Query RTC`** — asks for the box's clock. The line beside it says **reads are timestamped from GPS,

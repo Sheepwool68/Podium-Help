@@ -64,8 +64,11 @@ every timing point in course order and a `Result` at the end.
 - **Press any time to change it.** `Use this time` puts that time at that point.
 - **Press a blank one to put a time where nothing was recorded** — at any point, including one the
   person has no crossing at all.
-- **Press `Result`** to record them as `DQ` or `Query`. Both come off the public results and stay in
-  full view here.
+- **Press `Result`** to say what the result is, rather than leaving it to the times: `Finished`,
+  `DNF`, `DNS`, `DQ` or `Query`, with an optional note shown beside it. `What the times say` is the
+  default and hands it back to Podium. **`DQ` and `Query` both come off the public results** and stay
+  in full view here, which is what you want while something is being decided. A status somebody set
+  outright is recorded as a different fact from the times saying the same thing.
 
 **A time put here stands whatever the mats read.** That is the difference from a time typed in at the
 event with `By hand`, which only ever fills a gap. So use this deliberately. The read is still kept

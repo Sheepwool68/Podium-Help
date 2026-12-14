@@ -34,6 +34,29 @@ it, and Podium collapses reads arriving close together into one visit. The lap g
 Set it off the **fastest** lap anybody will ride, not the average. The leaders are the ones it
 breaks on.
 
+**Podium checks it against the race itself.** Above the results it compares each box's `Gap` with the
+quickest return a chip has actually made to that box, and if the gap is too long it names the box and
+the number to set. A criterium whose leaders lap in 70 seconds will be told to set its gap below 70.
+
+**Changing a gap re-scores races already run**, so a count found wrong afterwards is still fixable.
+
+## How the counting actually works
+
+Four rules, and between them they explain every lap count that looks odd:
+
+- **The gap is measured against the previous read, not the previous counted lap.** A steady trickle
+  of reads arriving just inside the gap is one long visit rather than every other read becoming a
+  lap.
+- **A lap point takes the first read of each visit.** A finish and a split take the first read too; a
+  start takes the last.
+- **In a race run for a set time, reads after the gun plus that time do not count.** The last lap is
+  the last one completed inside the hour, not the one somebody was riding when it ended.
+- **In a race run to a lap count, counting stops at the target.** A rider who kept riding past it did
+  not finish twice, and their time is the lap that got them there.
+
+**One mat can be both the lap and the finish**, which is how most criteriums are laid out. The point
+does both jobs rather than needing two.
+
 ## Lapping, and being lapped
 
 **A lapped rider is not a scoring problem, it is a display one.** The mat reads everybody the same
@@ -43,7 +66,9 @@ What it does mean:
 
 - **In a crit, the placings are finish times**, so lapped riders come out where they crossed.
 - **In a lap-counted race, count and time both matter.** Whoever completes the set laps first wins,
-  and a rider lapped out has fewer.
+  and a rider lapped out has fewer. That is the `Laps, then the last one completed` ranking, which is
+  the default for both lap formats; `Ranked on` on the race can override it if a club wants something
+  else. See [publish-results.md](publish-results.md).
 - **Watch the leaders for a lap count that stops climbing.** A leader stuck on the same count while
   everybody else advances is nearly always a read being missed on one particular pass, not a rider
   who has stopped.

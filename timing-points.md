@@ -15,9 +15,13 @@ The kinds are `finish`, `start`, `split`, `lap`, `spotter`, `entry scan` and `de
 At the event you can name a point on the box itself — in Podium PC on the reader grid, in Podium
 Mobile on the box card.
 
-**The name has to match exactly.** `Finish` and `finish line` are different points. There is no
-fuzzy matching, and a finish typed slightly differently from the name on the reads scores nobody
-while looking exactly like a mat that did not work.
+**The spelling has to match.** `Finish` and `Finish line` are different points, and a finish typed
+slightly differently from the name on the reads scores nobody while looking exactly like a mat that
+did not work.
+
+**Case and stray spaces do not matter.** `FINISH`, `finish` and `Finish ` are one point, in the apps
+and on the server alike — names are compared the way a person reads them. What is not forgiven is a
+different word.
 
 ## Changing a point after it is made
 

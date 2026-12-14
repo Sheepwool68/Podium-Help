@@ -60,7 +60,8 @@ the results. See [your-public-pages.md](your-public-pages.md).
 | Set the gun, score the race on the day | Podium PC or Podium Mobile |
 | Type in a time that was missed | Any of the three |
 | Pull a box's own log back (rewind) | Podium PC or Podium Mobile |
-| Correct a box's clock | Any of the three |
+| Correct a box's clock | Podium PC or Podium Mobile |
+| See which box's clock is wrong | Podium — above the results |
 
 ## Boxes that report over 4G are different
 
@@ -74,3 +75,15 @@ see [command-a-box.md](command-a-box.md) and [limits.md](limits.md).
 rewinding, by going through the timing server rather than through a link of its own. It is queued
 rather than instant — see [recover-missed-reads.md](recover-missed-reads.md). Podium Mobile cannot:
 it does not talk to the server about boxes.
+
+## One thing each of them alone can do
+
+Worth knowing, because it decides which screen somebody should be sitting at:
+
+- **Only the website can overrule a chip read.** `Raw data` can exclude a read, correct one, or put a
+  crossing where the mats saw nothing — the apps' typed times only ever fill a gap. See
+  [raw-data.md](raw-data.md).
+- **Only the apps can correct a box's clock.** The website measures the drift and names the box, and
+  the correction itself is entered at the event. See [correct-a-box-clock.md](correct-a-box-clock.md).
+- **Only the apps hold a box.** Starting, stopping and rewinding a box on a link belongs to the
+  machine holding it — except for 4G boxes, which belong to the website.

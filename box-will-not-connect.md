@@ -82,6 +82,11 @@ dials them, so none of the steps above apply. A quiet one is out of signal, out 
 switched off. To start, stop or command one, use the website — see
 [command-a-box.md](command-a-box.md).
 
+**They may not appear in a sweep at all, and that is not a fault.** A box built to report over 4G
+need not advertise itself over Bluetooth or answer on the network, so an empty sweep says nothing
+about it. Look for it where it actually reports: `RFID Boxes` on the website, where its card says
+when it was last heard from and when it last read a chip. See [claim-a-box.md](claim-a-box.md).
+
 ## Nothing above works
 
 The reads are not lost. Every box keeps its own log, so a box that times a whole race unattached

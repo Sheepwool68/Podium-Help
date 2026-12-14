@@ -53,18 +53,30 @@ whole chain at once — tag, antenna, box, clock, link and app.
 
 See [where-to-put-the-mat.md](where-to-put-the-mat.md).
 
-**A reader stops itself after two and a half minutes.** So a mat you tested at nine o'clock is not
-still reading at ten. Start it when the race is about to go, not when you set it up.
+**Stop the readers again after you have tested them.** Nothing stops one for you — a reader runs until
+it is told to stop — and a UHF reader transmits the whole time it is on, which is battery you want at
+four o'clock. Start them again when the racing is about to begin.
+
+An older copy of this help said a reader stops itself after two and a half minutes. It does not, and
+has not since September 2026, so a box that goes quiet between the test and the gun has a reason.
 
 ## The last ten minutes
 
 Four things, and a race that has all four cannot silently score nothing:
 
 1. **The gun is set** for the wave that is about to go.
-2. **The finish is named**, and named *exactly* as the point on the box is named. No fuzzy matching.
+2. **The finish is named**, and named as the point is named. Case and stray spaces do not matter;
+   the spelling does. `Finish line` is a different point from `Finish`, and a race whose finish does
+   not match any point scores nobody at all.
 3. **The "Not ready" list is clear.**
 4. **The box clocks are right**, or their corrections are entered. Read the box's clock against a
    clock you trust — see [correct-a-box-clock.md](correct-a-box-clock.md).
+
+**Podium does the last one for you, and one more besides.** Above the results it names any box whose
+clock is more than two minutes off the server, and any box whose `Gap` is longer than the quickest
+return a chip has made to it — which on a course where people come back over a mat is the setting
+that turns a whole field into DNFs. Both lines carry the number to set. Glance at them while the
+field is gathering.
 
 ## And know your link's limits
 

@@ -15,6 +15,12 @@ better than leaving a wrong result up or pulling a right one down. See
 **2. Filter to the one person** — their chip or their number — and look at **every point they were
 seen at**, not just the finish. Where the reads actually are answers most protests in seconds.
 
+There is a quicker way in for one crossing: **on the results table, every time is underlined with a
+dotted line — click it.** You get the raw reads behind that crossing alone, each marked `used` or
+`pre-gun`, with the visit number beside it. That is the whole argument in one box: which read the
+time came from, and why the others were not it. Use `Raw data` when the question is wider than one
+crossing.
+
 **3. Read the reads against the four rules.** Nearly every "my time is wrong" resolves to one of
 these:
 
