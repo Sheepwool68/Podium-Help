@@ -22,14 +22,23 @@ at all. See [publish-results.md](publish-results.md).
 **We run the same event every week. Do I have to build it again each time?**
 No. `Copy this event` on `Race setup`: a name, a date, press `Copy it`. The new event comes with the
 races, waves, categories, timing points, splits, prices, points table, the whole entrant list and
-their chip numbers, and every start keeps its time of day. Nobody is put in a race — use
-`Enter everybody who is in no race` on each race once you have sorted them. Tick boxes let you leave
-any of it behind. See [set-up-an-event.md](set-up-an-event.md).
+their chip numbers, and every start keeps its time of day. Nobody is put in a race unless you tick
+`who is in which race and wave` — without it, use `Enter everybody who is in no race` on each race
+once you have sorted them. Tick boxes let you leave any of it behind. See the section on
+set-up-an-event.
+
+**When I copy an event, the race and wave each entrant is in does not come. Can it?**
+Yes. Tick `who is in which race and wave` before pressing `Copy it`, and everybody lands in the same
+race, wave and class they are in here, with their handicap. It is the one box that starts unticked,
+because the club the copy was first built for wants the roster to arrive unassigned every round. Use
+it when you have several races off one roster and `Enter everybody who is in no race` — which puts
+them all in ONE race — cannot sort them for you. See [set-up-an-event.md](set-up-an-event.md).
 
 **Can I copy an event without the registrations?**
 Yes. Untick `registrations` before pressing `Copy it` and you get the setup with nobody on it.
-Everything is ticked by default. Two of them depend on another: prices need the races, and chip
-numbers need the registrations. See [set-up-an-event.md](set-up-an-event.md).
+Everything is ticked by default except `who is in which race and wave`. Three of them depend on
+another: prices need the races, chip numbers need the registrations, and who is in which race needs
+both the races and the registrations. See [set-up-an-event.md](set-up-an-event.md).
 
 **Two races at my event pass different splits. How do I stop one being scored against the other's mat?**
 Make a split set: `advanced: new split set` on the `Timing points` card, name it, and tick the races
@@ -65,6 +74,12 @@ anything in — typed times are for the handful still missing after that. See
 **Can I import my entry list from Excel?**
 Yes — save it from Excel as CSV first (`File`, `Save As`, choose CSV), then import that. See
 [entrants-and-numbers.md](entrants-and-numbers.md).
+
+**Can I get the results out into Excel?**
+Yes — `Results` tab, pick the race, `Download`. It is the whole race as a CSV with the entrants'
+own details beside their times: name, race number, gender, category, club, Member ID, email and
+post code. **Open it with Excel's `Data`, `From Text/CSV` rather than a double click**, or Excel
+eats the leading zero on a post code like `0800`. See [publish-results.md](publish-results.md).
 
 **How do I enter handicaps?**
 Per person: click their name in the `Entrants` card and fill the `handicap` box beside the race.

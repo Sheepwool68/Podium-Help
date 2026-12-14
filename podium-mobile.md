@@ -147,7 +147,9 @@ not sent anything. See [results-not-reaching-the-server.md](results-not-reaching
 
 - **`Timing server`** — the server address, `Username` and `Password`, and `Test server`.
   `Send reads to the server` turns sending on.
-- **`General`** — `Output chip codes in HEX`. It changes how a code is shown, not the chip.
+- **`General`** — `Output chip codes in HEX`. It changes the notation a reader sends, not the chip,
+  and it reaches boxes on the network only. UHF codes only: an EchoActive code is unaffected. A
+  rewind still comes back in decimal whatever this says.
 - **`Diagnostics`** — `Send log` and `Share DB`, for sending to RFID Timing when asked.
 
 Then `Save`.

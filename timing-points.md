@@ -75,6 +75,27 @@ counting the passes along a course. Add a split for one race and, without sets, 
 would become somebody else's second pass — and then score a perfectly plausible time off a crossing
 that belongs to nobody in that race. Within a set, the counting is done on that race's own points.
 
+### One mat, a different name in each race
+
+The same strip of tarmac, with the same box standing on it, can be the bike leg of a duathlon and
+the first split of the running race beside it — and the results have to say `Bike` for one and
+`Run 1` for the other. A point carries one name, so this is **two points on one box**, one in each
+set, each named for the race that reads it.
+
+- Make a set per race and tick that race in it.
+- Add a point to each set, both on the same box, each with the name that race's results should
+  print.
+- **Leave no point on that box outside a set.** A set's points are counted *in addition* to the
+  event's own, so a third point there would give every race two points on one box — and the second
+  of them takes the second pass, which on a mat crossed once is no pass at all.
+
+Each race is then scored from exactly one point on that box, so each takes the crossing, and the
+name goes through to the results, the exports and the public page as that race's own.
+
+In the `every point at this event` view the two will look as though they are fighting over the same
+pass. They are not: no race counts both. That view drops its visit warnings for this reason — pick a
+set in `Showing` to see the course a race really has, and the numbers it is really scored on.
+
 Nothing changes until you make a set. An event with no sets behaves exactly as it always did.
 
 ## What each kind does

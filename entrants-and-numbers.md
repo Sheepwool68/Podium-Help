@@ -66,7 +66,44 @@ out numbers and waves here as usual; for chips there is a separate route that do
 
 **If you want the whole meeting rather than the people, use `Copy this event` instead** — it makes a
 new event with the races, the points, the prices and the roster in one press, and it does bring the
-chip numbers. See [set-up-an-event.md](set-up-an-event.md).
+chip numbers and the race numbers. Tick `who is in which race and wave` there and the waves come as
+well, which makes it the one route that carries all three. See [set-up-an-event.md](set-up-an-event.md).
+
+It is an import like any other, so it can be undone the same way, under `Import a list, hand out
+numbers, place by age`.
+
+**If what you want is the members rather than last week's entrants, use the next section instead.**
+
+## Copying your members list into a race
+
+`copy your members list`, beside `copy from a previous event` on the `Entrants` card. Pick the race
+they go into and press `Copy`. **This is the one to use for a weekly club series**: copying last
+week's entrants brings last week's casual entrants with them, and the only way to be rid of one is
+to withdraw them, one at a time, every week.
+
+**Everybody on your members list whose membership covers the day of this event comes across.** A
+membership that starts after the event or expired before it is left out and counted — the same test
+championship points use. A blank joined or expiry date is no limit at that end, so a club that does
+not keep those dates loses nobody.
+
+**Their own race number and chip do come with them**, unlike the copy from an event. A roster is
+where a club keeps the tag it gave somebody for the season, and the chip's kind comes with it. A
+number or a chip somebody at this event already holds is reported and left alone rather than taken
+off them.
+
+**Anybody already at this event is left exactly as they are**, matched on name and date of birth, so
+pressing this twice does not enter your club twice. Somebody who withdrew from this event is left
+alone too: a withdrawal is not undone by a copy.
+
+**A member with no date of birth cannot be copied**, because an entrant cannot be made without one.
+The copy says how many, and they are the ones to fix on the `Club` tab or add by hand.
+
+Pick `No race` instead of a race and they arrive registered and in nothing, ready to be placed by
+hand. That is rarely what you want: a person with no entry holds no category and no wave and never
+appears in a result.
+
+The list itself is kept on the `Club` tab — by import, from your own past events, or by a membership
+sold through the entry form. This copy only reads it.
 
 It is an import like any other, so it can be undone the same way, under `Import a list, hand out
 numbers, place by age`.

@@ -20,14 +20,35 @@ up is saying which belongs to whom.
 **An active tag from RFID Timing is three letters and three numbers** — `RFI015`. The zeros are part
 of the code. See [where-chip-codes-come-from.md](where-chip-codes-come-from.md).
 
-Chip codes can be shown in decimal or in **HEX**, which is the same code written a different way.
-There is a setting for it in Podium PC and Podium Mobile. It changes the display, not the chip.
+Chip codes can be written in decimal or in **HEX**, which is the same code written a different way —
+`27522009` and `1A3F3D9` are one tag. It changes the writing, not the chip, and it applies to UHF
+codes only: an active code like `RFI015` is unaffected. There is a setting for it in Podium PC, for
+every box or for one, and in Podium Mobile. **It matters because a results file keeps the writing**,
+so the box and the package at the other end have to agree. See
+[decimal-and-hex.md](decimal-and-hex.md).
 
 **Podium will not guess a chip's format.** A code whose format was never recorded is refused rather
 than read the wrong way, because guessing puts somebody else's time on the line.
 
 **Box** — the timing unit at the side of the track, sometimes called a reader. It has the antenna or
 mat, it reads chips, it stamps each one with its own clock, and it keeps its own log.
+
+**The kinds of box RFID Timing makes**, because the help talks about them by name:
+
+- **EchoActive** — reads active tags. Some also read UHF; the ones that do have an `Active`/`UHF`
+  toggle on their own screen, and the ones that do not have no toggle at all.
+- **EchoActive Nano** — a small active-only box with no screen and no sockets but a USB-C lead and
+  a mobile connection. It reads from the tags' own broadcasts, keeps everything in its own memory,
+  and sends over 4G. See [the-nano.md](the-nano.md).
+- **Ultra** and **Joey** — older boxes, UHF only, with no touchscreen. Their settings are set from
+  Podium PC rather than on the box.
+
+**Dongle** — a small USB stick that gives a PC or phone a Bluetooth link to a box, for when there is
+no network. **A dongle link is not a relay** — see the Relay entry below.
+
+**Relay** — several EchoActive boxes covering one timing point, where one of them carries the others'
+reads back to you. It is box to box. The Bluetooth link from a PC to a dongle is a different thing
+and is never called a relay.
 
 ## What a box produces
 
@@ -45,6 +66,43 @@ See [recover-missed-reads.md](recover-missed-reads.md).
 
 **Backlog** — how many reads are still waiting to reach the server. Wait for it to reach zero before
 packing up.
+
+**RSSI** — how strong a chip's signal was, as the box reported it, and it is the strongest moment of
+the crossing rather than an average. **It is a relative number, not a measurement to compare between
+sites**: use it to tell a solid crossing from a marginal one while you are setting a mat up, on the
+kit in front of you. A read counts the same whatever its RSSI, and nothing is scored differently
+because of it. Podium PC shows it as a column in the reads list.
+
+**Pings** — on a Nano, how many separate sightings of the tag made up one crossing. A healthy
+crossing is several; one is a tag that was only just seen, and worth knowing about when you are
+placing the box.
+
+### Decimal and hex — the same code written two ways
+
+**A UHF chip's code is a number**, and decimal and hex are two ways of writing that one number. The
+tag that reads `27522009` in decimal reads `1A3F3D9` in hex. It is the same tag, the same chip and
+the same read — only the writing differs, the way twelve and a dozen are the same count.
+
+**An EchoActive transponder code is not a number at all.** It is six characters, like `RFI015` or
+`NCC001`, so there is nothing to convert and it comes out the same whichever way the setting is
+left. If your event reads only active chips, this whole business does not touch you.
+
+**Why it matters: a file keeps the writing, not the number.** Hand a scoring package `27522009` when
+it has `1A3F3D9` on its start list and it matches nobody — not a wrong result, no result, and the
+runner simply is not there. So the box, the export and the package at the other end all have to
+agree, and it does not matter much which they agree on.
+
+**And you cannot always tell by looking**, which is the trap. `27522009` is a perfectly good hex
+number as well as a decimal one, so a column of all-digit codes could be either and nothing in the
+file says which. That is why Podium PC asks you — `Write chip codes as` on the export — instead of
+guessing. A code with a letter `A` to `F` in it can only be hex, and is read that way whatever the
+setting says, because that much is arithmetic rather than a guess.
+
+**One reader can produce both over its life**, so a code is remembered along with which way it was
+written when it arrived. Where that was never recorded, the export falls back on what you tell it.
+
+To change which way a box sends them, see `Output chip code in HEX` under Podium PC's settings, or
+`Chip code output` for one box on its own.
 
 ## How a race is described
 

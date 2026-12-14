@@ -104,14 +104,23 @@ at all. See the section on publish-results.
 **We run the same event every week. Do I have to build it again each time?**
 No. `Copy this event` on `Race setup`: a name, a date, press `Copy it`. The new event comes with the
 races, waves, categories, timing points, splits, prices, points table, the whole entrant list and
-their chip numbers, and every start keeps its time of day. Nobody is put in a race — use
-`Enter everybody who is in no race` on each race once you have sorted them. Tick boxes let you leave
-any of it behind. See the section on set-up-an-event.
+their chip numbers, and every start keeps its time of day. Nobody is put in a race unless you tick
+`who is in which race and wave` — without it, use `Enter everybody who is in no race` on each race
+once you have sorted them. Tick boxes let you leave any of it behind. See the section on
+set-up-an-event.
+
+**When I copy an event, the race and wave each entrant is in does not come. Can it?**
+Yes. Tick `who is in which race and wave` before pressing `Copy it`, and everybody lands in the same
+race, wave and class they are in here, with their handicap. It is the one box that starts unticked,
+because the club the copy was first built for wants the roster to arrive unassigned every round. Use
+it when you have several races off one roster and `Enter everybody who is in no race` — which puts
+them all in ONE race — cannot sort them for you. See the section on set-up-an-event.
 
 **Can I copy an event without the registrations?**
 Yes. Untick `registrations` before pressing `Copy it` and you get the setup with nobody on it.
-Everything is ticked by default. Two of them depend on another: prices need the races, and chip
-numbers need the registrations. See the section on set-up-an-event.
+Everything is ticked by default except `who is in which race and wave`. Three of them depend on
+another: prices need the races, chip numbers need the registrations, and who is in which race needs
+both the races and the registrations. See the section on set-up-an-event.
 
 **Two races at my event pass different splits. How do I stop one being scored against the other's mat?**
 Make a split set: `advanced: new split set` on the `Timing points` card, name it, and tick the races
@@ -147,6 +156,12 @@ the section on recover-missed-reads.
 **Can I import my entry list from Excel?**
 Yes — save it from Excel as CSV first (`File`, `Save As`, choose CSV), then import that. See
 the section on entrants-and-numbers.
+
+**Can I get the results out into Excel?**
+Yes — `Results` tab, pick the race, `Download`. It is the whole race as a CSV with the entrants'
+own details beside their times: name, race number, gender, category, club, Member ID, email and
+post code. **Open it with Excel's `Data`, `From Text/CSV` rather than a double click**, or Excel
+eats the leading zero on a post code like `0800`. See the section on publish-results.
 
 **How do I enter handicaps?**
 Per person: click their name in the `Entrants` card and fill the `handicap` box beside the race.
@@ -523,7 +538,7 @@ event you have already made.** A club running a series every week wants the firs
 On `Race setup`. Give it a name and a date, tick what should come, and press `Copy it`. You land on
 the new event.
 
-Everything is ticked to start with, so a weekly fixture is one press:
+These are ticked to start with, so a weekly fixture is one press:
 
 - **races and waves** — every race, with its distance, its format, its scoring and its gun times.
 - **categories**
@@ -534,23 +549,37 @@ Everything is ticked to start with, so a weekly fixture is one press:
 - **registrations** — everybody on the entrant list.
 - **their chip numbers** — each person arrives holding the same chip they had.
 
-**Nobody is put in a race.** That is deliberate: the roster is the same people every round, but who
-is in which race is this round's business. Sort them, then use `Enter everybody who is in no race`
-on each race — one press per race. See the section on entrants-and-numbers.
+And one that starts **unticked**:
+
+- **who is in which race and wave** — each person lands in the same race and wave they are in here,
+  in the same class, with the same handicap.
+
+**Nobody is put in a race unless you tick that last box.** Leaving it off is deliberate, and it is
+what the club the copy was built for asked for: their roster is the same people every round, and who
+is in which race is this round's business. Without it, sort them and then use
+`Enter everybody who is in no race` on each race — one press per race. See the section on
+entrants-and-numbers.
+
+**Tick it when one roster feeds several races.** `Enter everybody who is in no race` puts everybody
+into ONE race, so a meeting with six races cannot be sorted by it: that is a hundred people
+re-assigned by hand every round, and the tick is there instead.
 
 **Every time of day travels; only the date moves.** A 7 am start on the old event is a 7 am start on
 the new one, and so is every wave gun, without anybody retyping them.
 
-**What never comes:** entries, crossings, results, times typed in by hand, points awarded by hand,
-payments, and anybody who had withdrawn. A copy is a fresh meeting set up like the last one, not a
-copy of what happened at it.
+**What never comes:** crossings, results, times typed in by hand, points awarded by hand, payments,
+and anybody who had withdrawn — their entries stay behind with them. A copy is a fresh meeting set up
+like the last one, not a copy of what happened at it. Even with who is in which race ticked, nothing
+on an entry that is a result or a payment travels: no `did not start` set by hand, no price, nothing
+paid.
 
-Two ticks depend on another one, and the page will not let you ask for the impossible: **prices
-cannot come without the races** (a price belongs to a race) and **chip numbers cannot come without
-the registrations** (a chip is assigned to a person). Untick a parent and the child greys out and
-says why; tick it back and it returns.
+Three ticks depend on another one, and the page will not let you ask for the impossible: **prices
+cannot come without the races** (a price belongs to a race), **chip numbers cannot come without the
+registrations** (a chip is assigned to a person), and **who is in which race cannot come without
+both** (an entry is a person in a race). Untick a parent and the child greys out and says why; tick
+it back and it returns.
 
-Two more are worth knowing before you untick them:
+Three more are worth knowing before you untick them:
 
 - Leave out the **categories** and a price set for one particular category stays behind, because it
   would otherwise arrive as the price for everybody. The race's own price still comes. The copy
@@ -558,6 +587,9 @@ Two more are worth knowing before you untick them:
 - Leave out the **races** and a points row belonging to one race stays behind, for the same reason —
   the event's own rows still come — and any split set arrives applying to no race until you tick its
   races in.
+- Leave out the **categories** while bringing who is in which race, and everybody still lands in
+  their race and wave, but the class they were put in by hand does not come with them. The copy
+  tells you how many.
 
 ### Copying pieces into an event that already exists
 
@@ -686,6 +718,27 @@ A **split set** is a named group of points and the races that count them.
 counting the passes along a course. Add a split for one race and, without sets, the shared finish
 would become somebody else's second pass — and then score a perfectly plausible time off a crossing
 that belongs to nobody in that race. Within a set, the counting is done on that race's own points.
+
+### One mat, a different name in each race
+
+The same strip of tarmac, with the same box standing on it, can be the bike leg of a duathlon and
+the first split of the running race beside it — and the results have to say `Bike` for one and
+`Run 1` for the other. A point carries one name, so this is **two points on one box**, one in each
+set, each named for the race that reads it.
+
+- Make a set per race and tick that race in it.
+- Add a point to each set, both on the same box, each with the name that race's results should
+  print.
+- **Leave no point on that box outside a set.** A set's points are counted *in addition* to the
+  event's own, so a third point there would give every race two points on one box — and the second
+  of them takes the second pass, which on a mat crossed once is no pass at all.
+
+Each race is then scored from exactly one point on that box, so each takes the crossing, and the
+name goes through to the results, the exports and the public page as that race's own.
+
+In the `every point at this event` view the two will look as though they are fighting over the same
+pass. They are not: no race counts both. That view drops its visit warnings for this reason — pick a
+set in `Showing` to see the course a race really has, and the numbers it is really scored on.
 
 Nothing changes until you make a set. An event with no sets behaves exactly as it always did.
 
@@ -940,7 +993,44 @@ out numbers and waves here as usual; for chips there is a separate route that do
 
 **If you want the whole meeting rather than the people, use `Copy this event` instead** — it makes a
 new event with the races, the points, the prices and the roster in one press, and it does bring the
-chip numbers. See the section on set-up-an-event.
+chip numbers and the race numbers. Tick `who is in which race and wave` there and the waves come as
+well, which makes it the one route that carries all three. See the section on set-up-an-event.
+
+It is an import like any other, so it can be undone the same way, under `Import a list, hand out
+numbers, place by age`.
+
+**If what you want is the members rather than last week's entrants, use the next section instead.**
+
+## Copying your members list into a race
+
+`copy your members list`, beside `copy from a previous event` on the `Entrants` card. Pick the race
+they go into and press `Copy`. **This is the one to use for a weekly club series**: copying last
+week's entrants brings last week's casual entrants with them, and the only way to be rid of one is
+to withdraw them, one at a time, every week.
+
+**Everybody on your members list whose membership covers the day of this event comes across.** A
+membership that starts after the event or expired before it is left out and counted — the same test
+championship points use. A blank joined or expiry date is no limit at that end, so a club that does
+not keep those dates loses nobody.
+
+**Their own race number and chip do come with them**, unlike the copy from an event. A roster is
+where a club keeps the tag it gave somebody for the season, and the chip's kind comes with it. A
+number or a chip somebody at this event already holds is reported and left alone rather than taken
+off them.
+
+**Anybody already at this event is left exactly as they are**, matched on name and date of birth, so
+pressing this twice does not enter your club twice. Somebody who withdrew from this event is left
+alone too: a withdrawal is not undone by a copy.
+
+**A member with no date of birth cannot be copied**, because an entrant cannot be made without one.
+The copy says how many, and they are the ones to fix on the `Club` tab or add by hand.
+
+Pick `No race` instead of a race and they arrive registered and in nothing, ready to be placed by
+hand. That is rarely what you want: a person with no entry holds no category and no wave and never
+appears in a result.
+
+The list itself is kept on the `Club` tab — by import, from your own past events, or by a membership
+sold through the entry form. This copy only reads it.
 
 It is an import like any other, so it can be undone the same way, under `Import a list, hand out
 numbers, place by age`.
@@ -1119,6 +1209,24 @@ There is a box for terms, shown on the form. Optional.
 
 This event, its races and its categories. **Never who else is entered.**
 
+## Your club's logo on the form
+
+The logo you upload on the `Event` tab, in the `Logo` box, sits at the top of the entry form as
+well as at the top of the results, the event's own page and your season page.
+
+**Upload it once, not to every race.** Where the event somebody is entering has no logo of its own,
+the form uses the most recent of your events that has one. Putting a new logo on the event you are
+working on changes what every later form shows.
+
+**An event taken off the public site is not borrowed from.** Its logo comes off the public site
+with it, so if the only event you uploaded to is hidden, the form carries no logo until you upload
+to one that is on the site.
+
+**The list at `/enter` carries no logo**, because it lists every club's open events at once and
+there is no one club to put a mark on. Send entrants straight to your own event — from your
+season page, or the link on `Public entry` — and they land on the form with your logo at the top
+of it.
+
 ## Closing it
 
 `Close entry`, or let the closing date pass.
@@ -1250,6 +1358,42 @@ separate button for it any more.
 the short course, and the short course opens on whatever was saved against it, not on `Splits`.
 Switch back and the long course still has its own.
 
+## Downloading the results as a spreadsheet
+
+`Download`, beside `Print` on the `Results` card. You get a CSV file, which Excel, Numbers and
+Google Sheets all open, named for the event and the race.
+
+**It is the whole race, not the page or the layout on screen.** `Print` sends what you are looking
+at, because that is a sheet for the fence. `Download` is the data behind it: every entrant, every
+split as its own column, and the things no layout shows —
+
+- first and last name, race number, gender, category and club
+- **Member ID, email address and post code**, where the entry or your membership list carried them
+- status, and the note behind a DQ or a query
+- place overall, in category and by gender
+- the time, the gun time and the chip time, plus the handicap, lap and points columns where the
+  race uses them
+
+Only a signed-in organiser can download their own event. The public results page has never carried
+an email address or a post code and still does not.
+
+**Open it in Excel with `Data`, `From Text/CSV` — not a double click.** Double-clicked, Excel
+decides for itself what each column is and eats the leading zero on a post code: `0800` becomes
+`800`, and a member number of `0042` becomes `42`. Importing lets you set those two columns to
+`Text` and keeps them as they were. It is the same trap as the chip column on the way in.
+
+**One file per race.** Running four races on the day gives four files; they have the same columns
+in the same order and the race's name is a column in each, so they paste under one another into one
+sheet.
+
+**Nothing to download yet?** A race that has never been scored is worked out when you ask for it.
+If another part of the system is scoring it that second, Podium says so rather than handing you an
+empty file — press it again in a moment.
+
+**Blank email and post code on an old event.** Those are cleared a set number of days after an
+event ends, where your server is configured to clear them. The names, numbers and times are never
+touched.
+
 ## What the public page looks like
 
 The `Web Results` link in the tab strip opens it — one click from the desk to what everybody else is
@@ -1259,7 +1403,8 @@ A live race **opens on the running order** rather than on the entry order, so th
 before anybody has finished.
 
 The event's own logo sits at the top of its results, with the headings in the logo's red, so a sheet
-belongs to the club whose event it is.
+belongs to the club whose event it is. The same picture is at the top of the entry form — see
+the section on online-entry.
 
 **Gender is a coloured letter** on the layouts that show it — `F` in pink, `M` in dark blue — with
 the word itself on hover, because colour alone is no use to every reader and a sheet printed in

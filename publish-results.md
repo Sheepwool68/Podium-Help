@@ -35,6 +35,42 @@ separate button for it any more.
 the short course, and the short course opens on whatever was saved against it, not on `Splits`.
 Switch back and the long course still has its own.
 
+## Downloading the results as a spreadsheet
+
+`Download`, beside `Print` on the `Results` card. You get a CSV file, which Excel, Numbers and
+Google Sheets all open, named for the event and the race.
+
+**It is the whole race, not the page or the layout on screen.** `Print` sends what you are looking
+at, because that is a sheet for the fence. `Download` is the data behind it: every entrant, every
+split as its own column, and the things no layout shows —
+
+- first and last name, race number, gender, category and club
+- **Member ID, email address and post code**, where the entry or your membership list carried them
+- status, and the note behind a DQ or a query
+- place overall, in category and by gender
+- the time, the gun time and the chip time, plus the handicap, lap and points columns where the
+  race uses them
+
+Only a signed-in organiser can download their own event. The public results page has never carried
+an email address or a post code and still does not.
+
+**Open it in Excel with `Data`, `From Text/CSV` — not a double click.** Double-clicked, Excel
+decides for itself what each column is and eats the leading zero on a post code: `0800` becomes
+`800`, and a member number of `0042` becomes `42`. Importing lets you set those two columns to
+`Text` and keeps them as they were. It is the same trap as the chip column on the way in.
+
+**One file per race.** Running four races on the day gives four files; they have the same columns
+in the same order and the race's name is a column in each, so they paste under one another into one
+sheet.
+
+**Nothing to download yet?** A race that has never been scored is worked out when you ask for it.
+If another part of the system is scoring it that second, Podium says so rather than handing you an
+empty file — press it again in a moment.
+
+**Blank email and post code on an old event.** Those are cleared a set number of days after an
+event ends, where your server is configured to clear them. The names, numbers and times are never
+touched.
+
 ## What the public page looks like
 
 The `Web Results` link in the tab strip opens it — one click from the desk to what everybody else is
@@ -44,7 +80,8 @@ A live race **opens on the running order** rather than on the entry order, so th
 before anybody has finished.
 
 The event's own logo sits at the top of its results, with the headings in the logo's red, so a sheet
-belongs to the club whose event it is.
+belongs to the club whose event it is. The same picture is at the top of the entry form — see
+[online-entry.md](online-entry.md).
 
 **Gender is a coloured letter** on the layouts that show it — `F` in pink, `M` in dark blue — with
 the word itself on hover, because colour alone is no use to every reader and a sheet printed in

@@ -1,0 +1,2 @@
+# The build script is run through sh; CRLF in it breaks the shebang.
+*.sh text eol=lf

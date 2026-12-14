@@ -16,6 +16,24 @@ There is a box for terms, shown on the form. Optional.
 
 This event, its races and its categories. **Never who else is entered.**
 
+## Your club's logo on the form
+
+The logo you upload on the `Event` tab, in the `Logo` box, sits at the top of the entry form as
+well as at the top of the results, the event's own page and your season page.
+
+**Upload it once, not to every race.** Where the event somebody is entering has no logo of its own,
+the form uses the most recent of your events that has one. Putting a new logo on the event you are
+working on changes what every later form shows.
+
+**An event taken off the public site is not borrowed from.** Its logo comes off the public site
+with it, so if the only event you uploaded to is hidden, the form carries no logo until you upload
+to one that is on the site.
+
+**The list at `/enter` carries no logo**, because it lists every club's open events at once and
+there is no one club to put a mark on. Send entrants straight to your own event — from your
+season page, or the link on `Public entry` — and they land on the form with your logo at the top
+of it.
+
 ## Closing it
 
 `Close entry`, or let the closing date pass.

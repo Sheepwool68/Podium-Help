@@ -77,7 +77,7 @@ event you have already made.** A club running a series every week wants the firs
 On `Race setup`. Give it a name and a date, tick what should come, and press `Copy it`. You land on
 the new event.
 
-Everything is ticked to start with, so a weekly fixture is one press:
+These are ticked to start with, so a weekly fixture is one press:
 
 - **races and waves** — every race, with its distance, its format, its scoring and its gun times.
 - **categories**
@@ -88,23 +88,37 @@ Everything is ticked to start with, so a weekly fixture is one press:
 - **registrations** — everybody on the entrant list.
 - **their chip numbers** — each person arrives holding the same chip they had.
 
-**Nobody is put in a race.** That is deliberate: the roster is the same people every round, but who
-is in which race is this round's business. Sort them, then use `Enter everybody who is in no race`
-on each race — one press per race. See [entrants-and-numbers.md](entrants-and-numbers.md).
+And one that starts **unticked**:
+
+- **who is in which race and wave** — each person lands in the same race and wave they are in here,
+  in the same class, with the same handicap.
+
+**Nobody is put in a race unless you tick that last box.** Leaving it off is deliberate, and it is
+what the club the copy was built for asked for: their roster is the same people every round, and who
+is in which race is this round's business. Without it, sort them and then use
+`Enter everybody who is in no race` on each race — one press per race. See the section on
+entrants-and-numbers.
+
+**Tick it when one roster feeds several races.** `Enter everybody who is in no race` puts everybody
+into ONE race, so a meeting with six races cannot be sorted by it: that is a hundred people
+re-assigned by hand every round, and the tick is there instead.
 
 **Every time of day travels; only the date moves.** A 7 am start on the old event is a 7 am start on
 the new one, and so is every wave gun, without anybody retyping them.
 
-**What never comes:** entries, crossings, results, times typed in by hand, points awarded by hand,
-payments, and anybody who had withdrawn. A copy is a fresh meeting set up like the last one, not a
-copy of what happened at it.
+**What never comes:** crossings, results, times typed in by hand, points awarded by hand, payments,
+and anybody who had withdrawn — their entries stay behind with them. A copy is a fresh meeting set up
+like the last one, not a copy of what happened at it. Even with who is in which race ticked, nothing
+on an entry that is a result or a payment travels: no `did not start` set by hand, no price, nothing
+paid.
 
-Two ticks depend on another one, and the page will not let you ask for the impossible: **prices
-cannot come without the races** (a price belongs to a race) and **chip numbers cannot come without
-the registrations** (a chip is assigned to a person). Untick a parent and the child greys out and
-says why; tick it back and it returns.
+Three ticks depend on another one, and the page will not let you ask for the impossible: **prices
+cannot come without the races** (a price belongs to a race), **chip numbers cannot come without the
+registrations** (a chip is assigned to a person), and **who is in which race cannot come without
+both** (an entry is a person in a race). Untick a parent and the child greys out and says why; tick
+it back and it returns.
 
-Two more are worth knowing before you untick them:
+Three more are worth knowing before you untick them:
 
 - Leave out the **categories** and a price set for one particular category stays behind, because it
   would otherwise arrive as the price for everybody. The race's own price still comes. The copy
@@ -112,6 +126,9 @@ Two more are worth knowing before you untick them:
 - Leave out the **races** and a points row belonging to one race stays behind, for the same reason —
   the event's own rows still come — and any split set arrives applying to no race until you tick its
   races in.
+- Leave out the **categories** while bringing who is in which race, and everybody still lands in
+  their race and wave, but the class they were put in by hand does not come with them. The copy
+  tells you how many.
 
 ### Copying pieces into an event that already exists
 
