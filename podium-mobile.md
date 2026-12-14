@@ -157,3 +157,24 @@ not sent anything. See [results-not-reaching-the-server.md](results-not-reaching
 Then `Save`.
 
 **Fetching an event is not here** — it is under `Choose race`.
+
+## Clearing the phone, and why it is hidden
+
+There is a way to empty the phone completely, and it is deliberately not a button you can find by
+accident: **long-press the heading above the database line in `Settings`**, and `Clear local data`
+appears. It then asks twice more.
+
+**Every event, every read this phone has collected and every box's timing point name goes**, and
+nothing on the phone brings any of it back.
+
+So before you ever use it:
+
+1. **Send everything to the server**, and
+2. **check the waiting count is zero** (`Sending to the server`, above).
+
+The server login is not touched, so the phone can sign straight back in and fetch an event again —
+but the reads it was holding are gone, and reads a box still has can be rewound off the box again
+while they are on it.
+
+**Use it when a phone is going to another club, or when it is holding a season of old events**, not
+as a way out of a problem on race morning.

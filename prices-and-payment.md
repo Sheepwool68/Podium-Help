@@ -92,6 +92,37 @@ Only settled payments count. An attempt that never completed is not money anybod
 Somebody who entered online without paying, or who is entering on the day, can be marked as paid
 against their entry.
 
+## Your club's own licence
+
+Everything above is about money coming **in**. This is the one going out: the annual licence for
+using Podium at all. It is at the top of the `Events` tab, as **`Your licence`**.
+
+**It is shown, never enforced.** Nothing about the licence switches anything off. A club with no
+licence keeps timing races and keeps taking entries exactly as before, and a card refused on a
+renewal does not take the software away on the morning it happens. The card states where you stand
+and offers the one button that fixes it.
+
+**Two prices, both on the screen before anybody buys.** One annual figure up to a number of entrants
+— the card names it — and twice that above. Most clubs are a long way under.
+
+**Say up front which one you are, because it is cheaper.** Go over the smaller licence's number of
+entrants and the difference is charged straight away, whenever in the year that happens.
+
+The card also shows:
+
+- **Where you stand**, in a word: `paid`, `carried` (nothing to pay, sometimes until a date),
+  `payment failing` (the card was refused and Stripe is retrying — nothing stops working while that
+  goes on, but it is worth fixing before the period ends), or none at all.
+- **A cancelled licence**, which says so and says it will not renew after the date it is paid to.
+- **How many entrants you have used this licence year**, against what one licence covers, and how
+  many are due if you are over.
+- **Every invoice**, with a **`Tax invoice`** link on each that opens in its own tab.
+
+**`Subscribe` and `Manage on Stripe` open a new tab**, because paying means a card and probably a
+phone, and nobody should lose their place in a half-set-up event to do it.
+
+GST applies to Australian customers and is itemised on the invoice.
+
 ## Nothing somebody has paid for is deleted
 
 Money has to stay answerable to something, so Podium refuses to delete anything a payment points at:

@@ -300,6 +300,75 @@ firewall the first time.
 
 **Every box here says `Not configured` until it is.** A box you have never used can be left alone.
 
+### Feeding your own SQL Server database, in detail
+
+This is the route for a club that scores in its own package — RaceTec or anything else with a
+database — and wants Podium PC's reads landing in it as they happen. All of it is under
+`Settings` > `Advanced settings` > `3rd Party Server`.
+
+**Nothing is sent until `Server`, `Database` and `Procedure` all have something in them.** Until
+then the line beside `Show settings` says `Not configured`. After that it says where this is pointed
+and how many reads are waiting, which is the number to watch.
+
+- **`Server`** is the machine, with the instance after a backslash where there is one.
+- **`Database`** is the one holding the `ChipTime` table.
+- **`Procedure`** is the stored procedure that takes one read — `spInsertTime` unless the site
+  renamed it, with or without `dbo` in front.
+
+**There is no Save button**, because every box saves as you leave it.
+
+#### What the database end needs
+
+Press **`Table and procedure...`** for the exact SQL: the `dbo.ChipTime` table and the
+`spInsertTime` procedure that writes into it. `Create table` and `Create procedure` run it on the
+server and database above — `Create procedure` replacing one already there — and both scripts can
+be edited first, or handed to whoever owns that database with `Copy to clipboard`.
+
+**Until somebody has run it, every read is refused.** A site already fed by the old Outreach needs
+nothing doing: it is the same table, procedure and parameter names.
+
+#### The parameters, which have to be exact
+
+The procedure must declare **`@Location`, `@ChipCode`, `@ChipTime`** and **`@ReaderTime`**, plus
+**`@ReaderNo`** and **`@AntennaNo`** when `Procedure takes reader and antenna numbers` is ticked.
+
+**One parameter it does not declare refuses the whole call** — every read, not some of them — and
+the procedure's own complaint is shown on the line under the buttons. Nothing on this screen renames
+them, so a procedure that spells one its own way has to be changed at the database end.
+
+#### RaceTec
+
+Open `Table and procedure...` and **it recognises a RaceTec database on its own**, filling the
+procedure box with RaceTec's shape. Their table calls the same things `TimingPoint` and
+`UHFReaderNo` and holds no reader clock, so the ordinary procedure will not run against it. `Create
+procedure` puts the right one in place; `Create table` is greyed out, because the table is RaceTec's
+own.
+
+**Reads failing with `spInsertTime has too many arguments`** means the procedure there takes fewer
+parameters than Podium PC is sending. Create it again from this window, or untick `Procedure takes
+reader and antenna numbers` to send fewer.
+
+#### When nothing is arriving
+
+**`Test connection` only opens a connection and signs in. It never calls the procedure** — so a
+wrong procedure name, or a parameter it does not declare, passes the test and then refuses every
+read.
+
+When a push does fail, the status line along the bottom of the window says why, and **it tries again
+thirty seconds later**. The reads are kept here and the tick is left on, so nothing is lost while
+somebody fixes the database end. Press **`Send everything outstanding`** to clear what piled up, and
+watch the count beside `Show settings` come down.
+
+#### Sending a chosen span again
+
+**`Send a selection...`** asks which reads first — `From` and `To`, a `Timing point`, a `Box` — and
+sends only those. **Without the tick it sends only what has never gone**, so a second go at this
+morning's finish does nothing at all.
+
+Tick **`Send these again even if they have already been sent`** for a destination that lost them, or
+one that was pointed at the wrong database. Remember what the procedure does: it **inserts**, so
+anything sent twice is a second row in their table.
+
 ## Export
 
 **`Export...`** is where you set up how reads are written for another scoring package. It no longer

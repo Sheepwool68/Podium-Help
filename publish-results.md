@@ -195,14 +195,52 @@ cannot read is reported by line number, and that person is entered without one.
 
 ## Points for a series
 
-Tick `points` and say how they are awarded: what first gets, how many fewer each place after,
-and the fewest anybody earns. `placed` decides who somebody is ranked against for points — overall,
-in their category, in their gender, or both.
+**Tick `points` on the results pane.** Nothing about points is shown until you do, so a club that
+does not score a season sees one tickbox and no choices to make.
 
-**Finishers only.** Points add up over every event in the same series, matched by name and date of
-birth, so the name and date of birth have to be right across the season.
+Then say how a place is turned into points. There are three ways, under `worked out`:
 
-Put the event in a series on the event header.
+**1. By a step down from first.** `first gets` the top number, `less per place` is how many fewer
+each place after first earns, and `never below` is the fewest anybody takes. 50, 2 and 10 gives
+50, 48, 46 and so on, and nobody drops under 10.
+
+**2. By a ladder you type in.** `from first place`, as a list: `10, 5, 3, 2, 1` is first place 10
+down to fifth 1, read in the order you type them. A championship scoring 10-5-3-2-1 is not a step
+down from anything, which is what this is for. Write `8=4` to give one place its own number out of
+sequence, and leave a place out to make it worth nothing. **`every race here`** stores the ladder
+for the whole meeting instead of the one race.
+
+**3. By hand, below, only.** No place scores at all, so the awards below are the whole of it — for
+a club that gives points for turning up and marshalling but does not place on them.
+
+### Who somebody is placed against
+
+**`placed`** decides the group a finisher is ranked inside: overall, in their category, in their
+gender, or in their category and gender. It applies to the ladder as much as to the step down, so
+*in their gender* on a `10, 5, 3, 2, 1` ladder pays the first man and the first woman ten each.
+
+**`members only`** scores a place only for people on your members list **on the day of that race**.
+Everybody else is left out of the points order entirely, so the first member home takes first
+place's points rather than third place's. Membership is judged at the race date, which is what the
+joined and expiry dates on the list are for ([your-club.md](your-club.md)).
+
+### Points the finishing order cannot describe
+
+Below the modes is a line for giving points by hand: **`give number`**, how many **`points`**, and
+**`for`** a reason in your own words — marshalling, a prime, laps led, turning up at all. Half
+points are allowed and **a negative number takes points away**.
+
+A hand-given point is **added** to whatever the place was worth, whichever way the race works its
+places out. The reason is kept with it, because somebody asking about a standing months later is
+shown it.
+
+### What the points add up over
+
+**Finishers only**, in every mode.
+
+**Points add up over every event in the same series, matched by name and date of birth** — so a name
+or a date of birth typed differently at one event in the season is a competitor who splits into two
+standings. Put the event in a series on the event header.
 
 ## Somebody protests a result
 

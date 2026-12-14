@@ -53,6 +53,22 @@ server, and packing up while it is counting down is how a race arrives at the of
 
 Then, and only then, take the line apart.
 
+## The backup that has a clock on it
+
+**Chip times do not last for ever.** On podium.rfidtiming.com they are kept for 30 days from the
+read — from the read, not from the event — and after that the race is scored from its stored
+splits, which are kept. The server says which window it is running at every start, so a club on its
+own server should read that rather than take the 30 days on trust.
+
+What this means for backing up:
+
+- **The result survives, the evidence does not.** After the window you can still correct a time in
+  the results editor; what you can no longer do is go back to the reads and show which crossing it
+  came from ([raw-data.md](raw-data.md)).
+- **Settle a protest inside the window** ([settling-a-protest.md](settling-a-protest.md)).
+- **If a race might be looked at again later, export the raw data while it is there.** That export
+  is the only copy that outlives the window.
+
 ## What this actually protects you from
 
 The three that happen:

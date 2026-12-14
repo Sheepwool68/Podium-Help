@@ -48,6 +48,32 @@ what you fall back to when the tags follow no pattern at all.
 Most events use two of these together: a rule for the batch, then one at a time for the handful it
 could not place.
 
+## A chip belongs to somebody for a stretch of time, not for ever
+
+**A tag is reused.** The one worn by number 42 today will be worn by somebody else next month, so
+Podium does not record "this chip is this person". It records **who was wearing it between when and
+when**, and every read is resolved by asking who held that chip at the moment of the read.
+
+That one design decision is why several awkward things simply work:
+
+- **A chip handed to a second rider in the afternoon** gives the morning's reads to the morning's
+  rider and the afternoon's to the afternoon's, correctly, with nothing rewritten. A swap mid-event
+  is not a correction of the first assignment — the first is closed off at the moment of the swap
+  and the second opens there.
+- **Last season's results stay right** when the tag is reissued this season.
+- **A time that belongs to the wrong person** is usually a swap that was never recorded, not a
+  mis-read. Check who the chip was issued to, and when, before deciding a time is wrong
+  ([one-time-looks-wrong.md](one-time-looks-wrong.md)).
+
+**Two people cannot hold the same chip at the same event at the same time.** That is enforced in the
+database rather than promised: issuing a chip somebody else already holds is refused. Two live
+holders would make every read of that chip ambiguous, and an ambiguous read is a result nobody can
+defend.
+
+So **record the swap when it happens, not afterwards** — one at a time, on the entrant. A tag
+swapped at the line and written on somebody's hand is a time that scores the wrong person
+([where-the-chip-goes.md](where-the-chip-goes.md)).
+
 ## A code Podium will not accept
 
 **Podium refuses a code whose format it cannot recognise rather than reading it the wrong way.** A

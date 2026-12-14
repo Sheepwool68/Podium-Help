@@ -24,7 +24,39 @@ chip code. Format that column as text before you type or paste codes into it. Se
 [where-chip-codes-come-from.md](where-chip-codes-come-from.md).
 
 Headings are matched the way clubs actually write them — `first name`, `firstname` and `given` are
-all the same column.
+all the same column. Case and surrounding spaces do not matter. These are the spellings it knows:
+
+| What it is | Headings it accepts |
+| --- | --- |
+| Given name | `given name`, `givenname`, `given`, `first name`, `firstname`, `first` |
+| Family name | `family name`, `familyname`, `surname`, `last name`, `lastname`, `last` |
+| Both in one column | `name`, `full name`, `fullname`, `athlete`, `entrant` |
+| Date of birth | `date of birth`, `dateofbirth`, `dob`, `birth date`, `birthdate`, `born` |
+| Gender | `gender`, `sex`, `category gender` |
+| Email | `email`, `e-mail`, `email address` |
+| Phone | `phone`, `mobile`, `telephone`, `contact number` |
+| Club | `club`, `team`, `affiliation` |
+| Emergency contact | `emergency contact`, `emergency name`, `next of kin` |
+| Their number | `emergency phone`, `emergency number`, `emergency contact phone` |
+| Race | `race`, `event`, `distance`, `race name` |
+| Category | `category`, `class`, `grade`, `division`, `age group` |
+| Wave | `wave`, `start`, `start wave` |
+| Race number | `race number`, `racenumber`, `number`, `bib`, `bib number`, `no` |
+| Chip | `chip`, `chip code`, `chipcode`, `tag`, `transponder` |
+| Handicap | `handicap`, `handicap time`, `handicap mark`, `hcap`, `h/cap` |
+| Membership number | `membership number`, `member number`, `member no`, `membership`, `member id`, `mid` |
+| Post code | `post code`, `postcode`, `postal code`, `postalcode`, `zip`, `zip code`, `zipcode` |
+
+**A heading it does not know costs you a dropdown, not the column.** The preview lets you point any
+column at any field before anything is written, so an unusual heading is a moment's work rather than
+a reason to edit the file.
+
+**Dates are read in any of these:** `2026-03-14`, `14/03/2026`, `14-03-2026`, `14/03/26`,
+`2026/03/14`, `14 Mar 2026` and `14 March 2026`, with or without leading zeros. Day comes before
+month — `03/04/2026` is the third of April. **A date it cannot read does not fail the import**: that
+person comes in without one, is reported by line number, and can only be placed in an age category
+by hand until it is fixed. A hundred good entries are not held up by one date somebody typed as
+`n/a`.
 
 **The file can carry the chips too.** A column headed `chip`, `chip code`, `chipcode`, `tag` or
 `transponder` is read as the chip that person already holds, which saves allocating them at all. A

@@ -63,6 +63,27 @@ Do it:
 **Walk it at the edges of the line, not just up the middle.** The middle always works. The question
 is whether the outside lane does.
 
+### What the app tells you while you walk it
+
+The reads list at the bottom of Podium PC's Readers screen is the instrument for this, and two of
+its columns are there for exactly this job.
+
+- **Antenna** says which of the box's aerials picked that chip up. Walk each lane in turn and you
+  learn which aerial covers which lane — and whether one of them is covering nothing, which is what
+  a kicked connector looks like before anybody has raced.
+- **RSSI** is how strong that chip's signal was, as the box reported it: the strongest moment of the
+  crossing, not an average. It is a **relative** number — good for comparing one read with another
+  on the same kit at the same line, and meaningless as an absolute. Walk the middle, then walk the
+  edge, and the difference between the two numbers is the honest measure of how much margin the
+  outside lane has.
+
+**A read is a read whatever its RSSI.** Nothing is scored differently because of it, so a marginal
+number is not a problem on the day — it is a warning about the day the line is busier or wetter.
+
+**Judge the line on reads arriving over the box's own link, not on the server's copy.** RSSI does
+not survive the trip to the cloud: a read fetched back from the server comes in with nothing in that
+column and "via server" in the Note column. The antenna does survive.
+
 ## The line you cannot fix later
 
 A missed read at a split is an annoyance. A missed read at the finish is somebody's result. If you

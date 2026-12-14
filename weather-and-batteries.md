@@ -45,10 +45,41 @@ Charge everything the night before, including the ones nobody thinks of:
 - **The active tags.** They are battery powered. Tags that have been in a crate since last season
   get tested, not assumed.
 
-**Watch the battery column rather than remembering to think about it.** Both apps show each box's
-battery, and a box that is going flat tells you so long before it goes quiet. A box that has already
-gone quiet looks identical to a box out of range or switched off
-([box-will-not-connect.md](box-will-not-connect.md)).
+**Watch the battery figure rather than remembering to think about it.** Both apps show each box's
+battery, the website shows it on the box card, and a box that is going flat tells you so long before
+it goes quiet. A box that has already gone quiet looks identical to a box out of range or switched
+off ([box-will-not-connect.md](box-will-not-connect.md)).
+
+### What the figure means
+
+**Low is 20%**, and that one number is shared by the grid, the phone and the spoken warnings, so
+they cannot disagree about what low means.
+
+- **It is said once, not every two seconds.** A box reports its battery every couple of seconds, so
+  a warning that repeated at every reading would be muted by lunchtime. It is announced when it
+  falls, and it has to climb back above 25% — which in practice means somebody put it on charge —
+  before it can warn again.
+- **A box already low when you open the app is announced straight away.** This is the opposite of
+  the rule for a reader that is already stopped, which says nothing: a reader that was stopped
+  before you arrived has not necessarily gone wrong, but a box sitting at 15% when you get to a race
+  is the most useful thing the app can tell you.
+- **A box that drops off the grid and comes back is judged afresh.**
+
+### Why a percentage at all
+
+**Boxes do not agree about what they are reporting.** The newer packs — an EchoActive, a Joey —
+send a percentage. The older ones send **volts** in the same field, and an Ultra sends volts
+whatever else is true. Read as a percentage, a healthy Ultra on a full 27 volt pack would show as
+27%, which looks like a box about to die.
+
+So Podium converts, and it knows which quantity it has from the box's own config record rather than
+guessing from the size of the number — a genuine 24% would otherwise be read as 24 volts. The scale
+for a volts box is a straight line: **23 V is 0% and 29 V is 100%**, clamped at both ends. It is not
+a discharge curve and does not pretend to be. It is a figure you can glance at and act on, and a
+pack that reads low on a straight line reads low on a curve too.
+
+**Nothing at all in the battery figure means the box has not measured**, not that it is empty. A
+live box cannot be at zero volts, because it is running.
 
 ## Long events
 

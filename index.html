@@ -1503,7 +1503,39 @@ chip code. Format that column as text before you type or paste codes into it. Se
 the section on where-chip-codes-come-from.
 
 Headings are matched the way clubs actually write them — `first name`, `firstname` and `given` are
-all the same column.
+all the same column. Case and surrounding spaces do not matter. These are the spellings it knows:
+
+| What it is | Headings it accepts |
+| --- | --- |
+| Given name | `given name`, `givenname`, `given`, `first name`, `firstname`, `first` |
+| Family name | `family name`, `familyname`, `surname`, `last name`, `lastname`, `last` |
+| Both in one column | `name`, `full name`, `fullname`, `athlete`, `entrant` |
+| Date of birth | `date of birth`, `dateofbirth`, `dob`, `birth date`, `birthdate`, `born` |
+| Gender | `gender`, `sex`, `category gender` |
+| Email | `email`, `e-mail`, `email address` |
+| Phone | `phone`, `mobile`, `telephone`, `contact number` |
+| Club | `club`, `team`, `affiliation` |
+| Emergency contact | `emergency contact`, `emergency name`, `next of kin` |
+| Their number | `emergency phone`, `emergency number`, `emergency contact phone` |
+| Race | `race`, `event`, `distance`, `race name` |
+| Category | `category`, `class`, `grade`, `division`, `age group` |
+| Wave | `wave`, `start`, `start wave` |
+| Race number | `race number`, `racenumber`, `number`, `bib`, `bib number`, `no` |
+| Chip | `chip`, `chip code`, `chipcode`, `tag`, `transponder` |
+| Handicap | `handicap`, `handicap time`, `handicap mark`, `hcap`, `h/cap` |
+| Membership number | `membership number`, `member number`, `member no`, `membership`, `member id`, `mid` |
+| Post code | `post code`, `postcode`, `postal code`, `postalcode`, `zip`, `zip code`, `zipcode` |
+
+**A heading it does not know costs you a dropdown, not the column.** The preview lets you point any
+column at any field before anything is written, so an unusual heading is a moment's work rather than
+a reason to edit the file.
+
+**Dates are read in any of these:** `2026-03-14`, `14/03/2026`, `14-03-2026`, `14/03/26`,
+`2026/03/14`, `14 Mar 2026` and `14 March 2026`, with or without leading zeros. Day comes before
+month — `03/04/2026` is the third of April. **A date it cannot read does not fail the import**: that
+person comes in without one, is reported by line number, and can only be placed in an age category
+by hand until it is fixed. A hundred good entries are not held up by one date somebody typed as
+`n/a`.
 
 **The file can carry the chips too.** A column headed `chip`, `chip code`, `chipcode`, `tag` or
 `transponder` is read as the chip that person already holds, which saves allocating them at all. A
@@ -1755,6 +1787,32 @@ what you fall back to when the tags follow no pattern at all.
 
 Most events use two of these together: a rule for the batch, then one at a time for the handful it
 could not place.
+
+## A chip belongs to somebody for a stretch of time, not for ever
+
+**A tag is reused.** The one worn by number 42 today will be worn by somebody else next month, so
+Podium does not record "this chip is this person". It records **who was wearing it between when and
+when**, and every read is resolved by asking who held that chip at the moment of the read.
+
+That one design decision is why several awkward things simply work:
+
+- **A chip handed to a second rider in the afternoon** gives the morning's reads to the morning's
+  rider and the afternoon's to the afternoon's, correctly, with nothing rewritten. A swap mid-event
+  is not a correction of the first assignment — the first is closed off at the moment of the swap
+  and the second opens there.
+- **Last season's results stay right** when the tag is reissued this season.
+- **A time that belongs to the wrong person** is usually a swap that was never recorded, not a
+  mis-read. Check who the chip was issued to, and when, before deciding a time is wrong
+  (the section on one-time-looks-wrong).
+
+**Two people cannot hold the same chip at the same event at the same time.** That is enforced in the
+database rather than promised: issuing a chip somebody else already holds is refused. Two live
+holders would make every read of that chip ambiguous, and an ambiguous read is a result nobody can
+defend.
+
+So **record the swap when it happens, not afterwards** — one at a time, on the entrant. A tag
+swapped at the line and written on somebody's hand is a time that scores the wrong person
+(the section on where-the-chip-goes).
 
 ## A code Podium will not accept
 
@@ -2008,6 +2066,37 @@ Only settled payments count. An attempt that never completed is not money anybod
 
 Somebody who entered online without paying, or who is entering on the day, can be marked as paid
 against their entry.
+
+## Your club's own licence
+
+Everything above is about money coming **in**. This is the one going out: the annual licence for
+using Podium at all. It is at the top of the `Events` tab, as **`Your licence`**.
+
+**It is shown, never enforced.** Nothing about the licence switches anything off. A club with no
+licence keeps timing races and keeps taking entries exactly as before, and a card refused on a
+renewal does not take the software away on the morning it happens. The card states where you stand
+and offers the one button that fixes it.
+
+**Two prices, both on the screen before anybody buys.** One annual figure up to a number of entrants
+— the card names it — and twice that above. Most clubs are a long way under.
+
+**Say up front which one you are, because it is cheaper.** Go over the smaller licence's number of
+entrants and the difference is charged straight away, whenever in the year that happens.
+
+The card also shows:
+
+- **Where you stand**, in a word: `paid`, `carried` (nothing to pay, sometimes until a date),
+  `payment failing` (the card was refused and Stripe is retrying — nothing stops working while that
+  goes on, but it is worth fixing before the period ends), or none at all.
+- **A cancelled licence**, which says so and says it will not renew after the date it is paid to.
+- **How many entrants you have used this licence year**, against what one licence covers, and how
+  many are due if you are over.
+- **Every invoice**, with a **`Tax invoice`** link on each that opens in its own tab.
+
+**`Subscribe` and `Manage on Stripe` open a new tab**, because paying means a card and probably a
+phone, and nobody should lose their place in a half-set-up event to do it.
+
+GST applies to Australian customers and is itemised on the invoice.
 
 ## Nothing somebody has paid for is deleted
 
@@ -2364,14 +2453,52 @@ cannot read is reported by line number, and that person is entered without one.
 
 ## Points for a series
 
-Tick `points` and say how they are awarded: what first gets, how many fewer each place after,
-and the fewest anybody earns. `placed` decides who somebody is ranked against for points — overall,
-in their category, in their gender, or both.
+**Tick `points` on the results pane.** Nothing about points is shown until you do, so a club that
+does not score a season sees one tickbox and no choices to make.
 
-**Finishers only.** Points add up over every event in the same series, matched by name and date of
-birth, so the name and date of birth have to be right across the season.
+Then say how a place is turned into points. There are three ways, under `worked out`:
 
-Put the event in a series on the event header.
+**1. By a step down from first.** `first gets` the top number, `less per place` is how many fewer
+each place after first earns, and `never below` is the fewest anybody takes. 50, 2 and 10 gives
+50, 48, 46 and so on, and nobody drops under 10.
+
+**2. By a ladder you type in.** `from first place`, as a list: `10, 5, 3, 2, 1` is first place 10
+down to fifth 1, read in the order you type them. A championship scoring 10-5-3-2-1 is not a step
+down from anything, which is what this is for. Write `8=4` to give one place its own number out of
+sequence, and leave a place out to make it worth nothing. **`every race here`** stores the ladder
+for the whole meeting instead of the one race.
+
+**3. By hand, below, only.** No place scores at all, so the awards below are the whole of it — for
+a club that gives points for turning up and marshalling but does not place on them.
+
+### Who somebody is placed against
+
+**`placed`** decides the group a finisher is ranked inside: overall, in their category, in their
+gender, or in their category and gender. It applies to the ladder as much as to the step down, so
+*in their gender* on a `10, 5, 3, 2, 1` ladder pays the first man and the first woman ten each.
+
+**`members only`** scores a place only for people on your members list **on the day of that race**.
+Everybody else is left out of the points order entirely, so the first member home takes first
+place's points rather than third place's. Membership is judged at the race date, which is what the
+joined and expiry dates on the list are for (the section on your-club).
+
+### Points the finishing order cannot describe
+
+Below the modes is a line for giving points by hand: **`give number`**, how many **`points`**, and
+**`for`** a reason in your own words — marshalling, a prime, laps led, turning up at all. Half
+points are allowed and **a negative number takes points away**.
+
+A hand-given point is **added** to whatever the place was worth, whichever way the race works its
+places out. The reason is kept with it, because somebody asking about a standing months later is
+shown it.
+
+### What the points add up over
+
+**Finishers only**, in every mode.
+
+**Points add up over every event in the same series, matched by name and date of birth** — so a name
+or a date of birth typed differently at one event in the season is a competitor who splits into two
+standings. Put the event in a series on the event header.
 
 ## Somebody protests a result
 
@@ -3159,6 +3286,75 @@ firewall the first time.
 
 **Every box here says `Not configured` until it is.** A box you have never used can be left alone.
 
+### Feeding your own SQL Server database, in detail
+
+This is the route for a club that scores in its own package — RaceTec or anything else with a
+database — and wants Podium PC's reads landing in it as they happen. All of it is under
+`Settings` &gt; `Advanced settings` &gt; `3rd Party Server`.
+
+**Nothing is sent until `Server`, `Database` and `Procedure` all have something in them.** Until
+then the line beside `Show settings` says `Not configured`. After that it says where this is pointed
+and how many reads are waiting, which is the number to watch.
+
+- **`Server`** is the machine, with the instance after a backslash where there is one.
+- **`Database`** is the one holding the `ChipTime` table.
+- **`Procedure`** is the stored procedure that takes one read — `spInsertTime` unless the site
+  renamed it, with or without `dbo` in front.
+
+**There is no Save button**, because every box saves as you leave it.
+
+#### What the database end needs
+
+Press **`Table and procedure...`** for the exact SQL: the `dbo.ChipTime` table and the
+`spInsertTime` procedure that writes into it. `Create table` and `Create procedure` run it on the
+server and database above — `Create procedure` replacing one already there — and both scripts can
+be edited first, or handed to whoever owns that database with `Copy to clipboard`.
+
+**Until somebody has run it, every read is refused.** A site already fed by the old Outreach needs
+nothing doing: it is the same table, procedure and parameter names.
+
+#### The parameters, which have to be exact
+
+The procedure must declare **`@Location`, `@ChipCode`, `@ChipTime`** and **`@ReaderTime`**, plus
+**`@ReaderNo`** and **`@AntennaNo`** when `Procedure takes reader and antenna numbers` is ticked.
+
+**One parameter it does not declare refuses the whole call** — every read, not some of them — and
+the procedure's own complaint is shown on the line under the buttons. Nothing on this screen renames
+them, so a procedure that spells one its own way has to be changed at the database end.
+
+#### RaceTec
+
+Open `Table and procedure...` and **it recognises a RaceTec database on its own**, filling the
+procedure box with RaceTec's shape. Their table calls the same things `TimingPoint` and
+`UHFReaderNo` and holds no reader clock, so the ordinary procedure will not run against it. `Create
+procedure` puts the right one in place; `Create table` is greyed out, because the table is RaceTec's
+own.
+
+**Reads failing with `spInsertTime has too many arguments`** means the procedure there takes fewer
+parameters than Podium PC is sending. Create it again from this window, or untick `Procedure takes
+reader and antenna numbers` to send fewer.
+
+#### When nothing is arriving
+
+**`Test connection` only opens a connection and signs in. It never calls the procedure** — so a
+wrong procedure name, or a parameter it does not declare, passes the test and then refuses every
+read.
+
+When a push does fail, the status line along the bottom of the window says why, and **it tries again
+thirty seconds later**. The reads are kept here and the tick is left on, so nothing is lost while
+somebody fixes the database end. Press **`Send everything outstanding`** to clear what piled up, and
+watch the count beside `Show settings` come down.
+
+#### Sending a chosen span again
+
+**`Send a selection...`** asks which reads first — `From` and `To`, a `Timing point`, a `Box` — and
+sends only those. **Without the tick it sends only what has never gone**, so a second go at this
+morning's finish does nothing at all.
+
+Tick **`Send these again even if they have already been sent`** for a destination that lost them, or
+one that was pointed at the wrong database. Remember what the procedure does: it **inserts**, so
+anything sent twice is a second row in their table.
+
 ## Export
 
 **`Export...`** is where you set up how reads are written for another scoring package. It no longer
@@ -3522,6 +3718,27 @@ Then `Save`.
 
 **Fetching an event is not here** — it is under `Choose race`.
 
+## Clearing the phone, and why it is hidden
+
+There is a way to empty the phone completely, and it is deliberately not a button you can find by
+accident: **long-press the heading above the database line in `Settings`**, and `Clear local data`
+appears. It then asks twice more.
+
+**Every event, every read this phone has collected and every box's timing point name goes**, and
+nothing on the phone brings any of it back.
+
+So before you ever use it:
+
+1. **Send everything to the server**, and
+2. **check the waiting count is zero** (`Sending to the server`, above).
+
+The server login is not touched, so the phone can sign straight back in and fetch an event again —
+but the reads it was holding are gone, and reads a box still has can be rewound off the box again
+while they are on it.
+
+**Use it when a phone is going to another club, or when it is holding a season of old events**, not
+as a way out of a problem on race morning.
+
 
 ---
 
@@ -3555,6 +3772,55 @@ finisher arriving after it closes is discarded as though the box never reported.
 - **Clear the "Not ready" list.** It is the two ways somebody silently gets no result — no chip and
   no number. A number can be given later; a chip really cannot.
 - **Print the registration list twice** — by surname for the desk, by number for the line.
+
+## Signing people in at the desk, with their chips
+
+For a club run where the same people turn up every week, the desk can be a mat. **A member holds
+their chip over a box on the registration table and is in today's race** — no keyboard, no list to
+find themselves on. Two hundred of them in twenty minutes is the case it was built for.
+
+Set it up as a timing point of kind `entry scan` on the box at the table
+(the section on timing-points), or tick **`registers members`** on a point that is already
+timing: that box then takes entries until its own gun, times the race as it always did, and answers
+finishers afterwards. A desk on a box of its own goes on taking entries all day.
+
+**It works off your members list, not off the entry list** (the section on your-club). Only a
+chip held by a live member of your club enters anybody. Anything else becomes a row for somebody at
+the desk to deal with, never a guess.
+
+### Watch the Entry scans card
+
+`Events &gt; your event &gt; Race setup &gt; Entry scans` appears once a desk exists. It shows every chip
+seen and what became of it, one row per chip — a mat at a table reads the same chip over and over
+while somebody fills a form in, and that is one person signing in, not forty. The latest scan is
+shown large enough to read standing up, and clears after two minutes so the next person does not
+read the last one's name as their own.
+
+The count beside the heading is **the number of scans that did not go through and are waiting for
+somebody**. That is the number to watch, and these are the answers it gives:
+
+| It says | What happened |
+| --- | --- |
+| `entered` | In the race, by that scan. Nothing to do. |
+| `already` | They were in it already. Also what a member standing on the mat for ten seconds looks like, and what a results enquiry after the race looks like. |
+| `unknown-chip` | No live member of yours holds that chip. **This is the desk's queue** — a visitor, a new member, or a chip nobody recorded. |
+| `no-race` | The event has no race this point could mean. |
+| `many-races` | More than one, and nothing says which. Give the point a split set naming the one it means. |
+| `event-closed` | The event is closed, or the read is later than its window. |
+| `no-dob` | That member has no date of birth, so they cannot be made an entrant. Fill it in on the members list. |
+
+**Late arrivals are allowed.** People turn up late to a club run, and a late entrant with no entry
+has no result at all, so a scan after the gun still enters them. Handing out a race number in bulk
+is the thing that stops at the gun, because a number nobody is wearing yet is a different kind of
+wrong.
+
+**Everything the desk writes is marked as having come from the desk**, so a session can be found and
+taken back out if the wrong box was used.
+
+**And it can never cost you a read.** The entry happens inside the same step that stores the chip
+read, and that step is the one thing on the server that must not fail — so if the entry cannot be
+made, the read is still stored and a warning is raised. An entrant who was not entered is visible at
+the desk as an absence. A read that was dropped is invisible for ever.
 
 ## The night before: charge everything
 
@@ -3677,6 +3943,27 @@ Do it:
 
 **Walk it at the edges of the line, not just up the middle.** The middle always works. The question
 is whether the outside lane does.
+
+### What the app tells you while you walk it
+
+The reads list at the bottom of Podium PC's Readers screen is the instrument for this, and two of
+its columns are there for exactly this job.
+
+- **Antenna** says which of the box's aerials picked that chip up. Walk each lane in turn and you
+  learn which aerial covers which lane — and whether one of them is covering nothing, which is what
+  a kicked connector looks like before anybody has raced.
+- **RSSI** is how strong that chip's signal was, as the box reported it: the strongest moment of the
+  crossing, not an average. It is a **relative** number — good for comparing one read with another
+  on the same kit at the same line, and meaningless as an absolute. Walk the middle, then walk the
+  edge, and the difference between the two numbers is the honest measure of how much margin the
+  outside lane has.
+
+**A read is a read whatever its RSSI.** Nothing is scored differently because of it, so a marginal
+number is not a problem on the day — it is a warning about the day the line is busier or wetter.
+
+**Judge the line on reads arriving over the box's own link, not on the server's copy.** RSSI does
+not survive the trip to the cloud: a read fetched back from the server comes in with nothing in that
+column and "via server" in the Note column. The antenna does survive.
 
 ## The line you cannot fix later
 
@@ -4061,10 +4348,41 @@ Charge everything the night before, including the ones nobody thinks of:
 - **The active tags.** They are battery powered. Tags that have been in a crate since last season
   get tested, not assumed.
 
-**Watch the battery column rather than remembering to think about it.** Both apps show each box's
-battery, and a box that is going flat tells you so long before it goes quiet. A box that has already
-gone quiet looks identical to a box out of range or switched off
-(the section on box-will-not-connect).
+**Watch the battery figure rather than remembering to think about it.** Both apps show each box's
+battery, the website shows it on the box card, and a box that is going flat tells you so long before
+it goes quiet. A box that has already gone quiet looks identical to a box out of range or switched
+off (the section on box-will-not-connect).
+
+### What the figure means
+
+**Low is 20%**, and that one number is shared by the grid, the phone and the spoken warnings, so
+they cannot disagree about what low means.
+
+- **It is said once, not every two seconds.** A box reports its battery every couple of seconds, so
+  a warning that repeated at every reading would be muted by lunchtime. It is announced when it
+  falls, and it has to climb back above 25% — which in practice means somebody put it on charge —
+  before it can warn again.
+- **A box already low when you open the app is announced straight away.** This is the opposite of
+  the rule for a reader that is already stopped, which says nothing: a reader that was stopped
+  before you arrived has not necessarily gone wrong, but a box sitting at 15% when you get to a race
+  is the most useful thing the app can tell you.
+- **A box that drops off the grid and comes back is judged afresh.**
+
+### Why a percentage at all
+
+**Boxes do not agree about what they are reporting.** The newer packs — an EchoActive, a Joey —
+send a percentage. The older ones send **volts** in the same field, and an Ultra sends volts
+whatever else is true. Read as a percentage, a healthy Ultra on a full 27 volt pack would show as
+27%, which looks like a box about to die.
+
+So Podium converts, and it knows which quantity it has from the box's own config record rather than
+guessing from the size of the number — a genuine 24% would otherwise be read as 24 volts. The scale
+for a volts box is a straight line: **23 V is 0% and 29 V is 100%**, clamped at both ends. It is not
+a discharge curve and does not pretend to be. It is a figure you can glance at and act on, and a
+pack that reads low on a straight line reads low on a curve too.
+
+**Nothing at all in the battery figure means the box has not measured**, not that it is empty. A
+live box cannot be at zero volts, because it is running.
 
 ## Long events
 
@@ -4142,6 +4460,22 @@ the leader arrives and leave it running.
 server, and packing up while it is counting down is how a race arrives at the office incomplete.
 
 Then, and only then, take the line apart.
+
+## The backup that has a clock on it
+
+**Chip times do not last for ever.** On podium.rfidtiming.com they are kept for 30 days from the
+read — from the read, not from the event — and after that the race is scored from its stored
+splits, which are kept. The server says which window it is running at every start, so a club on its
+own server should read that rather than take the 30 days on trust.
+
+What this means for backing up:
+
+- **The result survives, the evidence does not.** After the window you can still correct a time in
+  the results editor; what you can no longer do is go back to the reads and show which crossing it
+  came from (the section on raw-data).
+- **Settle a protest inside the window** (the section on settling-a-protest).
+- **If a race might be looked at again later, export the raw data while it is there.** That export
+  is the only copy that outlives the window.
 
 ## What this actually protects you from
 
