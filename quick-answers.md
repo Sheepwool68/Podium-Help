@@ -222,3 +222,10 @@ See [your-public-pages.md](your-public-pages.md).
 Two of them, yes: the entry form's questions and your discount codes. Ask on the `Support` tab. We
 will never ask for your password, and nothing we can save there is anything the club could not have
 saved itself. See [ask-for-help.md](ask-for-help.md).
+
+**How long are the raw chip reads kept?**
+**30 days from the read, on podium.rfidtiming.com.** After that the race is scored from the splits
+already worked out and stored, and editing a split is the only way left to change a result — the
+results themselves are kept. **Settle a protest inside the 30 days.** A club on its own timing
+server may have a different window or none; `Chip times` on the `Raw data` tab says which applies.
+See [raw-data.md](raw-data.md).

@@ -82,13 +82,17 @@ read. See [back-everything-up.md](back-everything-up.md).
 
 ## When chip times are cleared
 
-**A server can be set to clear chip times after a number of days.** The default is to keep them for
-ever, and `Chip times` says which applies: either that nothing on the server removes a read, or how
-many days they are kept.
+**On podium.rfidtiming.com, chip times are kept for 30 days from the read.** From the read, not from
+the end of the event: the clock on a race's reads starts on the day it was run.
 
 After that window, **a race is scored from its stored splits**, and `Splits` is the only way left to
-change a result. The results themselves are kept. If a protest might come late, settle it before the
-window closes.
+change a result. The results themselves are kept, and so is everything on this tab that is not a raw
+chip time. **If a protest might come late, settle it inside the 30 days.**
+
+**The number belongs to the server.** A club running its own timing server may have been set a
+different window or none, and keeping them for ever is what an installation does until somebody
+changes it. **`Chip times` here says which applies** — either that nothing on the server removes a
+read, or how many days they are kept — so read it rather than taking the 30 days on trust.
 
 ## One box's own reads
 

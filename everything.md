@@ -305,6 +305,13 @@ Two of them, yes: the entry form's questions and your discount codes. Ask on the
 will never ask for your password, and nothing we can save there is anything the club could not have
 saved itself. See the section on ask-for-help.
 
+**How long are the raw chip reads kept?**
+**30 days from the read, on podium.rfidtiming.com.** After that the race is scored from the splits
+already worked out and stored, and editing a split is the only way left to change a result — the
+results themselves are kept. **Settle a protest inside the 30 days.** A club on its own timing
+server may have a different window or none; `Chip times` on the `Raw data` tab says which applies.
+See the section on raw-data.
+
 
 ---
 
@@ -2429,13 +2436,17 @@ read. See the section on back-everything-up.
 
 ## When chip times are cleared
 
-**A server can be set to clear chip times after a number of days.** The default is to keep them for
-ever, and `Chip times` says which applies: either that nothing on the server removes a read, or how
-many days they are kept.
+**On podium.rfidtiming.com, chip times are kept for 30 days from the read.** From the read, not from
+the end of the event: the clock on a race's reads starts on the day it was run.
 
 After that window, **a race is scored from its stored splits**, and `Splits` is the only way left to
-change a result. The results themselves are kept. If a protest might come late, settle it before the
-window closes.
+change a result. The results themselves are kept, and so is everything on this tab that is not a raw
+chip time. **If a protest might come late, settle it inside the 30 days.**
+
+**The number belongs to the server.** A club running its own timing server may have been set a
+different window or none, and keeping them for ever is what an installation does until somebody
+changes it. **`Chip times` here says which applies** — either that nothing on the server removes a
+read, or how many days they are kept — so read it rather than taking the 30 days on trust.
 
 ## One box's own reads
 
@@ -4663,10 +4674,17 @@ deliberate: it is what settles an argument about a result.
 
 Podium PC, Podium Mobile and the website never delete a read.
 
-**The one exception is a retention window on the timing server.** It is off by default, and chip
-times are kept for ever. If it is set, chip times are cleared that many days after the read, the race
-is scored from its stored splits from then on, and those splits are the only thing left to correct.
-The `Raw data` tab says which applies. See the section on raw-data.
+**The one exception is a retention window on the timing server.**
+
+**On podium.rfidtiming.com, the server RFID Timing runs, chip times are kept for 30 days from the
+read.** Past that the race is scored from the splits already worked out and stored, and those splits
+are the only thing left to correct. **If a protest might come in late, settle it inside the 30
+days.**
+
+The window belongs to the server, not to the software: a club running its own timing server may have
+a different number or none at all, and off is what every installation does until somebody sets it.
+**`Chip times` on the `Raw data` tab says which applies**, so check there rather than assuming the 30
+days. See the section on raw-data.
 
 ## Some things are deliberately not offered
 
