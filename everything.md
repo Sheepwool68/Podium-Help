@@ -3924,8 +3924,8 @@ might come late before it closes. `Raw data` says which applies.
 
 # Nothing is scoring at all
 
-Podium says why. There are only two reasons it refuses to score a whole race, and it prints the
-one that applies.
+Podium says why. In Podium PC and Podium Mobile there are only two reasons it refuses to score a
+whole race, and it prints the one that applies.
 
 ## "No gun has been set for this race, so nothing can be timed."
 
@@ -3935,6 +3935,8 @@ measure from.
 - **Podium PC:** the scoring box, then `Save`.
 - **Podium Mobile:** the gun comes down with the field from the timing server. If the event has a
   wave start it is already there.
+- **On the website:** the gun is the wave's. `Events > your event > Race setup > Wave starts`, then
+  `add wave start` on the race.
 
 ## "No finish has been named, so nothing can be scored."
 
@@ -3944,14 +3946,65 @@ the time they reached a drinks station.
 - **Podium PC:** the scoring box, then `Save`.
 - **Podium Mobile:** it asks the first time you pick a race, and only offers points that have
   actually taken reads.
+- **On the website:** the point's `Kind` on `Race setup > Timing points` is what makes it a finish.
 
-The name has to match the point on the box card exactly. A finish typed slightly differently from
-the name on the reads matches nothing and scores nobody, and it looks exactly like a mat that did
-not work.
+## About the name matching
 
-## Neither message, but everybody says `no finish`
+The finish has to be the same point as the one on the reads, but it is matched the way a person
+would read it rather than byte for byte:
 
-The race is scoring. The finish mat is not delivering. Read the section on box-connected-but-no-reads.
+- **Case does not matter.** `FINISH`, `Finish` and `finish` are one point.
+- **Spaces at either end do not matter.** A name pasted in with a trailing space still matches.
+- **The spelling does matter.** `Finish line` is a different point from `Finish`, and a race whose
+  finish is named one of those while the box sends the other scores nobody at all. It looks exactly
+  like a mat that did not work.
+
+This is the same rule everywhere — the apps and the server agree on it — so a name that works in one
+works in the others.
+
+## The website does not refuse in the same way
+
+A race on the website is scored on the server, and it is more forgiving about a missing gun than the
+apps are: a race with nobody in a wave is **timed from the race window instead of a gun**. The
+`Races` card says so on the race, with `N in no wave` beside it.
+
+So on the website "nothing scores" is more often one of these:
+
+- **The race window is wrong.** If the race's own start and end do not cover the day it was run, its
+  reads fall outside the window and none of them count.
+- **Nobody has a chip or a number.** The `Not ready` card on `Race setup` lists exactly those two
+  cases, and the tab heading carries a red `N not ready to start` while any remain. Somebody with no
+  chip cannot be read, and somebody with no number cannot be matched to a typed time.
+- **The results are held.** A race can be scored and simply not shown. See
+  the section on publish-results.
+
+## Everybody says `no finish` and there is no message
+
+The race is scoring. The finish mat is not delivering. Read
+the section on box-connected-but-no-reads.
+
+## Everything scores but every time is wrong by the same amount
+
+That is a clock, not the setup. Read the section on every-time-is-out-by-the-same.
+
+## Seeing which read was used, and which was thrown away
+
+On the website every crossing on the results table is clickable — they are underlined with a dotted
+line — and clicking one opens the raw reads behind that crossing, marked:
+
+- `used` — the crossing the time was taken from.
+- `pre-gun` — before the gun, so discarded.
+- a visit number, so repeat reads at one point are visible as the one visit they are.
+
+That list answers "why has this person got that time" faster than any amount of staring at the
+sheet, and it is also what settles an argument about somebody else's. See
+the section on settling-a-protest.
+
+## The field is empty rather than unscored
+
+Nobody is listed at all, with no message. You have not pulled a field for this race yet, or you have
+the wrong race selected. Use `Choose race` and check the name. See
+the section on runner-missing-from-results.
 
 
 ---
@@ -3968,11 +4021,15 @@ their name with `no chip` or `no finish` beside it, read the section on runner-s
 
 1. Open the results and search for their number.
 2. If the name is not there, they are not entered for this race.
+3. If the name is there under another race, that is the real answer — see below.
 
 ## Fix
 
 Add them, then score again.
 
+- **On the website:** `Events > your event > Race setup > Entrants`, then add the entry. A name, a
+  race and a number is enough to score somebody; a chip as well and they are timed like everybody
+  else.
 - **Podium Mobile:** entries come from the timing server, so add them on the website first. Then on
   the phone, `Choose race`, `Fetch another`, and pick the event again to bring the new entry down.
 - **Podium PC:** use `Add at the desk` on the `Scoring` tab. A number, a name and the chip they were
@@ -3981,10 +4038,56 @@ Add them, then score again.
 
 If they ran without a chip, add them and then read the section on add-a-time-by-hand.
 
-## If the whole field is missing
+## They are entered, in the wrong race
 
-Nobody is listed, not just one person. You have not pulled a field for this race yet, or you have
-the wrong race selected. Use `Choose race` and check the name.
+Commoner than being missing altogether, and it looks identical from the results of the race you are
+looking at. Someone entered the 10k and ran the 5k, or the desk picked the wrong race from the list.
+
+Move them rather than entering them twice: two entries means two numbers, two chips to reconcile and
+a duplicate in your club's own records.
+
+On the website it is one press from the entrants list. The `Races` column shows every race somebody
+is in; click the race they are wrongly in and the same box opens on that entry, with `Race`, `Class`
+and `Wave` together. Changing the race clears the wave — a gun from the old race would time them
+against a start they were never at — which is why the wave is offered in the same box rather than
+left for you to notice later. Somebody in no race at all has a `no race` button in the same column,
+which enters them.
+
+A number means nothing across races, so the same 101 can exist in every race of the event — which is
+why a time typed against 101 only ever lands on the 101 in the race you typed it into.
+
+## The whole field is missing
+
+Nobody is listed, not just one person.
+
+- **In the apps:** you have not pulled a field for this race yet, or you have the wrong race
+  selected. Use `Choose race` and check the name.
+- **On the website:** check the race picker above the results, and that entries exist at all on
+  `Race setup > Entrants`. A race with no finishers is not listed on the public page either, which
+  can look like a missing field when the field is simply still out on the course.
+
+## They are in the field and still not on the sheet
+
+If the name is in `Entrants` but not in the results at all, the race has probably not been scored
+since they were added.
+
+On the website the results pane refreshes itself every few seconds while a race is live and stops
+once the race is over, so a sheet from this morning is not being re-asked for. Anything you do to it
+— changing the race, turning a page, saving something — draws it in full, and `Refresh` beside the
+race picker asks the server for the race again on the spot. In the apps, score the race again.
+
+## They were withdrawn
+
+A withdrawn entrant is out of the whole event: not scored, and not on the sheet. Their entries, their
+number and their chip history all stay on record.
+
+**Withdrawing is the one thing on the entrant box that cannot be taken back**, and it is placed away
+from `Save` for that reason. Somebody withdrawn who is still in a race can have that entry moved like
+anybody else's; somebody withdrawn and in no race cannot be entered again, and Podium says so rather
+than pretending — "No such entrant and race at one event".
+
+So use it for somebody genuinely out of the event, and take somebody out of a single race by changing
+that entry instead. See the section on entrants-and-numbers.
 
 
 ---
@@ -4000,6 +4103,11 @@ is a desk problem rather than a timing one.
 
 Either assign them the chip they actually wore, or type their time in. See
 the section on add-a-time-by-hand.
+
+This is one of the two things the website's `Not ready` card exists to catch before the gun —
+`Race setup > Not ready` lists everybody with no chip and everybody with no number, and the tab
+heading carries a red count while any remain. Clearing it takes a minute at the desk and saves an
+hour afterwards.
 
 ## `no finish`
 
@@ -4019,11 +4127,47 @@ For one or two people:
 2. If they did, the finish mat missed them. Type the time in:
    the section on add-a-time-by-hand.
 
+## `query`
+
+**Somebody was seen at the line but not by a mat that makes crossings.** A timing point can listen
+to more than one box: a box *at* the point makes a crossing, and a box *watching* it never does. At
+a finish, somebody seen only by a watching box becomes a query rather than a DNF — because something
+saw them there, and calling that a did-not-finish would be a worse answer than saying you are not
+sure.
+
+Settle it the usual way: look at the reads, decide, and record it. See
+the section on settling-a-protest.
+
 ## They finished but their time is before the gun
 
 Podium ignores any read taken before the gun, because a finish mat parked near the start line reads
 everybody warming up. If their real crossing is being thrown away, the gun is set wrongly, not the
 read. Read the section on every-time-is-out-by-the-same.
+
+## Nobody ran with that chip, and somebody ran without one
+
+Those two sentences are usually the same event. A chip handed over at the line without being
+recorded leaves one person with no time and one read belonging to nobody.
+
+On the website, `Raw data > Chip times` shows reads that resolved to nobody — they are invisible
+everywhere else, and they are usually where a wrong result starts. A read at the finish from a chip
+nobody was given is counted for you as an unmatched read. Match the chip to the person and score
+again, rather than typing a time: the read is the real measurement and it is still there.
+
+## Recording what actually happened
+
+A missing time is not always a fault to fix. When somebody genuinely did not finish, say so, and the
+sheet stops looking broken:
+
+On the website, `Raw data > Splits`, click their result and choose from:
+
+- **What the times say** — the default. Podium decides.
+- **Finished**, **DNF**, **DNS**, **DQ**, **Query** — set by a person, and that is recorded as a
+  different fact from the times saying the same thing.
+- A **note** beside it, shown with the result.
+
+**`DQ` and `Query` are both kept off the public results** and stay in full view on your own screens,
+which is exactly what you want while something is being decided.
 
 
 ---
@@ -4036,6 +4180,18 @@ moment they crossed is the first of those.
 
 So a time that is a few seconds late is usually not this. Work through the list below.
 
+## Look at the reads behind the time first
+
+On the website, every crossing on the results table is underlined with a dotted line. Click it and
+you get the raw reads behind that one crossing, each marked:
+
+- `used` — the read the time was taken from.
+- `pre-gun` — before the gun, so discarded.
+- a visit number, so a burst of reads at one mat is visible as the single visit it is.
+
+That answers "why has this person got that time" in one look, and it is the thing to have open
+before you change anything.
+
 ## Their time is minutes too slow
 
 They were read at another mat that is named as the finish, or they walked back over the finish mat
@@ -4047,6 +4203,16 @@ actually are.
 Something read them before they finished. Two mats close together, or a finish mat that also covers
 the start line. Look at which points have reads for that number.
 
+## Their time belongs to somebody else
+
+**A chip is matched to whoever held it at the moment of the read**, not to whoever holds it now. So
+a chip handed to a second rider in the afternoon gives the morning's reads to the morning's rider
+and the afternoon's to the afternoon's — correctly — but a chip that was swapped at the line and
+never recorded gives both to the person on the paperwork.
+
+Check who the chip was issued to, and when, before deciding the time is wrong. See
+the section on where-chip-codes-come-from.
+
 ## The start is wrong, not the finish
 
 **A start is the last read of that visit, deliberately.** They roll onto the mat and wait for the
@@ -4055,13 +4221,45 @@ late, check they did not come back past the start mat on a lap.
 
 ## You know the right time
 
-Type it in. It will be used only if the chip gave nothing at that point, because a chip read is
-never overruled by a typed time. See the section on add-a-time-by-hand.
+Type it in. Which app you are in changes what that does, and it matters:
 
-**If the chip read itself is genuinely wrong**, that is fixed on the website afterwards, not mid race.
-On `Raw data`, `Chip times`, find the read and `exclude` it or `correct…` it — or put the right time
-straight into `Splits`. Each is marked, keeps its reason, and can be undone. See
-the section on raw-data.
+- **In Podium PC and Podium Mobile** a typed time fills a gap and nothing more. If the chip gave a
+  time at that point, the chip keeps it — the typed one is stored and visible but not used. The chip
+  is the measurement: stamped by the box to the millisecond with nobody's reaction time in it.
+- **On the website** you can overrule a read. `Raw data > Splits`, find their row, and click the
+  cell for that point. `Use this time` means exactly that — this is the time at this point, whatever
+  was read there and whether or not anything was. `No crossing here` says they were never at that
+  point at all, which is how a wrong read is taken off without touching the read itself.
+
+See the section on add-a-time-by-hand.
+
+A time edited by hand is marked `hand` on the splits screen, keeps who did it and when, and `Undo`
+puts it back. Nothing you do here is one-way.
+
+## If the chip read itself is genuinely wrong
+
+Fixed on the website afterwards, not mid race. On `Raw data > Chip times`, find the read and
+`exclude` it or `correct…` it.
+
+The two screens are deliberately different things, and knowing which you are on saves an argument:
+
+- **`Chip times` is what the mats actually saw.** The reads themselves are never rewritten. An
+  exclusion or a correction is a mark laid over the read, with a reason, and `put back` undoes it.
+- **`Splits` is what the scoring made of them**, and that is editable in the way described above.
+
+Chip times are cleared after a window — 30 days on the server RFID Timing runs — so from that day
+`Splits` is all there is. That is why the editor lives there. See the section on raw-data.
+
+## It is wrong for everybody, not just them
+
+Stop and read the section on every-time-is-out-by-the-same before editing
+anything. A box clock or a gun fixes a whole race in one change; editing fifty crossings by hand
+fixes nothing and loses the trail.
+
+## While it is still being decided
+
+Mark them `Query` and their result stays off the public page until you settle it. See
+the section on settling-a-protest.
 
 
 ---
@@ -4071,10 +4269,33 @@ the section on raw-data.
 Two different faults look identical on the sheet. Which one it is depends on whether the times from
 your other mats agree.
 
+## The website tells you before you work it out
+
+Open `Events > your event > Results`. Above the table, Podium compares every box in the event
+against the server's own clock and says what it finds:
+
+- **"`0025A1` (Finish) is 5m 12s ahead of this server. Every time it contributed is out by that
+  much."** — a box whose clock is wrong by more than two minutes. The figure is how far out it
+  is; a box that is AHEAD of the server needs its correction the other way round.
+- **"`0025A1` (Split 1) has taken no reads in this event's window."** — a box that is standing on a
+  point and delivering nothing. That is a different page:
+  the section on box-connected-but-no-reads.
+- **"Every timing box agrees with this server's clock."** — nothing to do.
+- **"No timing points yet"** — no box is standing anywhere, so nothing can be scored at all.
+
+This sits beside the results rather than somewhere out of the way, because a box an hour out
+produces times that are wrong by an hour and look entirely reasonable on the page.
+
 ## Every mat is out by the same amount
 
 **The gun is wrong.** Correct the start time and score again. Nothing else needs touching, and no
 reads are affected.
+
+On the website the gun is the wave's: `Race setup > Wave starts`, then the wave's own time. In
+Podium PC it is the scoring box, then `Save`.
+
+A gun out by an hour or more is nearly always a wave time typed for the wrong day or the wrong hour.
+Check the date as well as the time.
 
 ## One mat is out and the others are right
 
@@ -4085,6 +4306,15 @@ You will usually spot it as something impossible: a runner reaching halfway afte
 
 Correct the box, not the point. See the section on correct-a-box-clock.
 
+## How to tell them apart in thirty seconds
+
+Pick one person who has times at several mats and read their crossings across the row:
+
+- **Every point out, in step** — the gun.
+- **One point out, the rest sensible** — that box.
+- **One point out for one person only** — not a clock at all. Read
+  the section on one-time-looks-wrong.
+
 ## Everybody is a few seconds fast
 
 **Check what your start point is doing.** If a mat at the start is named as a start point, Podium
@@ -4094,11 +4324,19 @@ they ran.
 
 That is a setup choice, not a fault. Leave it alone mid race.
 
+## Everybody in one wave is out, the rest are right
+
+That wave's gun. Waves each carry their own, which is the point of them: fix the one and the others
+are untouched. See the section on wave-starts.
+
 ## Do not fix this by editing times
 
 There is no need and it will cost you the audit trail. Both corrections above are applied when the
 results are worked out. The reads keep exactly what the box recorded, so a correction can be
 changed or removed and everything recalculates.
+
+Editing a hundred crossings by hand also throws away the one thing that makes the next race right:
+the box is still wrong, and the next race through it will be wrong too.
 
 
 ---
@@ -4110,23 +4348,82 @@ time. Only the split column is blank.
 
 ## Check
 
-Open the reads screen and look for that number at the split point. If there are no reads there,
-the mat missed them.
+Open the reads screen and look for that number at the split point. On the website that is the
+event's `Raw data` tab, `Chip times`, where you can filter on the point, the box, a race number or
+a chip code; in Podium PC it is the reads list; on the phone it is `Reads`.
+
+What you find tells you which of two different problems this is:
+
+- **No read at that point at all.** The mat missed them, or they went round it. Type the split in.
+- **A read is there but no split on the sheet.** The read exists and is not being counted. The
+  reasons for that are below, and typing a time in will not cure the cause.
+
+## A read is there and still no split
+
+- **The point is not the one the race is scored on.** A race names one split point, and a read at
+  `Split 2` does nothing for a race whose split is `Split 1`. Case and stray spaces do not matter —
+  `FINISH` and `finish ` are the same point as `Finish` — but the spelling has to be the same word.
+- **It happened before the gun.** A crossing earlier than the start time is never counted, at any
+  point. Chips are read while people mill about on the line, and a read from then would otherwise
+  become somebody's split or, worse, their finish.
+- **The chip was not theirs at that moment.** Chips are matched to a person as at the instant of
+  the read, so a chip handed on after the race, or issued to somebody else later in the day, gives
+  a read that belongs to whoever held it then.
+- **It is a UHF code whose base was never recorded.** Those are refused rather than guessed at,
+  because a guess puts another person's time on the line. See
+  the section on where-chip-codes-come-from.
 
 ## Fix
 
 Type the split in. It is the same as any other crossing: the number, the point name, and the time.
 See the section on add-a-time-by-hand.
 
-The point name has to match the one on the box card exactly, or it will match nothing.
+Two things are worth knowing before you do:
+
+- **A typed time never overrules a chip read.** Where both exist the chip wins, every time: it is
+  stamped by the box at the moment the transponder went past, with nobody's reaction time in it.
+  The typed one stays on file and stays visible, so nothing you enter is thrown away — but if the
+  split is wrong because the READ is wrong, typing over it changes nothing. Throw the read out
+  instead. See the section on one-time-looks-wrong.
+- **The number has to be in this race.** A time typed against 101 lands on the 101 in the race you
+  typed it into, and is ignored for the 101 in the other one. An event that hands the same numbers
+  out twice depends on this.
+
+## The first crossing is the one that counts
+
+A mat reads a chip several times as somebody runs over it, and again while they stand behind the
+line getting their breath back. The split is the **first** of those, not the last, so a crowd of
+reads at one point is normal and only the earliest is used.
+
+Repeat crossings are gated by the point's `Gap`, which is 120 seconds unless somebody changed it:
+inside that window a chip is still the same visit. On a lap mat the gap is what separates one lap
+from the next, so a short lap and a long gap lose laps. See the section on lap-racing.
+
+**A start point is the exception.** It takes the LAST read of the visit, not the first, because
+people stand on the start mat waiting and the moment that matters is the one they left it. Finish,
+split and lap points all take the first.
+
+On the website you can see this for yourself: every crossing on the results table is underlined with
+a dotted line, and clicking one shows the raw reads behind it — which read was `used`, which were
+before the gun, and which visit each belongs to.
 
 ## If the split is missing for everybody
 
 The mat is the problem. Read the section on box-connected-but-no-reads.
 
+If the reads are on the box but never reached you, nothing is lost — pull them off afterwards and
+the splits fill in. See the section on recover-missed-reads.
+
 ## If the split is later than the finish
 
 That box's clock is wrong, not the runner. Read the section on every-time-is-out-by-the-same.
+
+## If the split opens a dead zone
+
+Where the course has a stretch that is not raced, the split at the near side is what the deduction
+is measured from. Somebody the near mat missed has nothing to measure from, so **no time comes off
+them at all** and they keep their whole elapsed time. Typing the near-side split in is what fixes
+that, and it has to be typed at that point by name. See the section on timing-points.
 
 
 ---
@@ -4136,8 +4433,24 @@ That box's clock is wrong, not the runner. Read the section on every-time-is-out
 **Laps are counted as visits, not as reads.** A mat reads a chip six times a lap. Podium collapses
 anything arriving close together into one visit, so six reads a second apart are one lap.
 
-The setting that decides "close together" is the lap gap. It defaults to two minutes. On the website
-the same thing is the timing point's **gate** — see the section on timing-points.
+The setting that decides "close together" is the point's **`Gap`** — the number of seconds a chip
+must be away before coming back counts as another crossing. It is 120 seconds unless somebody
+changed it. On the website it is a column on `Race setup > Timing points` and a field in the point's
+own dialog. See the section on timing-points.
+
+## The website checks this for you
+
+Above the results on `Events > your event > Results`, Podium looks at every box and compares its gap
+against the shortest time a chip has actually taken to come back to it. If the gap is too long it
+says so, with the number to set:
+
+> `0025A1` carries 3 points (Lap, Finish, Split 1) and is set to collapse crossings within 120s —
+> but a chip has come back to it after 74s. Those two crossings count as one, so the later points get
+> nothing and the finish can go missing entirely. Set its gap below 74s.
+
+**Read that one first if it is showing.** Of the things that go wrong on this line it is the only
+one that destroys a result rather than skewing it: two crossings merged into one means the finish
+never appears, everybody scores as a DNF, and the race drops out of the published list altogether.
 
 ## Everybody has far too many laps
 
@@ -4151,6 +4464,27 @@ The gap is longer than a real lap, so two laps are being swallowed into one. Low
 **It must stay shorter than your fastest lap.** That is the whole rule. A gap long enough to
 swallow a lap will also drag the first lap into the start, which moves that rider's start time to
 when they came back round.
+
+A criterium where the leaders lap in 70 seconds needs a gap under 70, not the default 120. Set it
+from the fastest lap anybody will ride, not the average.
+
+## How a lap is actually counted
+
+Worth knowing, because it explains results that look inconsistent:
+
+- **The gap is measured against the previous read, not the previous counted lap.** A steady stream
+  of reads arriving just inside the gap is therefore one long visit rather than every second read
+  becoming a lap.
+- **A lap point takes the first read of each visit.** A finish or a split takes the first read of
+  the visit; a start takes the last.
+- **In a race run for a set time**, reads after the gun plus that time do not count. The last lap
+  is the last one completed inside the hour, not the one they were on when it ended.
+- **In a race run to a lap count**, counting stops at the target. Somebody who kept riding past it
+  did not finish twice, and their time is the lap that got them there.
+- **One mat can be both lap and finish.** That is an ordinary criterium layout and it is handled: a
+  point that is the lap and the finish does both jobs.
+
+See the section on lap-racing for setting a race up this way.
 
 ## One rider has an extra lap
 
@@ -4172,6 +4506,15 @@ the section on raw-data.
 
 If it is still being decided, mark the rider `Query` in the meantime — that keeps the result off the
 public page.
+
+## One rider is a lap short
+
+Usually the opposite of the above: the mat missed one pass. The reads screen settles it in a few
+seconds — if there is no read for that lap, nothing has been miscounted and a crossing can be typed
+in at the lap point. See the section on add-a-time-by-hand.
+
+If several riders are a lap short at the same point in the race, that is the mat or its link, not
+the counting. See the section on recover-missed-reads.
 
 
 ---
@@ -4274,30 +4617,63 @@ can have the lot pulled off afterwards. See the section on recover-missed-reads.
 running.
 
 The box's row shows which. If it is not collecting, start it — `Start` in Podium PC with the row
-selected, `START` in Podium Mobile.
+selected, `START` in Podium Mobile. Podium asks the box roughly every two seconds whether it is
+reading, so the row is what the box says about itself rather than what was last asked of it.
 
 ## It says it is reading and still nothing arrives
 
-1. **Is anything crossing it?** Walk a transponder over the mat and watch the reads screen.
+Work down this list in order. Each one is cheap to check and rules out the one below it.
+
+1. **Is anything crossing it?** Walk a transponder over the mat and watch the reads screen. This is
+   the only test that proves the whole chain in one go, and it takes ten seconds.
 2. **Is the antenna connected?** A reader with nothing plugged in reads nothing and reports no
-   fault.
+   fault. Check both ends of every lead, not just the box end.
 3. **Is it the right kind of transponder for that box?** A box set up for one will not read the
-   other.
+   other. UHF stickers and low-frequency chips are different hardware, not different settings.
+4. **Is the mat where it can see them?** A mat too far from the line, lying on wet ground or folded
+   back on itself reads a fraction of the field, and an antenna aimed at a steel fence reads worse
+   than one aimed at nothing. See the section on where-to-put-the-mat.
+5. **Is the chip where it can be seen?** A transponder in a pocket, under a timing belt pulled
+   round to the back, or taped to a frame against the ground is a chip the mat has to work hard for.
+   See the section on where-the-chip-goes.
 
 ## Reads are arriving but not appearing in the results
 
-The point is not named, or it is named differently from the finish you told Podium to score. The
-name has to match exactly. Read the section on nothing-scores-at-all.
+The reads screen is the truth about the mat. If reads are there and the sheet is still empty, the
+mat is fine and something about the race's setup is not.
+
+- **The point is not the one this race is scored on.** The race names a finish, and a read at any
+  other point is not a finish. Case and stray spaces do not matter — `FINISH`, `finish ` and
+  `Finish` are one point — but the spelling has to be the same word, so `Finish line` is a
+  different point from `Finish`.
+- **The reads are before the gun.** A crossing earlier than the start time is never counted. If the
+  gun is set to the wrong day or the wrong hour, every read is "before the gun" and the whole race
+  scores nothing.
+- **The chips are not matched to anybody.** A read from a chip nobody was given belongs to no
+  entrant. At a finish those are counted for you as unmatched reads, which is the usual sign that
+  the chips went out without being recorded against the people holding them.
+- **The point is not named at all.** A read that arrived with no point on it means nothing to the
+  scorer. Read the section on nothing-scores-at-all.
 
 ## It stopped rather than never started
 
 Read the section on reads-stopped-during-a-race.
 
-## A reader will stop itself
+## A reader runs until it is told to stop
 
-A box left reading stops on its own after two and a half minutes. That is deliberate and it is not
-a fault: a UHF reader transmits the whole time it is on. If you need it running for a race, it has
-to be started for the race.
+**There is no time limit on a reader and nothing stops one part way through a race.** If you have
+read otherwise in an older copy of this help, that limit was taken out in September 2026 and Podium
+PC never had it.
+
+That cuts both ways, and the other side of it matters on a long day:
+
+- **A reader left running keeps transmitting.** A UHF reader transmits the whole time it is on,
+  which costs battery and puts a transmitter on the air for no reason. Stop a box when the race
+  through it is over.
+- **Switching a box off stops its reader first.** Podium does that for you rather than leaving a
+  reader transmitting into a box nobody is watching.
+- **A box that stopped by itself is a fault.** Power, battery, or somebody pressing a button. Go
+  looking for the reason rather than starting it again and hoping.
 
 
 ---
@@ -4309,19 +4685,65 @@ did not reach you is still on it and can be pulled off afterwards.
 
 Deal with the link first and the missing reads second.
 
+## First, which of the two has happened
+
+They look the same on a screen that has gone quiet, and they are not the same problem:
+
+- **The link dropped.** The box is still reading and still writing to its own log; you simply are
+  not seeing it. Nothing is being lost.
+- **The reader stopped.** The box is there, the link is up, and it is not collecting.
+
+The box's row says which. In Podium PC it is the box list on the `Boxes` tab; in Podium Mobile it
+is the slot's line. The row carries whether it is collecting and when its last read arrived, and
+Podium asks the box roughly every two seconds, so the row is current rather than remembered.
+
+## Nothing stops a reader on a timer
+
+**A reader runs until it is told to stop.** There is no time limit, no countdown and nothing that
+stops a box part way through a field.
+
+Podium Mobile used to stop one after two and a half minutes and that was removed in September 2026
+for exactly the reason you are reading this page — a race is longer than that, and a reader that
+stopped itself mid-field lost the reads it was put there to take. Podium PC never did it at all.
+
+So a box that was reading and is now not reading **stopped for a reason**: it lost power, somebody
+pressed stop, or it was switched off. Treat it as a fault to find, not as normal behaviour.
+
 ## Get it back
 
-1. Wait. Both apps keep looking on their own, so a box that dropped is picked up again and
-   reconnects without anybody pressing anything.
-2. If it does not come back, read the section on box-will-not-connect.
-3. If the box stopped reading rather than the link dropping, start it again — `Start` in Podium PC,
-   `START` in Podium Mobile. A reader stops itself after two and a half minutes.
+1. **Wait a few seconds.** Both apps keep looking on their own, so a box that dropped is picked up
+   again and reconnects without anybody pressing anything.
+2. **Look at the box itself.** Power and battery first: a flat battery is the commonest cause of a
+   box that was fine and then was not. See the section on weather-and-batteries.
+3. If the link will not come back, read the section on box-will-not-connect.
+4. If the box stopped reading rather than the link dropping, start it again — `Start` in Podium PC
+   with the row selected, `START` in Podium Mobile.
+
+## A start or a stop that looks ignored
+
+**Starting and stopping are requests, not switches.** The box accepts a stop only while it is
+actually reading, so a stop pressed a second after a start can be ignored by the box and the row
+will still say it is collecting. This is not the app failing to send it: Podium keeps asking, and
+keeps asking while chip reads are still arriving, until the box says it has stopped.
+
+Give a press a few seconds and watch the row rather than pressing again.
 
 ## Then fill the gap
 
 Once it is back, pull the reads it took while it was away. See the section on recover-missed-reads.
 
-Do this before you publish anything. Reads recovered afterwards will change positions.
+Do this before you publish anything. Reads recovered afterwards will change positions, and anybody
+who already saw the results will have seen the wrong ones.
+
+## What a dropped link does not do
+
+It is worth knowing what you do **not** have to worry about while you sort it out:
+
+- It does not stop the box reading.
+- It does not lose reads. The log on the box is the record, and the copy you see is a copy.
+- It does not touch the box's clock, so the times recovered afterwards are as accurate as the ones
+  that arrived live.
+- It does not affect any other box. The others carry on.
 
 ## If it keeps dropping
 
@@ -4349,24 +4771,54 @@ is signal.
 
 ## It says it is sending and the site is still empty
 
+Work down these in order. The first three are the common ones.
+
 1. **Has somebody unticked `public`?** A race is public from the start, so a hidden one was hidden on
    purpose. On the `Results` tab, tick `public` and press `Save`.
 2. **Are you looking at the right event?** Check the name, not the bookmark.
 3. **Has anybody finished?** A race with no finishers is not listed.
+4. **Is the event itself public?** An event can be kept off the club's public pages as a whole, which
+   hides every race in it however they are each set. See the section on your-public-pages.
+5. **Is the club's public page switched on at all?** A club with no public name has nothing to
+   publish under. See the section on your-club.
 
 ## The site is behind what is here
 
 Reads go up in order and a morning offline takes a while to clear. The backlog figure tells you how
 far behind you are.
 
+Leave it alone while it clears. Sending the same morning twice does not make it faster, and nothing
+is being lost in the meantime.
+
 ## Times on the site do not match the ones here
 
 You have a correction on this machine that has not been sent yet. Both clock corrections and times
 taken by hand go up with the reads. Let the send finish, then look again.
 
+If they still differ after the backlog is zero, the two are not being scored from the same thing:
+
+- **A read excluded on the website** is excluded there and not on the device, so the device's own
+  sheet still counts it.
+- **A gun or a wave changed on the website** is the server's, and the apps hold their own.
+- **The website scores on the server**, from everything it has, which includes reads from boxes your
+  phone never saw. That is usually why the site has somebody the phone does not.
+
+The website is the published answer. Where they disagree after everything has arrived, that is the
+one to settle on and the device is the working copy.
+
 ## Before you pack up
 
 Wait for the backlog to reach zero. A phone in a bag is a phone that has not sent anything.
+
+Two minutes on site beats an evening of wondering: check the number is zero, check the published
+results look like the race you just ran, and only then start pulling up mats.
+
+## Nothing is going up at all, from anywhere
+
+If no box, no phone and no PC can reach the server, check whether the site itself is up — load the
+club's public page on a phone with its own signal. If that loads and the sync still will not, the
+problem is this device's connection. If nothing loads at all, see
+the section on ask-for-help.
 
 
 ---
@@ -4442,11 +4894,26 @@ you pack up.
 is applied when the results are worked out, so it can be changed or removed and everything
 recalculates.
 
+## How you usually find out
+
+Three ways, in the order they tend to happen:
+
+1. **Something impossible on the sheet** — a runner reaching halfway after they finished.
+2. **The check above the results on the website**, which compares every box against the server's
+   clock and names any that is more than two minutes out. See
+   the section on every-time-is-out-by-the-same.
+3. **The box itself**, if you look at it on the `Boxes` screen while you know the real time.
+
 ## Work out the number
 
 Read the wrong clock, then a right one. The difference is what you enter.
 
 **Plus if the box was slow.** A box reading 09:58 when the time was 10:00 gets `2:00`.
+
+**Minus if the box was fast.** A box reading 10:02 at 10:00 gets `-2:00`. The website's clock check
+reports a fast box as *ahead of this server*, so a box reported 5 minutes ahead gets `-5:00`.
+
+Either `h:mm:ss` or a plain number of seconds. Blank or zero removes it.
 
 ## Enter it
 
@@ -4458,12 +4925,25 @@ Read the wrong clock, then a right one. The difference is what you enter.
 time from GPS, and setting it from the PC overwrites that, so on a box with a fix it makes things
 worse. Correcting the box here changes nothing on the box at all.
 
-Either `h:mm:ss` or a plain number of seconds. Blank or zero removes it.
+## What the correction is, exactly
+
+- **One per box.** Setting a new one replaces the old one rather than adding to it, so you can keep
+  adjusting until the sheet looks right without having to work out what is already applied.
+- **A day either way at most.** Anything larger is refused: a clock wrong by more than a day is a
+  date typed wrong, and the fix for that is not a correction.
+- **It carries a note.** Say why — "no GPS fix all morning", "set by hand, an hour out" — and who
+  applied it and when is kept with it. The next person to look at the race can see what was done to
+  it and decide whether they agree.
+- **It applies to every read that box took**, in every race of the event, which is what you want: a
+  clock that was wrong was wrong for all of them.
 
 ## It belongs to the box
 
 Not to the timing point. Two boxes can cover one line and only one of them may be wrong, and a box
-moved to another mat is still wrong by the same amount.
+moved to another mat is still wrong by the same amount. The clock belongs to the hardware.
+
+So if you move a box between races, the correction follows it — and if you swap in a different box
+part way through, that one needs its own.
 
 ## Check it worked
 
@@ -4473,7 +4953,18 @@ still reaches halfway after they finished, you have corrected the wrong box or t
 ## It reaches the website too
 
 The correction is sent to the timing server, so the published results are worked out the same way.
-Let it send before you pack up, or the site will publish times you know are wrong.
+Let it send before you pack up, or the site will publish times you know are wrong. See
+the section on results-not-reaching-the-server.
+
+## Stop it happening again
+
+A box gets its clock from GPS, so the fix is almost always about the sky rather than about Podium:
+
+- Switch a box on outside, not inside a shed or a car boot, and give it a minute before the race.
+- A box that lives in a flight case between events comes out with no recent fix. The first one of
+  the day is the one to watch.
+- If a box never gets a fix at all, it is a hardware problem to deal with between events. Note the
+  correction, time the race, and raise it afterwards. See the section on ask-for-help.
 
 
 ---
