@@ -340,6 +340,12 @@ They can, themselves, on `/my-entry` with their reference and their surname — 
 gender, email, phone, club and emergency contact. Their number, races, chip and payment still go
 through you, and it closes once the event starts. See the section on online-entry.
 
+**Can I see what an entrant changed about themselves?**
+Yes. `Race setup` > `Changes entrants made`, the panel just below the entrant list: one line per
+correction, with what the detail was as well as what it became, and the ones that can move a
+category marked. It is not there at all until somebody has changed something. See
+the section on online-entry.
+
 **How long are the raw chip reads kept?**
 **30 days from the read, on podium.rfidtiming.com.** After that the race is scored from the splits
 already worked out and stored, and editing a split is the only way left to change a result — the
@@ -2233,9 +2239,24 @@ be changed here any more" and have to speak to you.
 **Every change is recorded with what it was before**, which is the point of letting them do it at all
 — a date of birth that moved somebody out of their category is not a silent edit.
 
-**There is no screen for that history yet.** The record is kept and can be read out of the server, but
-nothing in the website shows it to you today. If you need to know what a detail was before somebody
-changed it, ask — see the section on ask-for-help.
+**It is on `Race setup`, under `Changes entrants made`.** Open the event and scroll past the entrant
+list: the panel sits directly below it. One line per correction, newest first, with who made it, what
+the detail was, what it became, and the address it came from.
+
+**The ones marked `category` are the ones to look at.** A date of birth, a gender or a name can move
+which group somebody is scored in. A phone number cannot. The mark is on the row, so a list of twenty
+is still one glance.
+
+**The panel is not there at all until somebody has changed something**, which on most events is
+never. If you go looking for it and cannot find it, that is the answer: nobody has corrected
+anything.
+
+**The list stands still while you read it.** It is drawn when you open the event rather than redrawn
+under you every few seconds; `check again`, beside the heading, asks for anything since.
+
+**Nothing on that list can have touched a number, a race, a chip or a payment.** Their page cannot
+reach any of those, so what you are reading is corrections somebody made to their own details and
+nothing else.
 
 ### Entering another race from it
 

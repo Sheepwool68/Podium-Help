@@ -249,9 +249,24 @@ be changed here any more" and have to speak to you.
 **Every change is recorded with what it was before**, which is the point of letting them do it at all
 — a date of birth that moved somebody out of their category is not a silent edit.
 
-**There is no screen for that history yet.** The record is kept and can be read out of the server, but
-nothing in the website shows it to you today. If you need to know what a detail was before somebody
-changed it, ask — see [ask-for-help.md](ask-for-help.md).
+**It is on `Race setup`, under `Changes entrants made`.** Open the event and scroll past the entrant
+list: the panel sits directly below it. One line per correction, newest first, with who made it, what
+the detail was, what it became, and the address it came from.
+
+**The ones marked `category` are the ones to look at.** A date of birth, a gender or a name can move
+which group somebody is scored in. A phone number cannot. The mark is on the row, so a list of twenty
+is still one glance.
+
+**The panel is not there at all until somebody has changed something**, which on most events is
+never. If you go looking for it and cannot find it, that is the answer: nobody has corrected
+anything.
+
+**The list stands still while you read it.** It is drawn when you open the event rather than redrawn
+under you every few seconds; `check again`, beside the heading, asks for anything since.
+
+**Nothing on that list can have touched a number, a race, a chip or a payment.** Their page cannot
+reach any of those, so what you are reading is corrections somebody made to their own details and
+nothing else.
 
 ### Entering another race from it
 

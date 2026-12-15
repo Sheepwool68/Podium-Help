@@ -123,7 +123,7 @@ list of things Podium deliberately will not do, and most "can it..." questions a
 | Set up age bands, grades or divisions | [categories.md](categories.md) |
 | Add entrants, import a list, hand out numbers or chips | [entrants-and-numbers.md](entrants-and-numbers.md) |
 | Ask where chip codes come from, what one looks like, or how to get them in | [where-chip-codes-come-from.md](where-chip-codes-come-from.md) |
-| Open entries to the public, or answer an entrant about their own entry | [online-entry.md](online-entry.md) |
+| Open entries to the public, answer an entrant about their own entry, or see what they changed | [online-entry.md](online-entry.md) |
 | Set entry fees, or get paid | [prices-and-payment.md](prices-and-payment.md) |
 | Publish results, set a status, award series points | [publish-results.md](publish-results.md) |
 | Run a tour, or a weekend of stages that add up to one result | [stage-racing.md](stage-racing.md) |
