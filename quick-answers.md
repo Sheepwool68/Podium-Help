@@ -270,3 +270,22 @@ already worked out and stored, and editing a split is the only way left to chang
 results themselves are kept. **Settle a protest inside the 30 days.** A club on its own timing
 server may have a different window or none; `Chip times` on the `Raw data` tab says which applies.
 See [raw-data.md](raw-data.md).
+
+**Somebody wants their entry fee back. Where is the refund button?**
+There isn't one, and there won't be. Entry fees are charged on the club's own Stripe account and
+never pass through us, so the refund is made by signing in at Stripe. Podium is told only about
+payments succeeding and failing, so the entrant will still read `paid` afterwards, for ever.
+See [a-refund-or-a-transfer.md](a-refund-or-a-transfer.md).
+
+**I refunded somebody. Do I need to do anything in Podium?**
+Yes, if they are not racing: open their name in the `Entrants` card and press `Withdraw from event`.
+A refund does not withdraw anybody, and withdrawing anybody does not refund them. The entry stays
+reading `paid` either way, which is why both halves have to be done deliberately.
+See [a-refund-or-a-transfer.md](a-refund-or-a-transfer.md).
+
+**Can somebody give their place to a friend?**
+Yes — change the person on the entry rather than refunding and re-entering. Open their name, put the
+new details in over the old, `Save`. The race, number, chip and payment stay, so there is nothing to
+refund and nothing to charge; the category follows the new date of birth on its own, but nothing
+re-prices the entry if the two fall under different prices. Every field changed is recorded under
+`Changes to entrant details`. See [a-refund-or-a-transfer.md](a-refund-or-a-transfer.md).

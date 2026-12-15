@@ -287,6 +287,12 @@ looser for being entered this way.
 to find their purchase, not their entry. It is the same page either way, looked up by the email the
 order went to.
 
+### What they cannot do from it
+
+They cannot cancel, cannot ask for a refund, and cannot hand their place to anybody. Those reach
+the club as an email, and what the club does about them is on
+[a-refund-or-a-transfer.md](a-refund-or-a-transfer.md).
+
 ### It is not indexed
 
 `/my-entry` is kept out of search engines, as `/enter` is, because it handles somebody's own details.

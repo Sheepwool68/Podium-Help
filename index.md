@@ -125,6 +125,7 @@ list of things Podium deliberately will not do, and most "can it..." questions a
 | Ask where chip codes come from, what one looks like, or how to get them in | [where-chip-codes-come-from.md](where-chip-codes-come-from.md) |
 | Open entries to the public, answer an entrant about their own entry, or see what was changed | [online-entry.md](online-entry.md) |
 | Set entry fees, or get paid | [prices-and-payment.md](prices-and-payment.md) |
+| Give an entry fee back, or let somebody hand their place to a friend | [a-refund-or-a-transfer.md](a-refund-or-a-transfer.md) |
 | Publish results, set a status, award series points | [publish-results.md](publish-results.md) |
 | Run a tour, or a weekend of stages that add up to one result | [stage-racing.md](stage-racing.md) |
 | Hand out a season page, or take an event off the public site | [your-public-pages.md](your-public-pages.md) |

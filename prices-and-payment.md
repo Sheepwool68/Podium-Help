@@ -135,3 +135,18 @@ Money has to stay answerable to something, so Podium refuses to delete anything 
 **Withdraw them instead.** It records that they are not racing and keeps the entry, the number and
 the payment together, so the club can still answer what it took the money for. See
 [entrants-and-numbers.md](entrants-and-numbers.md).
+
+## Somebody wants their money back
+
+There is no refund button in Podium and there is not going to be one, because the money was never
+ours: it was charged on the club's own payment account and landed in the club's own balance.
+**Refunds are made by signing in at Stripe.**
+
+Podium is not told when one happens. It listens for a payment succeeding and a payment failing, and
+a refund is neither — so the entrant goes on reading `paid`, the taken figure goes on including the
+money, and nothing will ever say otherwise. Refunding and withdrawing are two separate acts in two
+different places, and doing one never does the other.
+
+The same page covers handing a place to a friend, which Podium does do: change the person on the
+entry and the race, number, chip and payment all stay put.
+See [a-refund-or-a-transfer.md](a-refund-or-a-transfer.md).

@@ -19,7 +19,7 @@ out=everything.md
 order="quick-answers.md what-the-words-mean.md the-three-apps.md signing-in.md your-club.md \
 set-up-an-event.md timing-points.md wave-starts.md \
 categories.md entrants-and-numbers.md where-chip-codes-come-from.md \
-online-entry.md prices-and-payment.md stage-racing.md \
+online-entry.md prices-and-payment.md a-refund-or-a-transfer.md stage-racing.md \
 publish-results.md your-public-pages.md raw-data.md claim-a-box.md command-a-box.md podium-pc.md \
 podium-mobile.md before-the-event.md where-to-put-the-mat.md where-the-chip-goes.md \
 running-a-start.md running-a-finish.md lap-racing.md weather-and-batteries.md \
