@@ -249,9 +249,15 @@ be changed here any more" and have to speak to you.
 **Every change is recorded with what it was before**, which is the point of letting them do it at all
 — a date of birth that moved somebody out of their category is not a silent edit.
 
-**It is on `Race setup`, under `Changes entrants made`.** Open the event and scroll past the entrant
-list: the panel sits directly below it. One line per correction, newest first, with who made it, what
-the detail was, what it became, and the address it came from.
+**It is on `Race setup`, under `Changes to entrant details`.** Open the event and scroll past the
+entrant list: the panel sits directly below it. One line per correction, newest first, with what the
+detail was, what it became, and who made it.
+
+**It covers both doors.** A correction an entrant made on their own page and one you made for them
+on yours are both in the list, and the `By` column says which: `the entrant`, with the address they
+came from, or `the club`, with the login that typed it. Until December 2026 only the entrant's side
+was recorded, which was the wrong way round — their page reaches nine details on one entry, and
+yours reaches every entry you have.
 
 **The ones marked `category` are the ones to look at.** A date of birth, a gender or a name can move
 which group somebody is scored in. A phone number cannot. The mark is on the row, so a list of twenty
@@ -264,9 +270,9 @@ anything.
 **The list stands still while you read it.** It is drawn when you open the event rather than redrawn
 under you every few seconds; `check again`, beside the heading, asks for anything since.
 
-**Nothing on that list can have touched a number, a race, a chip or a payment.** Their page cannot
-reach any of those, so what you are reading is corrections somebody made to their own details and
-nothing else.
+**Nothing on that list is a number, a race, a chip or a payment.** Their page cannot reach any of
+those, and a change you make to one is not recorded either — the list is corrections to a
+person's own details and nothing else.
 
 ### Entering another race from it
 

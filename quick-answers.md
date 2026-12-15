@@ -258,11 +258,11 @@ They can, themselves, on `/my-entry` with their reference and their surname — 
 gender, email, phone, club and emergency contact. Their number, races, chip and payment still go
 through you, and it closes once the event starts. See [online-entry.md](online-entry.md).
 
-**Can I see what an entrant changed about themselves?**
-Yes. `Race setup` > `Changes entrants made`, the panel just below the entrant list: one line per
-correction, with what the detail was as well as what it became, and the ones that can move a
-category marked. It is not there at all until somebody has changed something. See
-[online-entry.md](online-entry.md).
+**Can I see what was changed about an entrant?**
+Yes. `Race setup` > `Changes to entrant details`, the panel just below the entrant list: one line
+per correction, with what the detail was as well as what it became, and the ones that can move a
+category marked. Corrections entrants made themselves and ones you made for them both appear. It is
+not there at all until something has been corrected. See [online-entry.md](online-entry.md).
 
 **How long are the raw chip reads kept?**
 **30 days from the read, on podium.rfidtiming.com.** After that the race is scored from the splits
