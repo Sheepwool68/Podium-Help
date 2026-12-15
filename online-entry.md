@@ -79,11 +79,89 @@ running to the end of that event. See [prices-and-payment.md](prices-and-payment
 
 ## A finish time by text
 
-An entrant can tick a box on the form to be **texted their finish time once, when it settles**.
-It comes out of the platform fee, so neither the club nor the entrant pays for it.
+An entrant can tick a box on the form to be **texted their finish time once, when it settles**. It
+comes out of the platform fee, so neither the club nor the entrant pays for it, and there is nothing
+on your invoice for it.
 
-**A free entry is not texted** — there is no fee to take it from — and nor is anybody who did not
-tick the box.
+What arrives reads like this:
+
+> Congratulations Sam on finishing the Twilight 5km today in 21:43. Your results are
+> https://podium.rfidtiming.com/results?event=412
+
+**The time is in the message itself, not only behind the link**, because that is the thing somebody
+wants in the first two seconds. A text they have to open a browser to get any value from is a worse
+text.
+
+**One text, 160 characters, and what gives way if it is too long.** The 161st character costs as much
+as the first, so a long event name is shortened with an ellipsis before anything else goes. The name,
+the time and the link survive that: between them they are the message.
+
+**"today" only when it was today**, judged by the wall clock at the venue rather than the server's.
+A result texted the following morning says "on finishing the Twilight 5km in 21:43" and claims no
+date at all.
+
+### Who gets one, and who does not
+
+Every one of these has to be true. They are the commonest reasons a club is asked why somebody got
+nothing.
+
+| | |
+|---|---|
+| **They ticked the box** | It is on the entry form, ticked by default, and they can untick it |
+| **The entry was paid for** | A card payment that reached `paid` |
+| **There is a mobile number on the entry** | And it has to be a mobile — see below |
+| **They are not withdrawn** | |
+| **They have a finished result with a time** | A DNF, DNS, DQ or query is never texted |
+
+**Anybody not entered through the public form gets nothing, and nobody has to remember that.** An
+entrant from a spreadsheet import, a legacy import or the desk was never asked the question, so the
+answer is recorded as no rather than assumed. The only way it becomes yes is somebody leaving a
+ticked box ticked on the form.
+
+**A free entry is not texted** — there is no fee to take it from. The exception is worth knowing:
+somebody whose entry is free on a 100% discount code **but who bought a shirt on the same order** has
+a paid order, so their entries do become owed a text. Nobody decided that deliberately; it is what
+selling kit alongside entries does.
+
+**One text per person per race.** Somebody in two races at one meeting gets two, because each has its
+own finish. The database refuses the second send for the same race, so a race being rescored every
+few seconds while it is on cannot text the field again.
+
+### Landlines, and numbers typed any way at all
+
+The phone field is free text and holds every spelling there is — `0412 345 678`, `+61 412 345 678`,
+`61412345678`, and `412345678` from a spreadsheet that ate the leading zero. All of them are
+understood.
+
+**A landline is refused rather than tried.** A text to an Australian fixed line is accepted by the
+gateway, billed, and delivered nowhere, so it is not attempted at all. It costs the entrant nothing —
+they still have the website.
+
+**An overseas mobile is passed through**, because a New Zealander at an Australian event happens at
+every race near enough to fly to. It costs more to send than a local one.
+
+### When it goes, and what happens if it fails
+
+**Within about five seconds of the result settling.** It is a background job, not part of scoring: if
+it never ran, every result would be identical and nobody's phone would ring. A thousand-entrant
+finish clears steadily over a couple of minutes rather than all at once.
+
+**Three attempts.** A message the gateway refuses is tried again two minutes later. One handed over
+with no answer at all waits fifteen minutes before anything touches it, because that is the only case
+that could text somebody twice.
+
+**A number corrected after the fact is tried again.** If a text was skipped because the number was
+not dialable and somebody then fixes it on the entry, the text is owed again.
+
+### It is a server setting, not a club one
+
+The gateway, the key and the sender name belong to RFID Timing and are set once for the whole server.
+**A club cannot turn texts on or off for an event** — the tick box on the entry form is the only
+control, and it belongs to the entrant.
+
+Worth knowing if you are asked why a whole weekend got none: where no gateway is named, nothing is
+sent **and nobody is marked as sent either**, so naming one afterwards texts every finisher still
+owed. That is a thing to know before it happens rather than after.
 
 ## Your club's logo on the form
 
@@ -118,14 +196,80 @@ See [prices-and-payment.md](prices-and-payment.md).
 **A club that opens entries for a priced race with no way to be paid has a form that takes entries
 nobody can pay for**, and finds out from an entrant. Check both before you publish the link.
 
-## Somebody wants to change their entry
+## The entrant's own page
 
-Entrants can look their own entry up and correct their details without signing in. They need their
-surname and the reference they were given when they entered.
+`/my-entry` is where somebody finds their own entry back, and it takes a good deal of the desk's
+work away before race day. **No account and no password**: they handed over their details to enter a
+race, not to join anything.
 
-**Where what they bought was a membership or kit rather than a race, the link says so** — it offers
+**They are identified by their reference and their surname, and neither is enough alone.** The
+reference is on the confirmation email. Fifteen wrong guesses from one place in a quarter of an hour
+and it stops answering that place at all.
+
+**It shows one person their own entry and nothing around them** — no other competitor, no field size,
+no list.
+
+### What they see
+
+- Their **race number**, big, and the races they are in
+- Their **results**, once published, with their splits
+- **What you hold**: reference, date of birth, gender, email, phone, emergency contact
+- Whether the **entry fee is paid**
+- Anything still outstanding, and **a notice if the entry has been withdrawn**
+
+### What they can correct themselves
+
+`Correct these details` opens nine fields:
+
+| | | |
+|---|---|---|
+| First name | Surname | Date of birth |
+| Gender | Email | Phone |
+| Club or team | Emergency contact | Their phone |
+
+**Date of birth is the one worth having them check**, and the page says so — it is what decides the
+age category they are scored in.
+
+**Everything else goes through you.** Their number, their races, their chip and their payment are not
+on that list, by design: a code on a confirmation email should not be able to move somebody into
+another race.
+
+**A surname is still proved with the old one.** Somebody correcting a misspelt surname is looked up
+under the surname on file, so changing it does not lock them out of their own entry mid-edit.
+
+**Nothing may be blanked.** A surname and a date of birth are refused if emptied; a gender has to be
+one of the options your club offers, which is why the list on that page is your list and not a fixed
+one.
+
+**It closes when the event starts.** After that they get "This event has started, so details cannot
+be changed here any more" and have to speak to you.
+
+### What you see of it
+
+**Every change is recorded with what it was before**, which is the point of letting them do it at all
+— a date of birth that moved somebody out of their category is not a silent edit.
+
+**There is no screen for that history yet.** The record is kept and can be read out of the server, but
+nothing in the website shows it to you today. If you need to know what a detail was before somebody
+changed it, ask — see [ask-for-help.md](ask-for-help.md).
+
+### Entering another race from it
+
+`Enter another race` is on the same page, and it saves somebody typing it all out again. **It goes
+through the ordinary entry form underneath**, so the entry window, the cap, the duplicate check and
+the fee all apply exactly as they would to somebody entering from scratch. Nothing is cheaper or
+looser for being entered this way.
+
+### Memberships and kit
+
+**Where what they bought was a membership or kit rather than a race, the page says so** — it offers
 to find their purchase, not their entry. It is the same page either way, looked up by the email the
 order went to.
+
+### It is not indexed
+
+`/my-entry` is kept out of search engines, as `/enter` is, because it handles somebody's own details.
+Hand the address out; do not expect it to be found.
 
 ## Entries taken at the desk
 

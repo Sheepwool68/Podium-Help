@@ -113,6 +113,7 @@ list of things Podium deliberately will not do, and most "can it..." questions a
 |---|---|
 | Ask what a word means — chip code, crossing, gap, wave, gun time | [what-the-words-mean.md](what-the-words-mean.md) |
 | Know which of the three apps does a thing | [the-three-apps.md](the-three-apps.md) |
+| Sign in, reset a forgotten password, or get a new club's login working | [signing-in.md](signing-in.md) |
 | Set what belongs to the club — members, waiver, discount codes, kit, the entry form's questions | [your-club.md](your-club.md) |
 | Find their way round Podium PC | [podium-pc.md](podium-pc.md) |
 | Find their way round Podium Mobile | [podium-mobile.md](podium-mobile.md) |
@@ -122,12 +123,12 @@ list of things Podium deliberately will not do, and most "can it..." questions a
 | Set up age bands, grades or divisions | [categories.md](categories.md) |
 | Add entrants, import a list, hand out numbers or chips | [entrants-and-numbers.md](entrants-and-numbers.md) |
 | Ask where chip codes come from, what one looks like, or how to get them in | [where-chip-codes-come-from.md](where-chip-codes-come-from.md) |
-| Open entries to the public | [online-entry.md](online-entry.md) |
+| Open entries to the public, or answer an entrant about their own entry | [online-entry.md](online-entry.md) |
 | Set entry fees, or get paid | [prices-and-payment.md](prices-and-payment.md) |
 | Publish results, set a status, award series points | [publish-results.md](publish-results.md) |
 | Run a tour, or a weekend of stages that add up to one result | [stage-racing.md](stage-racing.md) |
 | Hand out a season page, or take an event off the public site | [your-public-pages.md](your-public-pages.md) |
-| Claim, release or name a box | [claim-a-box.md](claim-a-box.md) |
+| Claim, release or name a box, or find one on a map | [claim-a-box.md](claim-a-box.md) |
 | Start, stop or configure a box from the website | [command-a-box.md](command-a-box.md) |
 | Go back to the reads themselves, or settle a protest | [raw-data.md](raw-data.md) |
 | Report a problem to RFID Timing, or ask for something to be built | [ask-for-help.md](ask-for-help.md) |

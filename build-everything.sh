@@ -16,7 +16,7 @@
 set -e
 out=everything.md
 
-order="quick-answers.md what-the-words-mean.md the-three-apps.md your-club.md \
+order="quick-answers.md what-the-words-mean.md the-three-apps.md signing-in.md your-club.md \
 set-up-an-event.md timing-points.md wave-starts.md \
 categories.md entrants-and-numbers.md where-chip-codes-come-from.md \
 online-entry.md prices-and-payment.md stage-racing.md \

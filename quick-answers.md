@@ -223,6 +223,41 @@ Two of them, yes: the entry form's questions and your discount codes. Ask on the
 will never ask for your password, and nothing we can save there is anything the club could not have
 saved itself. See [ask-for-help.md](ask-for-help.md).
 
+**We have forgotten our password.**
+Use the reset link on the sign-in page and put in **the address on the account**. The link lasts an
+hour and works once, and asking again kills the earlier one, so only the newest mail works. The page
+says a link is on its way whether or not there is an account at that address — it cannot confirm you
+have the right address. See [signing-in.md](signing-in.md).
+
+**We registered and it will not let us sign in.**
+**Payment is the gate.** Registering writes down what you typed and posts a link; following it makes
+the account, and the account cannot sign in until the licence is paid. When the invoice is paid the
+server lets you in by itself, within seconds. A refusal from this looks exactly like a wrong
+password, and in this state a password reset sends nothing either. See
+[signing-in.md](signing-in.md).
+
+**Can I give a helper their own login?**
+No. There is one login per club, no second user and no role below the club's own. To hand the phone
+to a helper for times, use `By hand` on Podium Mobile, which has its own PIN. See
+[add-a-time-by-hand.md](add-a-time-by-hand.md).
+
+**Where are my boxes? Can I see them on a map?**
+`Map`, in the bar above the grid on `RFID Boxes`. Green is heard from now, red is the last place it
+said it was, and clicking a dot gives both ages — when it was last heard from, and when it last knew
+where it was. A box with no dot has either never sent a position or been dark longer than seven days.
+See [claim-a-box.md](claim-a-box.md).
+
+**Does an entrant get their time by text?**
+Where they ticked the box on the entry form, paid, and gave a mobile: once, within about five seconds
+of the result settling, free to you and to them. Anybody imported from a spreadsheet or entered at
+the desk was never asked and gets nothing. A landline is refused rather than tried. See
+[online-entry.md](online-entry.md).
+
+**An entrant wants to fix their own date of birth.**
+They can, themselves, on `/my-entry` with their reference and their surname — along with their name,
+gender, email, phone, club and emergency contact. Their number, races, chip and payment still go
+through you, and it closes once the event starts. See [online-entry.md](online-entry.md).
+
 **How long are the raw chip reads kept?**
 **30 days from the read, on podium.rfidtiming.com.** After that the race is scored from the splits
 already worked out and stored, and editing a split is the only way left to change a result — the

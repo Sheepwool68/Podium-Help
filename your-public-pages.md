@@ -8,7 +8,7 @@ Five addresses, and it is worth knowing which is which before handing one out.
 | `/event/123` | **One event's own page** — its programme, its entry form, its results |
 | `/results` | Every published result on the server, narrowed by searching |
 | `/enter` | Everything open for entry on the server, every club's |
-| `/my-entry` | Where an entrant finds their own entry back |
+| `/my-entry` | Where an entrant finds their own entry back, and corrects their own details |
 
 **`/c/` is the one to print.** It goes on a website, a poster or a race number and stays right all
 year without anybody editing it. `/event/123` is the one to send about one race.
@@ -20,6 +20,12 @@ poster will try.
 `/event` and `/results` and `/c/` are meant to be found by a search engine; a club putting an
 address on a poster wants it findable by the name of the race. `/enter` and `/my-entry` are not
 indexed, because they handle somebody's own details.
+
+**`/my-entry` is the one that answers the desk's email.** An entrant gets in with their reference and
+their surname, with no account and no password, and can see their number, their races, their result
+and what you hold — and correct nine of their own details, their date of birth included. What it will
+not let them touch is their number, their races, their chip or their payment. It is set out in full
+in [online-entry.md](online-entry.md).
 
 ## Your season page
 

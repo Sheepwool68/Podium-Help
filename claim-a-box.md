@@ -93,6 +93,50 @@ It matters because the two generations do not take the same set of commands. See
 Firmware newer than the page has met shows as itself rather than being hidden, so an unfamiliar
 description there means "something newer is out in the field", not a fault.
 
+## Finding one box in a long list
+
+The bar above the grid has a search box that **searches every field at once** — the identity, the
+name, the timing point, the address, whatever is on the row. Typing part of a name is usually faster
+than reading down the list.
+
+Beside it, `Show every box` and `Only what needs attention` swap between the two. **Attention is the
+default on a long fleet**, and a quiet morning showing nothing at all is the grid saying everything
+is as it should be, not the grid failing to load.
+
+## Where the boxes are, on a map
+
+`Map`, in the same bar. Every box that has reported a position, on an ordinary street map you can
+drag and zoom, with `Fit to the fleet` to put the lot back in view.
+
+**Green is heard from now, red is a last known position.** Strictly every dot is a last known
+position — a box reports where it is and the server keeps it — so the colour is about the box, not
+the coordinates. Red means the grid would not call it online this second, and this is the last place
+it said it was.
+
+**Click a dot and it tells you both ages**, which are two different questions:
+
+- **Heard from** — when the box last said anything at all.
+- **Position fixed** — when it last knew where it was.
+
+"Heard from four minutes ago, position from Tuesday" is the ordinary case for a box sitting indoors,
+and one number could not say it. The panel also gives the coordinates and a link out to Google Maps,
+for streets or satellite.
+
+### A box with no dot
+
+The line under the legend says how many have no position, because **a box missing from a map reads
+as a box that does not exist**. There are two reasons, and they are different problems:
+
+- **It has never sent one.** Not every box has a GPS side, and one that has never had a fix has
+  nothing to show.
+- **It has been dark longer than seven days.** The position comes from the box's own status records,
+  and those are kept for seven days. A box switched off a fortnight ago has no position here at all.
+
+The second is worth knowing before you go looking for a box in a shed.
+
+**It is the same boxes as the grid**, including released ones dropping off, because a map and a grid
+disagreeing about which boxes exist is worse than either alone.
+
 ## Boxes that reach the server by themselves
 
 A 4G box is claimed exactly like any other, and once claimed it appears and reports with no app

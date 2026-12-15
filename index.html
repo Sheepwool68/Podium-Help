@@ -317,6 +317,41 @@ Two of them, yes: the entry form's questions and your discount codes. Ask on the
 will never ask for your password, and nothing we can save there is anything the club could not have
 saved itself. See the section on ask-for-help.
 
+**We have forgotten our password.**
+Use the reset link on the sign-in page and put in **the address on the account**. The link lasts an
+hour and works once, and asking again kills the earlier one, so only the newest mail works. The page
+says a link is on its way whether or not there is an account at that address — it cannot confirm you
+have the right address. See the section on signing-in.
+
+**We registered and it will not let us sign in.**
+**Payment is the gate.** Registering writes down what you typed and posts a link; following it makes
+the account, and the account cannot sign in until the licence is paid. When the invoice is paid the
+server lets you in by itself, within seconds. A refusal from this looks exactly like a wrong
+password, and in this state a password reset sends nothing either. See
+the section on signing-in.
+
+**Can I give a helper their own login?**
+No. There is one login per club, no second user and no role below the club's own. To hand the phone
+to a helper for times, use `By hand` on Podium Mobile, which has its own PIN. See
+the section on add-a-time-by-hand.
+
+**Where are my boxes? Can I see them on a map?**
+`Map`, in the bar above the grid on `RFID Boxes`. Green is heard from now, red is the last place it
+said it was, and clicking a dot gives both ages — when it was last heard from, and when it last knew
+where it was. A box with no dot has either never sent a position or been dark longer than seven days.
+See the section on claim-a-box.
+
+**Does an entrant get their time by text?**
+Where they ticked the box on the entry form, paid, and gave a mobile: once, within about five seconds
+of the result settling, free to you and to them. Anybody imported from a spreadsheet or entered at
+the desk was never asked and gets nothing. A landline is refused rather than tried. See
+the section on online-entry.
+
+**An entrant wants to fix their own date of birth.**
+They can, themselves, on `/my-entry` with their reference and their surname — along with their name,
+gender, email, phone, club and emergency contact. Their number, races, chip and payment still go
+through you, and it closes once the event starts. See the section on online-entry.
+
 **How long are the raw chip reads kept?**
 **30 days from the read, on podium.rfidtiming.com.** After that the race is scored from the splits
 already worked out and stored, and editing a split is the only way left to change a result — the
@@ -639,6 +674,129 @@ Worth knowing, because it decides which screen somebody should be sitting at:
   the correction itself is entered at the event. See the section on correct-a-box-clock.
 - **Only the apps hold a box.** Starting, stopping and rewinding a box on a link belongs to the
   machine holding it — except for 4G boxes, which belong to the website.
+
+
+---
+
+# Signing in, and getting back in
+
+The account is how the server knows which boxes are yours, which events are yours, and whose money a
+card payment goes to. One sign-in covers all three apps: the same user and password you type on the
+website is what Podium PC and Podium Mobile use to reach the server.
+
+## Where to sign in
+
+`podium.rfidtiming.com`, which opens the sign-in page if you are not already in. Podium PC signs in
+on its own `Scoring` tab, and Podium Mobile under its server settings — see
+the section on podium-pc and the section on podium-mobile for where those boxes are.
+
+**It is a user name, not an email address.** The address is where a reset link is sent; the user name
+is what you sign in with. They are often different, and on an account somebody else set up they
+usually are.
+
+## "It will not take my password"
+
+**A wrong user name and a wrong password are refused identically**, and that is deliberate — a form
+that answers "no such account" is a form that lists the clubs to anybody who tries names at it. The
+refusal does not say which half is wrong, so checking the user name is as worthwhile as checking the
+password.
+
+**You are not locked out, and there is nothing to wait out.** There is no lockout and no attempt
+counter. Every refusal pauses for half a second, which makes guessing over a network tedious and
+costs a typo nothing; a tenth attempt is treated exactly like the first.
+
+**Three things refuse a sign-in that look the same from the outside**, and only the first is about
+what you typed:
+
+1. The user name or the password is wrong.
+2. **The club registered and has not paid.** See below — this is the common one for a new club.
+3. The account has been switched off at this end, which only RFID Timing can do or undo.
+
+## A new club that cannot get in at all
+
+**Registering does not create a working login. Paying does.** A club that filled in the form, chose a
+user name and a password, and has been refused ever since is almost always here.
+
+Registering writes down what was typed and posts a link to the address. Following that link is what
+creates the account, and the account **cannot sign in until the money arrives** — the licence
+payment is the gate, and an account that worked before it would make the gate decorative. When the
+invoice is paid the server lets the account in by itself, within seconds, with nothing to press.
+
+**A free trial is the other way in**, and it works differently: a trial link activates the account on
+the spot, so a club on a trial signs in straight away. Trials are screened by hand before a link is
+sent, so asking for one is not the same as getting one.
+
+**And an unpaid account cannot reset its password either.** The reset only finds accounts that are
+switched on, so a club in this state gets "a link is on its way" and no mail, for ever, however many
+times they ask. If a new club is stuck, the thing to check is the payment, not the password.
+
+## Forgotten the password
+
+On the sign-in page, follow the reset link, type **the address on the account**, and press
+`Send me a link`.
+
+**The page always says a link is on its way.** It says that whether or not there is an account at
+that address, for the same reason the sign-in refusal is vague. It is not a lie — something has been
+sent, if there was anywhere to send it — but it does mean **the page cannot confirm that your
+address is the right one.** If no mail arrives, the likeliest answer is that the account is under a
+different address.
+
+The link in the mail:
+
+- **lasts an hour** from when it was asked for, and
+- **works once.** Following it twice, or after the hour, gives "That link has been used or has
+  expired" and nothing more. Spent, expired and never-existed are one answer on purpose: telling
+  them apart tells somebody holding a stolen link which ones are worth trying.
+
+**Asking again kills the earlier link.** Only the newest mail works, which is what makes it safe to
+ask again the moment you realise the first one went to an old address.
+
+**Five asks an hour, then the rest are ignored** — silently, with the same "a link is on its way".
+Somebody clicking twice is normal; somebody generating fifty is either confused or using the form to
+post mail at a stranger, and the person on the other end of that is a customer.
+
+The new password must be **at least ten characters.** That is not ceremony: this account can start
+and stop readers and move your club's money.
+
+## If the reset mail does not arrive
+
+Check the spam folder, then read this in order.
+
+1. **The address has to be the one on the account.** The page cannot tell you it is not.
+2. **The account has to be switched on** — see the new-club section above.
+3. **The server has to be able to send mail at all.** If this server's mail account is not set up, or
+   its credentials are being refused, **nothing is sent and the page still says a link is on its
+   way.** There is no way to tell that from the outside.
+
+That third case is visible to RFID Timing and nowhere else: the server writes
+`A password reset for &lt;name&gt; could NOT be sent. They are waiting for mail that is not coming.` into
+its log, which is the line somebody can check while you are on the phone. So if you are confident
+about the address and nothing has come, it is worth asking rather than asking for a fourth link. See
+the section on ask-for-help.
+
+## Signing out
+
+`Sign out` on the website. Podium PC and Podium Mobile hold their own sign-in separately, so signing
+out of the website does not sign out the PC at the finish line, and it does not stop a box sending.
+
+## Who has an account
+
+**One login per club, not one per helper.** There is no second user, no role below the club's own,
+and nothing a club can do to give somebody at the desk a login of their own. Everyone who signs in
+signs in as the club.
+
+That is why the ten-character floor matters, and why it is worth knowing that whoever reads the
+address on the account can take the account.
+
+**A helper does not need one to take times.** Podium Mobile has a `By hand` mode with a PIN that
+hands the phone over without handing over anything else — see
+the section on add-a-time-by-hand.
+
+## An entrant is not an account
+
+Somebody who entered a race has no login and never gets one: they handed over their details to enter
+a race, not to join anything. They find their own entry with their **reference and their surname** on
+`/my-entry`, and nothing on this page applies to them. See the section on online-entry.
 
 
 ---
@@ -1917,11 +2075,89 @@ running to the end of that event. See the section on prices-and-payment.
 
 ## A finish time by text
 
-An entrant can tick a box on the form to be **texted their finish time once, when it settles**.
-It comes out of the platform fee, so neither the club nor the entrant pays for it.
+An entrant can tick a box on the form to be **texted their finish time once, when it settles**. It
+comes out of the platform fee, so neither the club nor the entrant pays for it, and there is nothing
+on your invoice for it.
 
-**A free entry is not texted** — there is no fee to take it from — and nor is anybody who did not
-tick the box.
+What arrives reads like this:
+
+&gt; Congratulations Sam on finishing the Twilight 5km today in 21:43. Your results are
+&gt; https://podium.rfidtiming.com/results?event=412
+
+**The time is in the message itself, not only behind the link**, because that is the thing somebody
+wants in the first two seconds. A text they have to open a browser to get any value from is a worse
+text.
+
+**One text, 160 characters, and what gives way if it is too long.** The 161st character costs as much
+as the first, so a long event name is shortened with an ellipsis before anything else goes. The name,
+the time and the link survive that: between them they are the message.
+
+**"today" only when it was today**, judged by the wall clock at the venue rather than the server's.
+A result texted the following morning says "on finishing the Twilight 5km in 21:43" and claims no
+date at all.
+
+### Who gets one, and who does not
+
+Every one of these has to be true. They are the commonest reasons a club is asked why somebody got
+nothing.
+
+| | |
+|---|---|
+| **They ticked the box** | It is on the entry form, ticked by default, and they can untick it |
+| **The entry was paid for** | A card payment that reached `paid` |
+| **There is a mobile number on the entry** | And it has to be a mobile — see below |
+| **They are not withdrawn** | |
+| **They have a finished result with a time** | A DNF, DNS, DQ or query is never texted |
+
+**Anybody not entered through the public form gets nothing, and nobody has to remember that.** An
+entrant from a spreadsheet import, a legacy import or the desk was never asked the question, so the
+answer is recorded as no rather than assumed. The only way it becomes yes is somebody leaving a
+ticked box ticked on the form.
+
+**A free entry is not texted** — there is no fee to take it from. The exception is worth knowing:
+somebody whose entry is free on a 100% discount code **but who bought a shirt on the same order** has
+a paid order, so their entries do become owed a text. Nobody decided that deliberately; it is what
+selling kit alongside entries does.
+
+**One text per person per race.** Somebody in two races at one meeting gets two, because each has its
+own finish. The database refuses the second send for the same race, so a race being rescored every
+few seconds while it is on cannot text the field again.
+
+### Landlines, and numbers typed any way at all
+
+The phone field is free text and holds every spelling there is — `0412 345 678`, `+61 412 345 678`,
+`61412345678`, and `412345678` from a spreadsheet that ate the leading zero. All of them are
+understood.
+
+**A landline is refused rather than tried.** A text to an Australian fixed line is accepted by the
+gateway, billed, and delivered nowhere, so it is not attempted at all. It costs the entrant nothing —
+they still have the website.
+
+**An overseas mobile is passed through**, because a New Zealander at an Australian event happens at
+every race near enough to fly to. It costs more to send than a local one.
+
+### When it goes, and what happens if it fails
+
+**Within about five seconds of the result settling.** It is a background job, not part of scoring: if
+it never ran, every result would be identical and nobody's phone would ring. A thousand-entrant
+finish clears steadily over a couple of minutes rather than all at once.
+
+**Three attempts.** A message the gateway refuses is tried again two minutes later. One handed over
+with no answer at all waits fifteen minutes before anything touches it, because that is the only case
+that could text somebody twice.
+
+**A number corrected after the fact is tried again.** If a text was skipped because the number was
+not dialable and somebody then fixes it on the entry, the text is owed again.
+
+### It is a server setting, not a club one
+
+The gateway, the key and the sender name belong to RFID Timing and are set once for the whole server.
+**A club cannot turn texts on or off for an event** — the tick box on the entry form is the only
+control, and it belongs to the entrant.
+
+Worth knowing if you are asked why a whole weekend got none: where no gateway is named, nothing is
+sent **and nobody is marked as sent either**, so naming one afterwards texts every finisher still
+owed. That is a thing to know before it happens rather than after.
 
 ## Your club's logo on the form
 
@@ -1956,14 +2192,80 @@ See the section on prices-and-payment.
 **A club that opens entries for a priced race with no way to be paid has a form that takes entries
 nobody can pay for**, and finds out from an entrant. Check both before you publish the link.
 
-## Somebody wants to change their entry
+## The entrant's own page
 
-Entrants can look their own entry up and correct their details without signing in. They need their
-surname and the reference they were given when they entered.
+`/my-entry` is where somebody finds their own entry back, and it takes a good deal of the desk's
+work away before race day. **No account and no password**: they handed over their details to enter a
+race, not to join anything.
 
-**Where what they bought was a membership or kit rather than a race, the link says so** — it offers
+**They are identified by their reference and their surname, and neither is enough alone.** The
+reference is on the confirmation email. Fifteen wrong guesses from one place in a quarter of an hour
+and it stops answering that place at all.
+
+**It shows one person their own entry and nothing around them** — no other competitor, no field size,
+no list.
+
+### What they see
+
+- Their **race number**, big, and the races they are in
+- Their **results**, once published, with their splits
+- **What you hold**: reference, date of birth, gender, email, phone, emergency contact
+- Whether the **entry fee is paid**
+- Anything still outstanding, and **a notice if the entry has been withdrawn**
+
+### What they can correct themselves
+
+`Correct these details` opens nine fields:
+
+| | | |
+|---|---|---|
+| First name | Surname | Date of birth |
+| Gender | Email | Phone |
+| Club or team | Emergency contact | Their phone |
+
+**Date of birth is the one worth having them check**, and the page says so — it is what decides the
+age category they are scored in.
+
+**Everything else goes through you.** Their number, their races, their chip and their payment are not
+on that list, by design: a code on a confirmation email should not be able to move somebody into
+another race.
+
+**A surname is still proved with the old one.** Somebody correcting a misspelt surname is looked up
+under the surname on file, so changing it does not lock them out of their own entry mid-edit.
+
+**Nothing may be blanked.** A surname and a date of birth are refused if emptied; a gender has to be
+one of the options your club offers, which is why the list on that page is your list and not a fixed
+one.
+
+**It closes when the event starts.** After that they get "This event has started, so details cannot
+be changed here any more" and have to speak to you.
+
+### What you see of it
+
+**Every change is recorded with what it was before**, which is the point of letting them do it at all
+— a date of birth that moved somebody out of their category is not a silent edit.
+
+**There is no screen for that history yet.** The record is kept and can be read out of the server, but
+nothing in the website shows it to you today. If you need to know what a detail was before somebody
+changed it, ask — see the section on ask-for-help.
+
+### Entering another race from it
+
+`Enter another race` is on the same page, and it saves somebody typing it all out again. **It goes
+through the ordinary entry form underneath**, so the entry window, the cap, the duplicate check and
+the fee all apply exactly as they would to somebody entering from scratch. Nothing is cheaper or
+looser for being entered this way.
+
+### Memberships and kit
+
+**Where what they bought was a membership or kit rather than a race, the page says so** — it offers
 to find their purchase, not their entry. It is the same page either way, looked up by the email the
 order went to.
+
+### It is not indexed
+
+`/my-entry` is kept out of search engines, as `/enter` is, because it handles somebody's own details.
+Hand the address out; do not expect it to be found.
 
 ## Entries taken at the desk
 
@@ -2518,7 +2820,7 @@ Five addresses, and it is worth knowing which is which before handing one out.
 | `/event/123` | **One event's own page** — its programme, its entry form, its results |
 | `/results` | Every published result on the server, narrowed by searching |
 | `/enter` | Everything open for entry on the server, every club's |
-| `/my-entry` | Where an entrant finds their own entry back |
+| `/my-entry` | Where an entrant finds their own entry back, and corrects their own details |
 
 **`/c/` is the one to print.** It goes on a website, a poster or a race number and stays right all
 year without anybody editing it. `/event/123` is the one to send about one race.
@@ -2530,6 +2832,12 @@ poster will try.
 `/event` and `/results` and `/c/` are meant to be found by a search engine; a club putting an
 address on a poster wants it findable by the name of the race. `/enter` and `/my-entry` are not
 indexed, because they handle somebody's own details.
+
+**`/my-entry` is the one that answers the desk's email.** An entrant gets in with their reference and
+their surname, with no account and no password, and can see their number, their races, their result
+and what you hold — and correct nine of their own details, their date of birth included. What it will
+not let them touch is their number, their races, their chip or their payment. It is set out in full
+in the section on online-entry.
 
 ## Your season page
 
@@ -2885,6 +3193,50 @@ the section on command-a-box.
 
 Firmware newer than the page has met shows as itself rather than being hidden, so an unfamiliar
 description there means "something newer is out in the field", not a fault.
+
+## Finding one box in a long list
+
+The bar above the grid has a search box that **searches every field at once** — the identity, the
+name, the timing point, the address, whatever is on the row. Typing part of a name is usually faster
+than reading down the list.
+
+Beside it, `Show every box` and `Only what needs attention` swap between the two. **Attention is the
+default on a long fleet**, and a quiet morning showing nothing at all is the grid saying everything
+is as it should be, not the grid failing to load.
+
+## Where the boxes are, on a map
+
+`Map`, in the same bar. Every box that has reported a position, on an ordinary street map you can
+drag and zoom, with `Fit to the fleet` to put the lot back in view.
+
+**Green is heard from now, red is a last known position.** Strictly every dot is a last known
+position — a box reports where it is and the server keeps it — so the colour is about the box, not
+the coordinates. Red means the grid would not call it online this second, and this is the last place
+it said it was.
+
+**Click a dot and it tells you both ages**, which are two different questions:
+
+- **Heard from** — when the box last said anything at all.
+- **Position fixed** — when it last knew where it was.
+
+"Heard from four minutes ago, position from Tuesday" is the ordinary case for a box sitting indoors,
+and one number could not say it. The panel also gives the coordinates and a link out to Google Maps,
+for streets or satellite.
+
+### A box with no dot
+
+The line under the legend says how many have no position, because **a box missing from a map reads
+as a box that does not exist**. There are two reasons, and they are different problems:
+
+- **It has never sent one.** Not every box has a GPS side, and one that has never had a fix has
+  nothing to show.
+- **It has been dark longer than seven days.** The position comes from the box's own status records,
+  and those are kept for seven days. A box switched off a fortnight ago has no position here at all.
+
+The second is worth knowing before you go looking for a box in a shed.
+
+**It is the same boxes as the grid**, including released ones dropping off, because a map and a grid
+disagreeing about which boxes exist is worse than either alone.
 
 ## Boxes that reach the server by themselves
 
