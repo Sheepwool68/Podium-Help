@@ -31,6 +31,49 @@ box-connected-but-no-reads.md reads-stopped-during-a-race.md \
 results-not-reaching-the-server.md add-a-time-by-hand.md correct-a-box-clock.md \
 recover-missed-reads.md ask-for-help.md limits.md"
 
+# ---------------------------------------------------------------------------
+# EVERY PAGE MUST BE NAMED ABOVE, and this refuses to build until it is.
+#
+# The list is explicit rather than a glob because the ORDER is the corpus: the
+# reading order above goes background, then setting up, then the things that go
+# wrong, and a glob would hand an assistant the pages alphabetically. The cost
+# of that choice is this failure: a page written and never added builds clean
+# and is simply absent, and the success line below still prints a page count
+# that looks right. It happened to a-refund-or-a-transfer.md on 2026-12-15, and
+# nothing about the output looked wrong -- which is how the 2026-10 regression
+# in the header above cost two months.
+#
+# THESE THREE ARE NOT PAGES. everything.md is what this writes; index.md is
+# spliced in above by the sed that takes its preamble; README.md is the
+# repository's own front door and belongs to GitHub, not to the corpus.
+# ---------------------------------------------------------------------------
+notpages="everything.md index.md README.md"
+loose=""
+
+for f in *.md; do
+  case " $notpages " in *" $f "*) continue ;; esac
+  case " $order " in *" $f "*) continue ;; esac
+  loose="$loose $f"
+done
+
+if [ -n "$loose" ]; then
+  echo "NOT IN THE PAGE LIST, so $out would be built without it:" >&2
+  for f in $loose; do echo "  $f" >&2; done
+  echo "Add each to order= in $0, beside the pages it belongs with, and run this again." >&2
+  echo "If one is genuinely not part of the corpus, add it to notpages= instead." >&2
+  exit 1
+fi
+
+# A page named twice would be emitted twice, which reads as the corpus repeating
+# itself and is the kind of thing nobody notices in a 6,500 line file.
+twice=$(printf '%s\n' $order | sort | uniq -d)
+
+if [ -n "$twice" ]; then
+  echo "NAMED TWICE IN THE PAGE LIST:" >&2
+  for f in $twice; do echo "  $f" >&2; done
+  exit 1
+fi
+
 {
   cat <<'HDR'
 # Podium help — all of it, in one file
