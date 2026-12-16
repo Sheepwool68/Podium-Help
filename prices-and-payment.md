@@ -82,7 +82,9 @@ The `Club` tab shows the state:
 
 ## Moving to a different payment account
 
-**`Unlink this account`** is on the `Club` tab beside `Finish on Stripe`.
+**`Unlink this account`** sits beside `Finish on Stripe`, where the account is connected in the
+first place: inside the event, the `Online entry` tab, the `Public entry` card. The `Club` tab only
+reports the state.
 
 The usual reason is the same one every time: the account was set up while the treasurer was signed
 in to a Stripe login of their own, usually a work one, and Stripe ties one email address to

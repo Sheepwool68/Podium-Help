@@ -272,7 +272,8 @@ server may have a different window or none; `Chip times` on the `Raw data` tab s
 See [raw-data.md](raw-data.md).
 
 **Our Stripe account is on the wrong login. Can we move the club to another one?**
-Yes. `Club` tab, `Unlink this account`, beside `Finish on Stripe`. Nothing already paid for changes.
+Yes. Inside the event, `Online entry` tab, the `Public entry` card: `Unlink this account`, beside
+`Finish on Stripe`. Nothing already paid for changes.
 Two things to know before pressing it: connecting again makes a **new** Stripe account, because
 Podium cannot be pointed at one you have set up yourself — so do it signed out of the old Stripe
 login and with the club's own email address — and leave the old account open, since a refund or a
