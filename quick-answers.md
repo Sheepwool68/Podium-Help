@@ -271,6 +271,14 @@ results themselves are kept. **Settle a protest inside the 30 days.** A club on 
 server may have a different window or none; `Chip times` on the `Raw data` tab says which applies.
 See [raw-data.md](raw-data.md).
 
+**Our Stripe account is on the wrong login. Can we move the club to another one?**
+Yes. `Club` tab, `Unlink this account`, beside `Finish on Stripe`. Nothing already paid for changes.
+Two things to know before pressing it: connecting again makes a **new** Stripe account, because
+Podium cannot be pointed at one you have set up yourself — so do it signed out of the old Stripe
+login and with the club's own email address — and leave the old account open, since a refund or a
+dispute on a payment it took can only be answered inside it.
+See [prices-and-payment.md](prices-and-payment.md).
+
 **Somebody wants their entry fee back. Where is the refund button?**
 There isn't one, and there won't be. Entry fees are charged on the club's own Stripe account and
 never pass through us, so the refund is made by signing in at Stripe. Podium is told only about

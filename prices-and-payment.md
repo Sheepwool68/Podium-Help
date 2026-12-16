@@ -80,6 +80,34 @@ The `Club` tab shows the state:
 - **not connected** — online entry still works, there is simply nothing to collect a fee with. Ask
   RFID Timing to set it up.
 
+## Moving to a different payment account
+
+**`Unlink this account`** is on the `Club` tab beside `Finish on Stripe`.
+
+The usual reason is the same one every time: the account was set up while the treasurer was signed
+in to a Stripe login of their own, usually a work one, and Stripe ties one email address to
+everything under a login — so the club's statements arrive at an employer's address and changing the
+email changes it for every entity under that login. The only fix is a separate login, which means
+starting again here.
+
+**Nothing already paid for changes.** Payments are recorded against the entry and against Stripe's
+own reference for the charge, never against the account, so every paid entry, every figure and every
+receipt stays exactly as it was.
+
+**Connecting again makes a NEW Stripe account.** Podium cannot be pointed at an account somebody has
+already created themselves. `Connect a payment account` starts Stripe's setup from the beginning —
+so do it signed out of the old Stripe login and using the club's own email address.
+
+**Do not close the old account at Stripe yet.** A refund or a bank dispute on a payment already taken
+can only be answered inside the account that took it, however long ago the club moved.
+
+Between the two, online entry carries on and nothing can be charged: a priced entry cannot be paid
+for online until an account is connected again.
+
+If somebody is in the middle of paying, the unlink waits rather than happening — a payment started
+within the last hour and not finished would still charge the account being removed. Try it again
+shortly.
+
 ## What the event is owed
 
 Above the entrants list, when anything is priced: **how many still owe, and how much.** Hidden
